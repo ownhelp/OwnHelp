@@ -16,8 +16,9 @@ const express = require("express");
 const { getBusinessesCollection } = require("../db/mongo");
 const { getAppMode } = require("../config/mode");
 const { PRESET_TENANT_IDS, isPresetTenantId } = require("../config/presets");
-const { authorizeTenantAccess } = require("../middleware/auth");
+const { authorizeTenantAccess, clearSessionCookie } = require("../middleware/auth");
 const { parseAllowedOrigins } = require("../chat/origins");
+const { deleteTenantCascade, DeleteTenantError } = require("../tenants/deleteTenant");
 
 const { validEmail, normalizePhone } = require("../chat/followUp");
 const assistantPolicy = require("../../../src/inference/system_policy.json");
@@ -353,6 +354,81 @@ router.put("/:tenantId/config", async (req, res) => {
         );
         return res.status(500).json({
             error: "Failed to update tenant configuration.",
+        });
+    }
+});
+
+/**
+ * DELETE /api/tenants/:tenantId
+ * Auth: session cookie of an administrator of this tenant (+ CSRF origin check). Body:
+ * { confirm_tenant_id } which must equal the tenant id exactly. Standard mode only.
+ * Response 200 { status: "deleted", tenant_id, deleted: {collection: count} } and the session
+ * cookie is cleared; 400 confirmation_mismatch; 403 preset tenant, wrong tenant or preset_training
+ * mode; 500 tenant_delete_incomplete with failed_step and completed (safe to run again).
+ * Removes the business and everything it owns; see tenants/deleteTenant.js for the order.
+ */
+router.delete("/:tenantId", async (req, res) => {
+    try {
+        if (getAppMode(process.env) !== "standard") {
+            return res.status(403).json({
+                error: "Deleting a business is disabled in preset_training mode.",
+            });
+        }
+
+        const authorizedTenantId = authorizeTenantAccess(
+            req,
+            res,
+            req.params.tenantId
+        );
+        if (!authorizedTenantId) return;
+
+        if (isPresetTenantId(authorizedTenantId)) {
+            return res.status(403).json({
+                error: "Preset training tenants cannot be deleted.",
+            });
+        }
+        if (!req.auth || req.auth.principalType !== "admin") {
+            return res.status(403).json({
+                error: "Only a business administrator can delete a business.",
+            });
+        }
+
+        const confirmation = req.body && req.body.confirm_tenant_id;
+        if (typeof confirmation !== "string" || confirmation !== authorizedTenantId) {
+            return res.status(400).json({
+                error: "Type the exact business identifier to confirm deletion.",
+                code: "confirmation_mismatch",
+            });
+        }
+
+        const { deleted } = await deleteTenantCascade(authorizedTenantId);
+        clearSessionCookie(res, req);
+        return res.json({
+            status: "deleted",
+            tenant_id: authorizedTenantId,
+            deleted,
+        });
+    } catch (error) {
+        if (error instanceof DeleteTenantError) {
+            console.error(
+                `[DELETE /api/tenants/:tenantId] Failed at step ${error.step}:`,
+                error.cause && error.cause.message
+            );
+            // The final step only removes admin rows after the business is gone, so its failure is
+            // reported differently: there is nothing left to retry from the dashboard.
+            const businessAlreadyGone = error.step === "admin_users";
+            return res.status(500).json({
+                error: businessAlreadyGone
+                    ? "The business was deleted, but its administrator records could not be removed. They no longer grant access; ask the operator to clear them."
+                    : "The business could not be fully deleted. Sign in again and repeat the deletion to finish.",
+                code: "tenant_delete_incomplete",
+                failed_step: error.step,
+                completed: error.completed,
+            });
+        }
+        console.error("[DELETE /api/tenants/:tenantId] Error:", error.message);
+        return res.status(500).json({
+            error: "Failed to delete the business.",
         });
     }
 });

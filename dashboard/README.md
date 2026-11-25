@@ -16,11 +16,19 @@ The dashboard is one part of the stack, alongside the Express gateway (`gateway/
   * Paged list (50 per page) of the tenant's stored chunks, filterable by document and by text/section search.
   * Each chunk shows an estimated token count against the 512-token embedding limit.
   * Chunks can be edited by hand (Edit button on a row or in the chunk modal). Saving re-embeds the new text with the same model used at ingestion and writes the text and vector together, so a failed save leaves the chunk unchanged. Text over the embedding token limit is rejected, not truncated. Chunk deletion is not implemented.
+* **Conversation history (`/conversations`)**
+  * Lists the chat turns recorded for the active business, grouped by conversation, with a drawer that shows each question, answer, action, confidence and cited or retrieved documents. Filter (all, answered, escalated), search, summary cards and an **Export JSON** button (same shape as `scripts/export_conversations.py`).
+  * Recording is opt-in, so a new business sees an explanation of how to turn it on (Profile & Config, Conversation Recording) rather than an empty table; a business with recording on and no chats yet sees a short "no conversations yet" message. Logic lives in `src/lib/conversations.mjs`.
+* **New dashboard, beta (`/v2`)**
+  * An optional second home page; the classic overview stays the default at `/`. It shows a setup checklist (hidden once complete), document, conversation, hand-off and ticket figures, conversations per day for 14 days, the latest questions handed to a person (each opens its conversation) and the most cited documents.
+  * It uses only existing gateway endpoints and calculates in the browser (`src/lib/analytics.mjs`). Chat figures need conversation recording; without it the cards say so.
 * **Runtime configuration (`/profile`)**
   * Agent tone (presets or free text), Business Instructions (the tenant's `system_prompt`), and sliders for temperature, max context chunks and similarity threshold.
   * The core assistant policy shows the application default until an admin clicks **Edit policy** and confirms a warning; the edit is stored as that business's `agent_config.core_policy`, and **Reset to default** removes it. The default text (`assistant_policy`) itself is never written back.
   * **Set to defaults** (behind a confirmation dialog) refills the agent settings with a new business's starting values: Business Instructions regenerated from the stored name, industry and contact email, the default policy and tone, and temperature 0.2, 4 chunks, 0.70 similarity. It never changes identity, contact details or origins, and nothing is stored until Save.
   * A **Save bar** stays pinned to the bottom of the screen with Save, Discard Changes and an unsaved-changes notice, and the browser asks before a reload or tab close would discard edits.
+* **Danger zone (`/profile`, standard mode only)**
+  * "Delete this business" permanently removes the business, documents, tickets, recorded conversations and administrator accounts. The button enables only after the exact tenant id is typed; the gateway checks it again. Hidden in `preset_training` mode. The card lives outside the profile form (`src/components/DangerZone.jsx`; rules in `src/lib/tenantDelete.mjs`).
 * **Profile and widget origins (`/profile`)**
   * Business name, industry, team name, public support email and phone (country picker plus optional extension, validated and stored in E.164).
   * "Allowed Origins" for the chat widget, one per line. It is only sent on save when changed, so an untouched empty box cannot turn the gateway's default into "allow no site".

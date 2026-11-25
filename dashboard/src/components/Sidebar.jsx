@@ -10,7 +10,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
     LayoutDashboard,
+    Sparkles,
     Inbox,
+    MessagesSquare,
     Sliders,
     ChevronDown,
     RefreshCw,
@@ -35,9 +37,19 @@ const NAV_ITEMS = [
         icon: Inbox,
     },
     {
+        name: "Conversations",
+        href: "/conversations",
+        icon: MessagesSquare,
+    },
+    {
         name: "Profile & Config",
         href: "/profile",
         icon: Sliders,
+    },
+    {
+        name: "New dashboard (beta)",
+        href: "/v2",
+        icon: Sparkles,
     },
 ];
 

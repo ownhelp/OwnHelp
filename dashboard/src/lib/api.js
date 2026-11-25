@@ -230,6 +230,33 @@ export async function updateTenantConfig(tenantId, configPayload) {
     );
 }
 
+/**
+ * Permanently deletes the signed-in business and everything it owns. The gateway requires the
+ * tenant id to be repeated as `confirm_tenant_id` and ends the session on success.
+ */
+export async function deleteTenant(tenantId, confirmTenantId) {
+    if (!tenantId) {
+        throw new Error("tenantId is required");
+    }
+
+    const response = await fetch(
+        `${GATEWAY_BASE_URL}/api/tenants/${encodeURIComponent(tenantId)}`,
+        {
+            method: "DELETE",
+            headers: buildHeaders({
+                "Content-Type": "application/json",
+            }),
+            credentials: "include",
+            body: JSON.stringify({ confirm_tenant_id: confirmTenantId }),
+        }
+    );
+
+    // The caller decides what a 401 means here (the session may already be gone after a partial run).
+    return handleApiResponse(response, `Failed to delete ${tenantId}`, {
+        suppressUnauthorizedRedirect: true,
+    });
+}
+
 export async function fetchTenantDocuments(tenantId) {
     if (!tenantId) {
         throw new Error("tenantId is required");
@@ -381,6 +408,33 @@ export async function fetchTenantTickets(
         `Failed to load tickets for ${tenantId}`
     );
     return Array.isArray(data) ? data : data.tickets || [];
+}
+
+/**
+ * Loads the recorded conversations of one business (newest first) with a summary and whether
+ * recording is switched on. Response: { recording_enabled, truncated, summary, conversations[] }.
+ */
+export async function fetchTenantConversations(tenantId) {
+    if (!tenantId) {
+        throw new Error("tenantId is required");
+    }
+
+    const response = await fetch(
+        `${GATEWAY_BASE_URL}/api/tenants/${encodeURIComponent(tenantId)}/conversations`,
+        {
+            method: "GET",
+            headers: buildHeaders({
+                "Content-Type": "application/json",
+            }),
+            credentials: "include",
+            cache: "no-store",
+        }
+    );
+
+    return handleApiResponse(
+        response,
+        `Failed to load conversations for ${tenantId}`
+    );
 }
 
 export async function updateTicketStatus(ticketId, payload = {}) {

@@ -15,6 +15,8 @@ import BusinessPhoneInput from "@/components/BusinessPhoneInput";
 import { splitContactPhone, validateContactFields } from "@/lib/contactValidation.mjs";
 import React, { useState, useEffect, useCallback } from "react";
 import { useTenant } from "@/context/TenantContext";
+import { useAuth } from "@/context/AuthContext";
+import DangerZone from "@/components/DangerZone";
 import { fetchTenantConfig, updateTenantConfig } from "@/lib/api";
 import ConfigSlider from "@/components/ConfigSlider";
 import { Switch } from "@/components/ui/switch";
@@ -90,6 +92,7 @@ export default function ProfilePage() {
         updateTenantInList,
         loading: tenantsLoading,
     } = useTenant();
+    const { appMode, clearSessionState } = useAuth();
 
     const [form, setForm] = useState(INITIAL_FORM);
     const [savedSnapshot, setSavedSnapshot] = useState(INITIAL_FORM);
@@ -1027,6 +1030,16 @@ export default function ProfilePage() {
                             </div>
                         </div>
                     </form>
+                )}
+
+                {/* Outside the form on purpose: its buttons must never submit the profile. */}
+                {!tenantsLoading && !loadingConfig && activeTenantId && (
+                    <DangerZone
+                        tenantId={activeTenantId}
+                        businessName={savedSnapshot.name}
+                        appMode={appMode}
+                        onDeleted={clearSessionState}
+                    />
                 )}
             </main>
         </div>
