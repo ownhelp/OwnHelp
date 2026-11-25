@@ -69,7 +69,7 @@ export default function ConversationsPage() {
                 const result = await fetchTenantConversations(activeTenantId);
                 if (!cancelled) {
                     setData(result);
-                    // "?conversation=<id>" (linked from /v2) opens that conversation. An unknown id opens nothing.
+                    // "?conversation=<id>" (linked from the simple home) opens that conversation. An unknown id opens nothing.
                     setSelectedId(new URLSearchParams(window.location.search).get("conversation") || "");
                 }
             } catch (err) {

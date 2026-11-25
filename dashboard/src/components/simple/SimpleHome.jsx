@@ -1,15 +1,13 @@
 "use client";
 
 /**
- * Beta dashboard route ("/v2"): a friendlier home answering "is my assistant set up, and what are
- * customers asking?". The classic overview stays at "/". It adds no gateway endpoint: it loads
- * documents, tickets and recorded conversations with the existing calls and derives everything in
- * the browser (lib/analytics.mjs). Each request may fail on its own; the other cards still show.
- * Chat figures exist only for a business that turned conversation recording on.
+ * Home page of the simple view: is the assistant set up, what are customers asking, and a box to
+ * add information. It loads documents, tickets and recorded conversations with the existing gateway
+ * calls and derives everything in the browser (lib/analytics.mjs). Each request may fail on its own;
+ * the other cards still show. Chat figures exist only with conversation recording turned on.
  */
 
 import React, { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import { useTenant } from "@/context/TenantContext";
 import { fetchTenantConversations, fetchTenantDocuments, fetchTenantTickets } from "@/lib/api";
 import {
@@ -22,32 +20,26 @@ import {
     ticketCounts,
     topCitedDocuments,
 } from "@/lib/analytics.mjs";
-import { formatLatency } from "@/lib/conversations.mjs";
 import MetricCard from "@/components/MetricCard";
 import DashboardCard, { EmptyState } from "@/components/v2/DashboardCard";
 import SetupChecklist from "@/components/v2/SetupChecklist";
 import ActivityBars from "@/components/v2/ActivityBars";
 import { TopDocuments, UnansweredQuestions } from "@/components/v2/CustomerQuestions";
+import SimpleUpload from "@/components/simple/SimpleUpload";
 
-async function loadDashboard(tenantId) {
+async function loadHome(tenantId) {
     const results = await Promise.allSettled([
         fetchTenantDocuments(tenantId),
         fetchTenantTickets(tenantId),
         fetchTenantConversations(tenantId),
     ]);
     const [documents, tickets, history] = results.map((r) => (r.status === "fulfilled" ? r.value : null));
-    const failure = results.find((r) => r.status === "rejected");
-    return {
-        tenantId,
-        documents,
-        tickets,
-        history,
-        error: failure ? failure.reason?.message || "Failed to load from the gateway." : null,
-    };
+    const failed = results.some((r) => r.status === "rejected");
+    return { tenantId, documents, tickets, history, failed };
 }
 
 /** Page component, no props; reads the active business from TenantContext. */
-export default function DashboardV2Page() {
+export default function SimpleHome() {
     const { activeTenant, activeTenantId } = useTenant();
     const [result, setResult] = useState(null);
     const [refreshing, setRefreshing] = useState(false);
@@ -56,7 +48,7 @@ export default function DashboardV2Page() {
         if (!activeTenantId) return;
         setRefreshing(true);
         try {
-            setResult(await loadDashboard(activeTenantId));
+            setResult(await loadHome(activeTenantId));
         } finally {
             setRefreshing(false);
         }
@@ -65,7 +57,7 @@ export default function DashboardV2Page() {
     useEffect(() => {
         if (!activeTenantId) return undefined;
         let cancelled = false;
-        loadDashboard(activeTenantId).then((next) => {
+        loadHome(activeTenantId).then((next) => {
             if (!cancelled) setResult(next);
         });
         return () => {
@@ -79,47 +71,37 @@ export default function DashboardV2Page() {
     return (
         <div className="min-h-full bg-zinc-950 text-zinc-100">
             <header className="border-b border-zinc-800 px-4 sm:px-6 py-4">
-                <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
                     <div className="min-w-0">
                         <h1 className="text-lg font-semibold break-words">
                             {activeTenant?.name || "Your assistant"}
                         </h1>
-                        <p className="text-xs text-zinc-400 mt-1">
-                            Setup and the last {WINDOW_DAYS} days of customer questions.
-                        </p>
+                        <p className="text-sm text-zinc-400 mt-1">How your assistant is doing.</p>
                     </div>
-                    <div className="grid grid-cols-2 sm:flex items-center gap-2">
-                        <Link
-                            href="/"
-                            className="rounded border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 px-3 py-2.5 sm:py-1.5 text-center text-xs text-zinc-200"
-                        >
-                            Back to classic view
-                        </Link>
-                        <button
-                            type="button"
-                            onClick={refresh}
-                            disabled={refreshing || !data}
-                            className="rounded border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 px-3 py-2.5 sm:py-1.5 font-mono text-xs text-zinc-200 disabled:opacity-50 cursor-pointer"
-                        >
-                            {refreshing ? "Refreshing..." : "Refresh"}
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        onClick={refresh}
+                        disabled={refreshing || !data}
+                        className="shrink-0 rounded border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 px-3 py-2.5 sm:py-1.5 text-xs text-zinc-200 disabled:opacity-50 cursor-pointer"
+                    >
+                        {refreshing ? "Refreshing..." : "Refresh"}
+                    </button>
                 </div>
             </header>
 
             <main className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5 sm:space-y-6">
                 {data ? (
-                    <DashboardBody data={data} tenant={activeTenant} />
+                    <HomeBody data={data} tenant={activeTenant} onUploaded={refresh} />
                 ) : (
-                    <p className="text-sm text-zinc-400">Loading your dashboard...</p>
+                    <p className="text-sm text-zinc-400">Loading...</p>
                 )}
             </main>
         </div>
     );
 }
 
-function DashboardBody({ data, tenant }) {
-    const { documents, tickets, history, error } = data;
+function HomeBody({ data, tenant, onUploaded }) {
+    const { documents, tickets, history, failed } = data;
     const conversations = history?.conversations || [];
     const stats = chatStats(conversations);
     const totals = documentTotals(documents);
@@ -132,26 +114,22 @@ function DashboardBody({ data, tenant }) {
 
     // One shared reason why there is nothing to chart yet, with the single next action.
     const chatEmpty = !history
-        ? { message: "Conversations could not be loaded. Select Refresh to try again." }
+        ? { message: "We couldn't load your conversations. Select Refresh to try again." }
         : !hasHistory && recordingOff
           ? {
-                message: "Conversation recording is off, so there is nothing to show here yet.",
+                message: "Saving conversations is off, so there is nothing to show here yet.",
                 href: "/profile",
-                action: "Turn it on in Profile & Config",
+                action: "Turn it on in Settings",
             }
           : !hasHistory
-            ? {
-                  message: "No conversations yet. Ask a question in the widget on your website.",
-                  href: "/conversations",
-                  action: "Open Conversations",
-              }
+            ? { message: "No conversations yet. Try asking a question in the chat box on your website." }
             : null;
 
     return (
         <>
-            {error && (
-                <p className="rounded border border-red-900 bg-red-950/50 px-3 py-2 text-xs text-red-200 break-words">
-                    Some information could not be loaded: {error}
+            {failed && (
+                <p className="rounded border border-red-900 bg-red-950/50 px-3 py-2 text-sm text-red-200">
+                    Some information couldn&apos;t be loaded. Select Refresh to try again.
                 </p>
             )}
 
@@ -159,61 +137,57 @@ function DashboardBody({ data, tenant }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <MetricCard
-                    label="Documents"
+                    label="Files"
                     value={documents ? totals.documents : "—"}
-                    badge={documents ? `${totals.chunks} chunks` : undefined}
-                    subtext="what the assistant knows"
+                    subtext="your assistant can read"
                 />
                 <MetricCard
                     label="Conversations"
                     value={history ? stats.conversations : "—"}
-                    badge={history ? `${stats.questions} questions` : undefined}
-                    subtext={`recorded, last ${WINDOW_DAYS} days`}
+                    subtext={`in the last ${WINDOW_DAYS} days`}
                 />
                 <MetricCard
-                    label="Handed to a person"
+                    label="Questions needing you"
                     value={percent(stats.handoffRate)}
-                    badge={stats.questions ? `${stats.handedOff} of ${stats.questions}` : undefined}
-                    subtext={`typical reply ${formatLatency(stats.medianLatencyMs)}`}
+                    subtext={`of questions, last ${WINDOW_DAYS} days`}
                 />
                 <MetricCard
-                    label="Tickets awaiting review"
+                    label="Waiting for your reply"
                     value={tickets ? counts.pending : "—"}
-                    badge={tickets && counts.flagged ? `${counts.flagged} flagged` : undefined}
-                    subtext="open the Ticket Queue"
+                    subtext="see Needs your reply"
                 />
             </div>
 
+            <SimpleUpload tenantId={tenant?.tenant_id} onUploaded={onUploaded} />
+
             {hasHistory && recordingOff && (
-                <p className="rounded border border-amber-900 bg-amber-950/30 px-3 py-2 text-xs text-amber-200">
-                    Recording is now off. These figures cover only what was recorded earlier.
-                </p>
-            )}
-            {history?.truncated && (
-                <p className="rounded border border-amber-900 bg-amber-950/30 px-3 py-2 text-xs text-amber-200">
-                    Only the most recent turns are loaded, so older days may be undercounted.
+                <p className="rounded border border-amber-900 bg-amber-950/30 px-3 py-2 text-sm text-amber-200">
+                    Saving conversations is now off. These figures cover only what was saved earlier.
                 </p>
             )}
 
-            <DashboardCard title="Conversations per day" note={`Last ${WINDOW_DAYS} days, your local time`}>
+            <DashboardCard title="Conversations per day" note={`Last ${WINDOW_DAYS} days`}>
                 {chatEmpty ? <EmptyState {...chatEmpty} /> : <ActivityBars days={conversationsPerDay(conversations)} />}
             </DashboardCard>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-                <DashboardCard title="Questions to fill in" note="Latest questions handed to a person">
+                <DashboardCard
+                    title="Questions your assistant couldn't answer"
+                    note="Adding this information to a file helps next time"
+                >
                     {chatEmpty ? (
                         <EmptyState {...chatEmpty} />
                     ) : unanswered.length === 0 ? (
-                        <EmptyState message="Nothing has been handed to a person." />
+                        <EmptyState message="None so far." />
                     ) : (
                         <UnansweredQuestions questions={unanswered} />
                     )}
                 </DashboardCard>
-                <DashboardCard title="Most used documents" note={`Cited in answers, last ${WINDOW_DAYS} days`}>
+                <DashboardCard title="Most used files" note={`Used in answers, last ${WINDOW_DAYS} days`}>
                     {chatEmpty ? (
                         <EmptyState {...chatEmpty} />
                     ) : topDocuments.length === 0 ? (
-                        <EmptyState message="No documents were cited in this period." />
+                        <EmptyState message="No files were used in this period." />
                     ) : (
                         <TopDocuments documents={topDocuments} />
                     )}

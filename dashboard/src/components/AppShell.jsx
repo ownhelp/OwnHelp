@@ -52,7 +52,7 @@ export default function AppShell({ children }) {
             <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
                 <div className="rounded border border-zinc-800 bg-zinc-900/40 px-6 py-4 text-center">
                     <p className="font-mono text-xs text-zinc-300">
-                        Verifying session with Orchestration Gateway...
+                        Loading OwnHelp...
                     </p>
                 </div>
             </div>
@@ -64,7 +64,7 @@ export default function AppShell({ children }) {
             <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
                 <div className="rounded border border-zinc-800 bg-zinc-900/40 px-6 py-4 text-center">
                     <p className="font-mono text-xs text-zinc-400">
-                        Redirecting to authentication...
+                        Taking you to sign in...
                     </p>
                 </div>
             </div>

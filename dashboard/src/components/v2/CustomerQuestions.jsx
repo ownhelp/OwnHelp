@@ -1,8 +1,9 @@
-/** The "what customers ask" lists for "/v2": most-cited documents and handed-off questions. */
+/** The "what customers ask" lists on the simple home: most-cited documents and handed-off questions. */
 
 import React from "react";
 import Link from "next/link";
 import { formatLocalDateTime } from "@/lib/dateTime.mjs";
+import { friendlyFileName } from "@/lib/simpleTickets.mjs";
 
 /** Props: documents = [{ name, count }] from topCitedDocuments(). */
 export function TopDocuments({ documents }) {
@@ -10,8 +11,8 @@ export function TopDocuments({ documents }) {
         <ol className="divide-y divide-zinc-800">
             {documents.map((document) => (
                 <li key={document.name} className="flex items-center justify-between gap-3 py-2">
-                    <span className="min-w-0 truncate font-mono text-xs text-zinc-200" title={document.name}>
-                        {document.name}
+                    <span className="min-w-0 truncate text-sm text-zinc-200" title={document.name}>
+                        {friendlyFileName(document.name)}
                     </span>
                     <span className="shrink-0 font-mono text-xs text-zinc-400">
                         {document.count} {document.count === 1 ? "answer" : "answers"}

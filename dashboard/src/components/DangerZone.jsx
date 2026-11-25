@@ -16,7 +16,8 @@ import {
     describeDeleteFailure,
 } from "@/lib/tenantDelete.mjs";
 
-export default function DangerZone({ tenantId, businessName, appMode, presetTenantIds = [], onDeleted }) {
+/** `plain` uses the simple view's wording; the confirmation step is the same. */
+export default function DangerZone({ tenantId, businessName, appMode, presetTenantIds = [], onDeleted, plain = false }) {
     const [open, setOpen] = useState(false);
     const [typed, setTyped] = useState("");
     const [busy, setBusy] = useState(false);
@@ -50,7 +51,7 @@ export default function DangerZone({ tenantId, businessName, appMode, presetTena
         <section className="mt-8 rounded border border-red-900/70 bg-zinc-950" aria-labelledby="danger-zone-title">
             <div className="border-b border-red-900/70 px-4 sm:px-5 py-3.5 bg-red-950/20">
                 <h2 id="danger-zone-title" className="text-sm font-semibold text-red-300">
-                    Danger Zone
+                    {plain ? "Delete your account" : "Danger Zone"}
                 </h2>
             </div>
             <div className="p-4 sm:p-5">
@@ -58,8 +59,9 @@ export default function DangerZone({ tenantId, businessName, appMode, presetTena
                     <div className="text-sm text-zinc-300">
                         <p className="font-medium text-zinc-100">Delete this business</p>
                         <p className="text-xs text-zinc-400 mt-0.5">
-                            Permanently removes {businessName || tenantId}, its documents and embeddings, support
-                            tickets, recorded conversations and every administrator account. This cannot be undone.
+                            Permanently removes {businessName || tenantId}, its{" "}
+                            {plain ? "files, customer questions, saved conversations and every sign-in" : "documents and embeddings, support tickets, recorded conversations and every administrator account"}.
+                            This cannot be undone.
                         </p>
                     </div>
                     {!open && (

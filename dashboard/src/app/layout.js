@@ -16,9 +16,8 @@ const geistSans = GeistSans;
 const geistMono = GeistMono;
 
 export const metadata = {
-    title: "Support Admin Console | Multi-Tenant RAG Gateway",
-    description:
-        "Self-hosted multi-tenant customer support administration console for managing knowledge bases, tenant identity, and local LLM runtime parameters.",
+    title: "OwnHelp",
+    description: "OwnHelp: your own customer support assistant, running on your own machine.",
 };
 
 export default function RootLayout({ children }) {

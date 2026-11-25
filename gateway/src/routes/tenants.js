@@ -19,6 +19,7 @@ const { PRESET_TENANT_IDS, isPresetTenantId } = require("../config/presets");
 const { authorizeTenantAccess, clearSessionCookie } = require("../middleware/auth");
 const { parseAllowedOrigins } = require("../chat/origins");
 const { deleteTenantCascade, DeleteTenantError } = require("../tenants/deleteTenant");
+const { DASHBOARD_VIEW_ERROR, isDashboardView } = require("../tenants/dashboardView");
 
 const { validEmail, normalizePhone } = require("../chat/followUp");
 const assistantPolicy = require("../../../src/inference/system_policy.json");
@@ -66,6 +67,14 @@ function validateAndBuildUpdate(body) {
             errors.push("record_conversations must be true or false.");
         } else {
             setFields.record_conversations = body.record_conversations;
+        }
+    }
+
+    if (body.dashboard_view !== undefined) {
+        if (!isDashboardView(body.dashboard_view)) {
+            errors.push(DASHBOARD_VIEW_ERROR);
+        } else {
+            setFields.dashboard_view = body.dashboard_view;
         }
     }
 

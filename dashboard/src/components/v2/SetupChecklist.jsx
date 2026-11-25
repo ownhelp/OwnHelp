@@ -1,4 +1,4 @@
-/** Setup checklist for "/v2". Hidden once every step is done. */
+/** Setup checklist for the simple home. Hidden once every step is done. */
 
 import React from "react";
 import Link from "next/link";

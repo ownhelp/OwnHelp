@@ -19,9 +19,16 @@ import FileDropzone from "@/components/FileDropzone";
 import DocumentTable from "@/components/DocumentTable";
 import DocumentViewerModal from "@/components/DocumentViewerModal";
 import ChunkExplorer from "@/components/ChunkExplorer";
+import ViewSwitch from "@/components/ViewSwitch";
+import SimpleHome from "@/components/simple/SimpleHome";
 
-/** Page component, no props. Chunk filter/search/page state lives here and is passed to ChunkExplorer. */
-export default function IngestionHubPage() {
+/** "/" shows the simple home or the detailed ingestion hub, by the business's chosen view. */
+export default function OverviewPage() {
+    return <ViewSwitch simple={<SimpleHome />} detailed={<IngestionHubPage />} />;
+}
+
+/** Detailed view, no props. Chunk filter/search/page state lives here and is passed to ChunkExplorer. */
+function IngestionHubPage() {
     const {
         activeTenant,
         activeTenantId,

@@ -1,4 +1,4 @@
-# Admin Management Dashboard
+# OwnHelp Dashboard
 
 A Next.js 16 (App Router) admin console for a business running the self-hosted support assistant. Administrators use it to manage documentation, inspect stored vector chunks, tune the agent's runtime settings, review tickets, and set the origins allowed to embed the chat widget.
 
@@ -19,9 +19,14 @@ The dashboard is one part of the stack, alongside the Express gateway (`gateway/
 * **Conversation history (`/conversations`)**
   * Lists the chat turns recorded for the active business, grouped by conversation, with a drawer that shows each question, answer, action, confidence and cited or retrieved documents. Filter (all, answered, escalated), search, summary cards and an **Export JSON** button (same shape as `scripts/export_conversations.py`).
   * Recording is opt-in, so a new business sees an explanation of how to turn it on (Profile & Config, Conversation Recording) rather than an empty table; a business with recording on and no chats yet sees a short "no conversations yet" message. Logic lives in `src/lib/conversations.mjs`.
-* **New dashboard, beta (`/v2`)**
-  * An optional second home page; the classic overview stays the default at `/`. It shows a setup checklist (hidden once complete), document, conversation, hand-off and ticket figures, conversations per day for 14 days, the latest questions handed to a person (each opens its conversation) and the most cited documents.
-  * It uses only existing gateway endpoints and calculates in the browser (`src/lib/analytics.mjs`). Chat figures need conversation recording; without it the cards say so.
+* **Analytics (`/analytics`, Detailed view)**
+  * Over 7, 14 or 30 days: questions, escalation rate, confidence, median and 95th percentile latency, a conversations-per-day chart, and tables per day, per document (retrieved, cited, escalated, mean top score, including unused documents), by best retrieval score, and tickets by status and reason. Calculated in the browser (`src/lib/analytics.mjs`) from recorded conversations only.
+* **Simple and Detailed views**
+  * Chosen at signup and switched with the dropdown at the top of the sidebar. Stored on the business as `dashboard_view`; a business without it sees Detailed. The pages described elsewhere in this list are the Detailed view.
+  * Simple uses plain wording and one-line assistant status. So far its home page (`/`), tickets (`/tickets`), settings (`/profile`) and sidebar differ; Conversations is shared with Detailed.
+  * Simple Settings replaces the retrieval sliders with "Only close matches" (0.80, 3 chunks), "Balanced" (0.70, 4) and "Try harder to answer" (0.60, 6); other stored values show as Custom and are kept. Temperature and core policy are never changed there. Typed website addresses are reduced to exact origins.
+  * Simple tickets are called "Needs your reply": To do / Done lists and a side panel with the reason, a reply-by-email button, the conversation as plain text, the names of the files checked and private notes. Scores, chunk text and model rationale stay in Detailed (`src/lib/simpleTickets.mjs`).
+  * The Simple home shows a setup checklist (hidden once complete), file, conversation and ticket figures, an upload box, conversations per day for 14 days, the latest questions handed to a person (each opens its conversation) and the most cited files. It is calculated in the browser from existing endpoints (`src/lib/analytics.mjs`); chat figures need conversation recording.
 * **Runtime configuration (`/profile`)**
   * Agent tone (presets or free text), Business Instructions (the tenant's `system_prompt`), and sliders for temperature, max context chunks and similarity threshold.
   * The core assistant policy shows the application default until an admin clicks **Edit policy** and confirms a warning; the edit is stored as that business's `agent_config.core_policy`, and **Reset to default** removes it. The default text (`assistant_policy`) itself is never written back.

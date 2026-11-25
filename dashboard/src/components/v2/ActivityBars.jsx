@@ -7,8 +7,11 @@
 
 import React, { useState } from "react";
 
-/** Props: days = [{ key, label, count }] oldest first, from conversationsPerDay(). */
-export default function ActivityBars({ days }) {
+/**
+ * Props: days = [{ key, label, count }] oldest first, from conversationsPerDay(); showTable = false
+ * when the page already has a fuller table.
+ */
+export default function ActivityBars({ days, showTable = true }) {
     const [activeKey, setActiveKey] = useState("");
     const max = Math.max(1, ...days.map((day) => day.count));
     const active = days.find((day) => day.key === activeKey);
@@ -52,7 +55,7 @@ export default function ActivityBars({ days }) {
                 <span>{days[0]?.label}</span>
                 <span>{days[days.length - 1]?.label}</span>
             </div>
-            <details className="text-xs text-zinc-400">
+            <details className="text-xs text-zinc-400" hidden={!showTable}>
                 <summary className="cursor-pointer">Show as a table</summary>
                 <table className="mt-2 w-full max-w-xs font-mono">
                     <thead>

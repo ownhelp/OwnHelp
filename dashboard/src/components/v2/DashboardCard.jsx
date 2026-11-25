@@ -1,4 +1,4 @@
-/** Card frame and empty state shared by the "/v2" dashboard sections. */
+/** Card frame and empty state shared by the simple-view sections. */
 
 import React from "react";
 import Link from "next/link";

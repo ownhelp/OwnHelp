@@ -10,7 +10,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
     LayoutDashboard,
-    Sparkles,
+    BarChart3,
     Inbox,
     MessagesSquare,
     Sliders,
@@ -21,37 +21,20 @@ import {
 } from "lucide-react";
 import { useTenant } from "@/context/TenantContext";
 import { useAuth } from "@/context/AuthContext";
-import { fetchGatewayHealth } from "@/lib/api";
+import { fetchGatewayHealth, updateTenantConfig } from "@/lib/api";
 import { describeVectorIndex, nextHealthPollDelay } from "@/lib/health.mjs";
+import { VIEW_OPTIONS, assistantStatus, navItems, resolveView } from "@/lib/view.mjs";
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
-    {
-        name: "Overview",
-        href: "/",
-        icon: LayoutDashboard,
-    },
-    {
-        name: "Ticket Queue",
-        href: "/tickets",
-        icon: Inbox,
-    },
-    {
-        name: "Conversations",
-        href: "/conversations",
-        icon: MessagesSquare,
-    },
-    {
-        name: "Profile & Config",
-        href: "/profile",
-        icon: Sliders,
-    },
-    {
-        name: "New dashboard (beta)",
-        href: "/v2",
-        icon: Sparkles,
-    },
-];
+const NAV_ICONS = {
+    home: LayoutDashboard,
+    tickets: Inbox,
+    conversations: MessagesSquare,
+    settings: Sliders,
+    analytics: BarChart3,
+};
+
+const STATUS_DOT = { ok: "bg-emerald-500", pending: "bg-amber-400", error: "bg-red-500" };
 
 /** No props; reads the session from useAuth and the tenant list/selection from useTenant. */
 export default function Sidebar() {
@@ -70,9 +53,14 @@ export default function Sidebar() {
         activeTenant,
         setActiveTenantId,
         refreshTenants,
+        updateTenantInList,
         loading,
         error,
     } = useTenant();
+    const view = resolveView(activeTenant);
+    const simple = view === "simple";
+    const [savingView, setSavingView] = useState(false);
+    const [viewError, setViewError] = useState("");
     const [mobileOpen, setMobileOpen] = useState(false);
     const [loggingOut, setLoggingOut] = useState(false);
     const [health, setHealth] = useState(null);
@@ -116,6 +104,21 @@ export default function Sidebar() {
         presetTenants.length > 0;
     const selectableTenants = isDemoSelectorMode ? presetTenants : tenants;
 
+    const plainStatus = assistantStatus({ health, indexStatus: vectorIndex, unreachable: healthUnreachable });
+
+    // Stored on the business so the choice follows the login to other devices.
+    const handleViewChange = async (nextView) => {
+        setSavingView(true);
+        setViewError("");
+        try {
+            updateTenantInList(await updateTenantConfig(activeTenantId, { dashboard_view: nextView }));
+        } catch (err) {
+            setViewError(err.message || "Could not change the view.");
+        } finally {
+            setSavingView(false);
+        }
+    };
+
     const handleLogout = async () => {
         setLoggingOut(true);
         try {
@@ -147,10 +150,10 @@ export default function Sidebar() {
                 </button>
                 <div className="flex min-w-0 items-center gap-2">
                     <span className="shrink-0 font-semibold text-sm text-zinc-100">
-                        Admin Console
+                        OwnHelp
                     </span>
-                    <span className="truncate font-mono text-xs text-zinc-400">
-                        [{activeTenantId || "loading"}]
+                    <span className="truncate text-xs text-zinc-400">
+                        {simple ? activeTenant?.name : activeTenantId || "loading"}
                     </span>
                 </div>
             </div>
@@ -175,22 +178,34 @@ export default function Sidebar() {
                 <div className="px-4 py-4 border-b border-zinc-800">
                     <div className="flex items-center justify-between gap-2">
                         <h1 className="font-semibold text-sm text-zinc-100">
-                            Support Admin Console
+                            OwnHelp
                         </h1>
-                        <span
-                            className={cn(
-                                "rounded border px-1.5 py-0.5 font-mono text-[10px]",
-                                appMode === "preset_training"
-                                    ? "bg-amber-950/50 border-amber-800 text-amber-300"
-                                    : "bg-zinc-900 border-zinc-800 text-zinc-400"
-                            )}
-                        >
+                        <div className="relative">
+                            <select
+                                aria-label="Dashboard view"
+                                value={view}
+                                onChange={(e) => handleViewChange(e.target.value)}
+                                disabled={savingView || !activeTenant}
+                                className="appearance-none rounded border border-zinc-800 bg-zinc-900 pl-2 pr-6 py-1 text-xs text-zinc-200 focus:border-zinc-600 focus:outline-none disabled:opacity-60 cursor-pointer"
+                            >
+                                {VIEW_OPTIONS.map((option) => (
+                                    <option key={option.value} value={option.value}>
+                                        {option.label}
+                                    </option>
+                                ))}
+                            </select>
+                            <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 text-zinc-400" />
+                        </div>
+                    </div>
+                    <p className="text-xs text-zinc-500 mt-0.5">
+                        Your own customer support assistant
+                    </p>
+                    {appMode === "preset_training" && (
+                        <span className="mt-1 inline-block rounded border bg-amber-950/50 border-amber-800 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
                             {appMode}
                         </span>
-                    </div>
-                    <p className="font-mono text-xs text-zinc-500 mt-0.5">
-                        Multi-Tenant RAG Gateway
-                    </p>
+                    )}
+                    {viewError && <p className="mt-1 text-xs text-red-300 break-words">{viewError}</p>}
                 </div>
 
                 {/* Authorized Tenant Selector */}
@@ -205,7 +220,7 @@ export default function Sidebar() {
                             </label>
                         ) : (
                             <span className="text-xs font-medium text-zinc-400">
-                                Authorized Workspace
+                                {simple ? "Your business" : "Authorized Workspace"}
                             </span>
                         )}
                         <button
@@ -265,7 +280,7 @@ export default function Sidebar() {
                         </div>
                     )}
 
-                    {activeTenant && (
+                    {activeTenant && !simple && (
                         <div className="mt-2 flex items-center justify-between text-xs">
                             <span
                                 className="text-zinc-500 truncate max-w-[115px]"
@@ -288,8 +303,8 @@ export default function Sidebar() {
 
                 {/* Primary Navigation Links */}
                 <nav className="flex-1 min-h-0 px-3 py-3 space-y-1 overflow-y-auto">
-                    {NAV_ITEMS.map((item) => {
-                        const Icon = item.icon;
+                    {navItems(view).map((item) => {
+                        const Icon = NAV_ICONS[item.icon];
                         const isActive =
                             item.href === "/"
                                 ? pathname === "/"
@@ -328,32 +343,39 @@ export default function Sidebar() {
                     )}
 
                     <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
-                            <span
-                                className={cn(
-                                    "h-2 w-2 rounded-full shrink-0",
-                                    error || healthUnreachable
-                                        ? "bg-red-500"
-                                        : loading
-                                        ? "bg-amber-400"
-                                        : "bg-emerald-500"
-                                )}
-                            />
-                            <span
-                                className="truncate"
-                                title={
-                                    healthUnreachable
-                                        ? "The gateway did not answer its health check. Retrying every few seconds."
-                                        : undefined
-                                }
-                            >
-                                {healthUnreachable
-                                    ? "gateway: unreachable"
-                                    : error
-                                    ? "gateway: err"
-                                    : "gateway: ready"}
-                            </span>
-                        </div>
+                        {simple ? (
+                            <div className="flex min-w-0 items-center gap-2 text-xs text-zinc-300">
+                                <span className={cn("h-2 w-2 rounded-full shrink-0", STATUS_DOT[plainStatus.tone])} />
+                                <span>{plainStatus.label}</span>
+                            </div>
+                        ) : (
+                            <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
+                                <span
+                                    className={cn(
+                                        "h-2 w-2 rounded-full shrink-0",
+                                        error || healthUnreachable
+                                            ? "bg-red-500"
+                                            : loading
+                                            ? "bg-amber-400"
+                                            : "bg-emerald-500"
+                                    )}
+                                />
+                                <span
+                                    className="truncate"
+                                    title={
+                                        healthUnreachable
+                                            ? "The gateway did not answer its health check. Retrying every few seconds."
+                                            : undefined
+                                    }
+                                >
+                                    {healthUnreachable
+                                        ? "gateway: unreachable"
+                                        : error
+                                        ? "gateway: err"
+                                        : "gateway: ready"}
+                                </span>
+                            </div>
+                        )}
 
                         <button
                             type="button"
@@ -365,7 +387,7 @@ export default function Sidebar() {
                         </button>
                     </div>
 
-                    {health && vectorIndex && (
+                    {!simple && health && vectorIndex && (
                         <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between font-mono text-[10px] text-zinc-500">
                             <span
                                 data-testid="vector-index-state"
@@ -398,7 +420,7 @@ export default function Sidebar() {
                         </div>
                     )}
 
-                    {vectorIndex && !vectorIndex.ready && vectorIndex.message && (
+                    {!simple && vectorIndex && !vectorIndex.ready && vectorIndex.message && (
                         <p
                             data-testid="vector-index-message"
                             className={cn(
