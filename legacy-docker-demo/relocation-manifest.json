@@ -1,0 +1,353 @@
+{
+    "source_root": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390",
+    "source_commit": "1d8cb0ae98b287a6804b453d29628d3dd31dbd9f",
+    "moves": [
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/docker-compose.demo.yml",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/docker-compose.demo.yml"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.env.demo.example",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.env.demo.example"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/gateway/Dockerfile",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/gateway/Dockerfile"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/dashboard/Dockerfile",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/dashboard/Dockerfile"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/scripts/setup_demo.sh",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/scripts/setup_demo.sh"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/scripts/seed_demo.py",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/scripts/seed_demo.py"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/src/demo_setup",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/src/demo_setup"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/tests/test_demo_setup.py",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/tests/test_demo_setup.py"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.env.demo.local",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.env.demo.local"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/logs/demo_seed_summary.json",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/logs/demo_seed_summary.json"
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/logs/.hf_cache_empty",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/logs/.hf_cache_empty"
+        }
+    ],
+    "files": [
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/docker-compose.demo.yml",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/docker-compose.demo.yml",
+            "tracked": true,
+            "size": 6871,
+            "inode": 7508423,
+            "device": 66306,
+            "mtime_ns": 1794207198434854079
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.env.demo.example",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.env.demo.example",
+            "tracked": true,
+            "size": 1575,
+            "inode": 7508131,
+            "device": 66306,
+            "mtime_ns": 1793806547906592274
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/gateway/Dockerfile",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/gateway/Dockerfile",
+            "tracked": true,
+            "size": 1920,
+            "inode": 10620806,
+            "device": 66306,
+            "mtime_ns": 1794207198438251879
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/dashboard/Dockerfile",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/dashboard/Dockerfile",
+            "tracked": true,
+            "size": 564,
+            "inode": 10618410,
+            "device": 66306,
+            "mtime_ns": 1793806547907592279
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/scripts/setup_demo.sh",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/scripts/setup_demo.sh",
+            "tracked": true,
+            "size": 9583,
+            "inode": 8003842,
+            "device": 66306,
+            "mtime_ns": 1793806547974592598
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/scripts/seed_demo.py",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/scripts/seed_demo.py",
+            "tracked": true,
+            "size": 6484,
+            "inode": 8003841,
+            "device": 66306,
+            "mtime_ns": 1793806547974592598
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/src/demo_setup/seeder.py",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/src/demo_setup/seeder.py",
+            "tracked": true,
+            "size": 36895,
+            "inode": 8270562,
+            "device": 66306,
+            "mtime_ns": 1793806547976914273
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/src/demo_setup/__init__.py",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/src/demo_setup/__init__.py",
+            "tracked": true,
+            "size": 1046,
+            "inode": 8270561,
+            "device": 66306,
+            "mtime_ns": 1793806547976914273
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/tests/test_demo_setup.py",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/tests/test_demo_setup.py",
+            "tracked": true,
+            "size": 21106,
+            "inode": 8270575,
+            "device": 66306,
+            "mtime_ns": 1793806547979592622
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.env.demo.local",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.env.demo.local",
+            "tracked": false,
+            "size": 1008,
+            "inode": 7508738,
+            "device": 66306,
+            "mtime_ns": 1793601579399819859
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/config.json",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/config.json",
+            "tracked": false,
+            "size": 20,
+            "inode": 7762181,
+            "device": 66306,
+            "mtime_ns": 1794268163107665365
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/.token_seed.lock",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/.token_seed.lock",
+            "tracked": false,
+            "size": 0,
+            "inode": 7762191,
+            "device": 66306,
+            "mtime_ns": 1793597912452834287
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/.token_seed",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/.token_seed",
+            "tracked": false,
+            "size": 74,
+            "inode": 7762192,
+            "device": 66306,
+            "mtime_ns": 1793600032271257616
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/.lock",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/.lock",
+            "tracked": false,
+            "size": 0,
+            "inode": 7762188,
+            "device": 66306,
+            "mtime_ns": 1793597911691226940
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/current",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/current",
+            "tracked": false,
+            "size": 62,
+            "inode": 7745738,
+            "device": 66306,
+            "mtime_ns": 1793600032191257072
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/.buildNodeID",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/.buildNodeID",
+            "tracked": false,
+            "size": 16,
+            "inode": 7762190,
+            "device": 66306,
+            "mtime_ns": 1793597911696829147
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/activity/default",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/activity/default",
+            "tracked": false,
+            "size": 20,
+            "inode": 7900324,
+            "device": 66306,
+            "mtime_ns": 1793600032193003373
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/version",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/version",
+            "tracked": false,
+            "size": 1,
+            "inode": 7900319,
+            "device": 66306,
+            "mtime_ns": 1793597911705829208
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/__group__/w057xmn8zl2k6w42fw6ph7h6z",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/__group__/w057xmn8zl2k6w42fw6ph7h6z",
+            "tracked": false,
+            "size": 60,
+            "inode": 7900321,
+            "device": 66306,
+            "mtime_ns": 1793598428664345856
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/__group__/yht06l247r1l0ksfispdx1rvo",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/__group__/yht06l247r1l0ksfispdx1rvo",
+            "tracked": false,
+            "size": 60,
+            "inode": 7900320,
+            "device": 66306,
+            "mtime_ns": 1793598427585338513
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/__group__/j7qk08x6gc6xdo4u3me64fpro",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/__group__/j7qk08x6gc6xdo4u3me64fpro",
+            "tracked": false,
+            "size": 116,
+            "inode": 7900318,
+            "device": 66306,
+            "mtime_ns": 1793597911705829208
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/__group__/usi0u5gzagu645x9chfpgw0t5",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/__group__/usi0u5gzagu645x9chfpgw0t5",
+            "tracked": false,
+            "size": 60,
+            "inode": 7900315,
+            "device": 66306,
+            "mtime_ns": 1793598323913633085
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/__group__/ruhcns9qn32bzc0u2zyjhtp12",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/__group__/ruhcns9qn32bzc0u2zyjhtp12",
+            "tracked": false,
+            "size": 60,
+            "inode": 7900322,
+            "device": 66306,
+            "mtime_ns": 1793600030527245749
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/__group__/rddr4r3lkp4xmb7qxvwtvo5mq",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/__group__/rddr4r3lkp4xmb7qxvwtvo5mq",
+            "tracked": false,
+            "size": 60,
+            "inode": 7900323,
+            "device": 66306,
+            "mtime_ns": 1793600032199257126
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/default/default/qg3dks6coobd5atw6nfxutlgw",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/default/default/qg3dks6coobd5atw6nfxutlgw",
+            "tracked": false,
+            "size": 222,
+            "inode": 8270514,
+            "device": 66306,
+            "mtime_ns": 1793598427641338895
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/default/default/qr9odqsrusmn1kb1x60bys9v0",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/default/default/qr9odqsrusmn1kb1x60bys9v0",
+            "tracked": false,
+            "size": 222,
+            "inode": 8270515,
+            "device": 66306,
+            "mtime_ns": 1793598323971633479
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/default/default/s1skv6w7f4oywgti6kxw92a1q",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/default/default/s1skv6w7f4oywgti6kxw92a1q",
+            "tracked": false,
+            "size": 222,
+            "inode": 8270522,
+            "device": 66306,
+            "mtime_ns": 1793597911772829663
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/default/default/lo98mbfcxljjc78zd5xbcfz3o",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/default/default/lo98mbfcxljjc78zd5xbcfz3o",
+            "tracked": false,
+            "size": 218,
+            "inode": 8270521,
+            "device": 66306,
+            "mtime_ns": 1793597911759372164
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/default/default/nlrvvdongvepg7xmo980cfubi",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/default/default/nlrvvdongvepg7xmo980cfubi",
+            "tracked": false,
+            "size": 218,
+            "inode": 8270529,
+            "device": 66306,
+            "mtime_ns": 1793600032252257487
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/default/default/dva8widaqq9htjs6jn4a0oee6",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/default/default/dva8widaqq9htjs6jn4a0oee6",
+            "tracked": false,
+            "size": 215,
+            "inode": 8270523,
+            "device": 66306,
+            "mtime_ns": 1793597911785829752
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/default/default/1kfkdxds65k7s8ku4b1pefpwl",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/default/default/1kfkdxds65k7s8ku4b1pefpwl",
+            "tracked": false,
+            "size": 222,
+            "inode": 8270526,
+            "device": 66306,
+            "mtime_ns": 1793600030585246144
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/.docker-demo-config/buildx/refs/default/default/k6vpt4pw4teiaifydddoc2sil",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/.docker-demo-config/buildx/refs/default/default/k6vpt4pw4teiaifydddoc2sil",
+            "tracked": false,
+            "size": 218,
+            "inode": 8270527,
+            "device": 66306,
+            "mtime_ns": 1793598428712346182
+        },
+        {
+            "original": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390/logs/demo_seed_summary.json",
+            "archived": "/home/jucruz/MySchoolWork/year3/FallQuarter/PRO390-archive/legacy-docker-demo/logs/demo_seed_summary.json",
+            "tracked": false,
+            "size": 2551,
+            "inode": 8164106,
+            "device": 66306,
+            "mtime_ns": 1794265688019918183
+        }
+    ]
+}

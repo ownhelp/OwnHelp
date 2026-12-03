@@ -1,0 +1,81 @@
+{
+    "mode": "execute",
+    "status": "ready",
+    "ready": true,
+    "seed_version": "2026.11.slice5.v1",
+    "manifest_sha256": "a15969c85526f5560a71371f107262669589eb40e2c2c940cd7d584469f1ddb8",
+    "started_at": "2026-11-09T23:08:00.208956+00:00",
+    "completed_at": "2026-11-09T23:08:08.015057+00:00",
+    "duration_seconds": 7.806,
+    "target": {
+        "app_mode": "preset_training",
+        "redacted_target": "mongodb://mongodb-demo:27017",
+        "host": "mongodb-demo",
+        "database_name": "capstone_demo",
+        "standard_database_name": "rag_knowledge_base"
+    },
+    "model_and_index": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "embedding_dimensions": 384,
+        "vector_collection": "doc_vectors",
+        "vector_index_name": "vector_index",
+        "index_action": "already_exists",
+        "index_ready": true,
+        "vector_search_smoke_query": {
+            "verified": true,
+            "tenant_id": "iron_and_oak",
+            "result_count": 4,
+            "top_doc_id": "CARE_GUIDE",
+            "top_score": 0.9153238534927368
+        }
+    },
+    "counts": {
+        "businesses": {
+            "inserted": 0,
+            "unchanged": 5,
+            "changed": 0,
+            "skipped_user_modified": 0
+        },
+        "tickets": {
+            "inserted": 0,
+            "unchanged": 12,
+            "changed": 0,
+            "skipped_user_modified": 0
+        },
+        "documents_and_vectors": {
+            "tenants_ingested": 0,
+            "tenants_unchanged": 5,
+            "documents_indexed": 0,
+            "chunks_inserted": 0,
+            "chunks_existing": 341,
+            "by_tenant": {
+                "cinder_and_salt": {
+                    "action": "unchanged",
+                    "documents": 6,
+                    "chunks": 63
+                },
+                "harbor_view": {
+                    "action": "unchanged",
+                    "documents": 6,
+                    "chunks": 61
+                },
+                "iron_and_oak": {
+                    "action": "unchanged",
+                    "documents": 6,
+                    "chunks": 67
+                },
+                "kettle_and_loom": {
+                    "action": "unchanged",
+                    "documents": 6,
+                    "chunks": 69
+                },
+                "northstar_auto": {
+                    "action": "unchanged",
+                    "documents": 6,
+                    "chunks": 81
+                }
+            }
+        }
+    },
+    "errors": []
+}
