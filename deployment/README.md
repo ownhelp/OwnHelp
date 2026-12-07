@@ -21,15 +21,22 @@ Files covered here:
 
 - Docker Engine with the Compose plugin (`docker compose`).
 - An NVIDIA GPU, the NVIDIA driver, and the NVIDIA Container Toolkit. `compose.yaml` reserves all GPUs for the `ollama` service (`driver: nvidia`, `capabilities: [gpu]`); on a host without them the service cannot start. To confirm the toolkit works before starting, run `docker run --rm --gpus all <any CUDA or ollama image> nvidia-smi`. On a CPU-only host, remove the `deploy.resources.reservations` block from the `ollama` service in a local copy of the file. Inference is much slower without a GPU.
-- The fine-tuned GGUF `Llama-3.2-3B-Instruct.Q8_0.gguf` in a host directory outside the repository, and its SHA-256.
+- The fine-tuned GGUF `Llama-3.2-3B-Instruct.Q8_0.gguf` in a host directory outside the repository, and its SHA-256. It is published at [huggingface.co/CruzJuan04/Llama-3.2-3B-OwnHelp-GGUF](https://huggingface.co/CruzJuan04/Llama-3.2-3B-OwnHelp-GGUF) with a `SHA256SUMS` file (Q8_0 digest `ad90a5eaf4353415544e5689cd6947f82f64cba7367ea689c9d3875bddb87e76`). The stack does not download it; see the quick start.
 - Free host ports for the gateway (default 4002) and dashboard (default 3002). Both are bound to `127.0.0.1` only.
 - A MongoDB Atlas cluster (a free M0 cluster works for small installations), a database user with read/write access, and a network access rule that allows this machine. The cluster must support Atlas Vector Search.
 
 ## Quick start
 
 ```bash
-sha256sum /path/to/model-dir/Llama-3.2-3B-Instruct.Q8_0.gguf     # note the digest
-python scripts/setup_stack.py --model-dir /path/to/model-dir --model-sha256 <digest>
+# 1. Download the model once and verify it
+mkdir -p /path/to/model-dir && cd /path/to/model-dir
+curl -L -O https://huggingface.co/CruzJuan04/Llama-3.2-3B-OwnHelp-GGUF/resolve/main/Llama-3.2-3B-Instruct.Q8_0.gguf
+curl -L -O https://huggingface.co/CruzJuan04/Llama-3.2-3B-OwnHelp-GGUF/resolve/main/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing      # must print "Llama-3.2-3B-Instruct.Q8_0.gguf: OK"
+cd -
+# 2. Configure and start (from the repository root)
+python scripts/setup_stack.py --model-dir /path/to/model-dir \
+  --model-sha256 ad90a5eaf4353415544e5689cd6947f82f64cba7367ea689c9d3875bddb87e76
 docker compose up -d --wait
 ```
 
