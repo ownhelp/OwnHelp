@@ -12,15 +12,18 @@
  */
 
 import BusinessPhoneInput from "@/components/BusinessPhoneInput";
-import { splitContactPhone, validateContactFields } from "@/lib/contactValidation.mjs";
+import { validateContactFields } from "@/lib/contactValidation.mjs";
+import ViewSwitch from "@/components/ViewSwitch";
+import SimpleSettings from "@/components/simple/SimpleSettings";
 import React, { useState, useEffect, useCallback } from "react";
 import { useTenant } from "@/context/TenantContext";
+import { useAuth } from "@/context/AuthContext";
+import DangerZone from "@/components/DangerZone";
 import { fetchTenantConfig, updateTenantConfig } from "@/lib/api";
 import ConfigSlider from "@/components/ConfigSlider";
 import { Switch } from "@/components/ui/switch";
 import { DEFAULT_AGENT_TONE, TONE_PRESETS } from "@/lib/agentDefaults.mjs";
-import { originsToText } from "@/lib/origins.mjs";
-import { defaultAgentConfig, profilePayload, readAssistantPolicy } from "@/lib/profile.mjs";
+import { defaultAgentConfig, normalizeDocToForm, profilePayload } from "@/lib/profile.mjs";
 
 const INITIAL_FORM = {
     tenant_id: "",
@@ -47,49 +50,19 @@ const INITIAL_FORM = {
     updated_at: null,
 };
 
-// Maps the gateway's business document to form state. The fallbacks match the gateway's defaults,
-// so an older document missing a field still renders; the phone is split into number and extension.
-function normalizeDocToForm(doc) {
-    const phone = splitContactPhone(doc?.contact_phone || "");
-    return {
-        tenant_id: doc?.tenant_id || "",
-        name: doc?.name || "",
-        industry: doc?.industry || "",
-        contact_email: doc?.contact_email || "",
-        contact_phone: phone.number,
-        contact_phone_extension: phone.extension,
-        assistant_policy: readAssistantPolicy(doc),
-        team_name: doc?.team_name || "",
-        allowed_origins: originsToText(doc?.widget_config?.allowed_origins),
-        record_conversations: doc?.record_conversations === true,
-        agent_config: {
-            system_prompt: doc?.agent_config?.system_prompt || "",
-            core_policy: doc?.agent_config?.core_policy || "",
-            agent_tone: doc?.agent_config?.agent_tone || DEFAULT_AGENT_TONE,
-            temperature:
-                typeof doc?.agent_config?.temperature === "number"
-                    ? doc.agent_config.temperature
-                    : 0.2,
-            max_context_chunks:
-                typeof doc?.agent_config?.max_context_chunks === "number"
-                    ? doc.agent_config.max_context_chunks
-                    : 4,
-            similarity_threshold:
-                typeof doc?.agent_config?.similarity_threshold === "number"
-                    ? doc.agent_config.similarity_threshold
-                    : 0.7,
-        },
-        updated_at: doc?.updated_at || null,
-    };
+/** "/profile" shows plain settings or the detailed profile form, by the business's chosen view. */
+export default function ProfileRoute() {
+    return <ViewSwitch simple={<SimpleSettings />} detailed={<ProfilePage />} />;
 }
 
-/** Page component, no props; edits the active tenant from TenantContext. */
-export default function ProfilePage() {
+/** Detailed view, no props; edits the active tenant from TenantContext. */
+function ProfilePage() {
     const {
         activeTenantId,
         updateTenantInList,
         loading: tenantsLoading,
     } = useTenant();
+    const { appMode, clearSessionState } = useAuth();
 
     const [form, setForm] = useState(INITIAL_FORM);
     const [savedSnapshot, setSavedSnapshot] = useState(INITIAL_FORM);
@@ -1027,6 +1000,16 @@ export default function ProfilePage() {
                             </div>
                         </div>
                     </form>
+                )}
+
+                {/* Outside the form on purpose: its buttons must never submit the profile. */}
+                {!tenantsLoading && !loadingConfig && activeTenantId && (
+                    <DangerZone
+                        tenantId={activeTenantId}
+                        businessName={savedSnapshot.name}
+                        appMode={appMode}
+                        onDeleted={clearSessionState}
+                    />
                 )}
             </main>
         </div>

@@ -52,6 +52,7 @@ const {
 const tenantsRouter = require("./routes/tenants");
 const documentsRouter = require("./routes/documents");
 const ticketsRouter = require("./routes/tickets");
+const conversationsRouter = require("./routes/conversations");
 const { router: chatRouter } = require("./routes/chat");
 const { router: widgetRouter } = require("./routes/widget");
 
@@ -218,6 +219,7 @@ function createApp() {
     app.use("/api/tenants", tenantsRouter);
     app.use("/api", documentsRouter);
     app.use("/api", ticketsRouter);
+    app.use("/api", conversationsRouter);
 
     return app;
 }

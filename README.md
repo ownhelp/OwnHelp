@@ -29,19 +29,33 @@ It is self-hosted. A fine-tuned open-source model (`Llama-3.2-3B-Instruct`) runs
 
 - A computer or server with an NVIDIA GPU, Docker with the Compose plugin, and the NVIDIA Container Toolkit.
 - A MongoDB Atlas cluster with Vector Search and a database user.
-- The fine-tuned model file (GGUF) in a folder outside this repository. The project does not download model weights.
+- The fine-tuned model file (GGUF), published on Hugging Face at [CruzJuan04/Llama-3.2-3B-OwnHelp-GGUF](https://huggingface.co/CruzJuan04/Llama-3.2-3B-OwnHelp-GGUF). Download it once into a folder outside this repository (step 1); `docker compose up` does not download it for you.
 - A domain name, if you want the assistant on a public website (step 2).
 
 Full prerequisites and GPU setup are in the [deployment guide](deployment/README.md).
 
 ### 1. Install and start
 
+Download the model (3.4 GB, Q8_0) and check it against the published checksum:
+
+```bash
+mkdir -p ~/models/ownhelp && cd ~/models/ownhelp
+curl -L -O https://huggingface.co/CruzJuan04/Llama-3.2-3B-OwnHelp-GGUF/resolve/main/Llama-3.2-3B-Instruct.Q8_0.gguf
+curl -L -O https://huggingface.co/CruzJuan04/Llama-3.2-3B-OwnHelp-GGUF/resolve/main/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing      # must print "Llama-3.2-3B-Instruct.Q8_0.gguf: OK"
+cd -
+```
+
+Then configure and start the stack from this repository:
+
 ```bash
 python3 scripts/setup_stack.py \
-  --model-dir /absolute/path/to/model-dir \
-  --model-sha256 YOUR_VERIFIED_64_CHARACTER_SHA256
+  --model-dir ~/models/ownhelp \
+  --model-sha256 ad90a5eaf4353415544e5689cd6947f82f64cba7367ea689c9d3875bddb87e76
 docker compose up -d --wait --wait-timeout 900
 ```
+
+The first start imports the model into the stack's own Ollama container; later starts reuse it.
 
 `setup_stack.py` verifies the checksum, asks for your Atlas connection string at a hidden prompt (or reads `MONGODB_URI` from the environment), and writes `.env` once, which Docker Compose reads automatically (no `--env-file` flag). It never overwrites an existing file, so if you have an older development `.env`, rename it to `.env.dev` first. Keep that file private. You can instead copy [`.env.example`](.env.example) and fill in every placeholder.
 

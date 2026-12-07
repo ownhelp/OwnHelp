@@ -9,24 +9,34 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useTenant } from "@/context/TenantContext";
+import { useUploads } from "@/context/UploadContext";
 import {
     fetchTenantDocuments,
     fetchTenantChunks,
-    uploadTenantDocument,
+    deleteTenantDocument,
+    deleteTenantChunk,
 } from "@/lib/api";
 import MetricCard from "@/components/MetricCard";
 import FileDropzone from "@/components/FileDropzone";
 import DocumentTable from "@/components/DocumentTable";
 import DocumentViewerModal from "@/components/DocumentViewerModal";
 import ChunkExplorer from "@/components/ChunkExplorer";
+import ViewSwitch from "@/components/ViewSwitch";
+import SimpleHome from "@/components/simple/SimpleHome";
 
-/** Page component, no props. Chunk filter/search/page state lives here and is passed to ChunkExplorer. */
-export default function IngestionHubPage() {
+/** "/" shows the simple home or the detailed ingestion hub, by the business's chosen view. */
+export default function OverviewPage() {
+    return <ViewSwitch simple={<SimpleHome />} detailed={<IngestionHubPage />} />;
+}
+
+/** Detailed view, no props. Chunk filter/search/page state lives here and is passed to ChunkExplorer. */
+function IngestionHubPage() {
     const {
         activeTenant,
         activeTenantId,
         loading: tenantsLoading,
     } = useTenant();
+    const { enqueue, uploadsDone } = useUploads();
 
     const [documents, setDocuments] = useState([]);
     const [loadingDocs, setLoadingDocs] = useState(false);
@@ -173,42 +183,22 @@ export default function IngestionHubPage() {
         return () => {
             cancelled = true;
         };
-    }, [activeTenantId, chunkDocFilter, chunkSearch, chunkPage]);
+    }, [activeTenantId, chunkDocFilter, chunkSearch, chunkPage, uploadsDone]);
 
-    const handleUploadDocument = useCallback(
-        async ({ file, overwrite = true, docId = "", onStage }) => {
-            if (!activeTenantId) {
-                throw new Error("No active tenant selected.");
-            }
-
-            // onStage is forwarded so the dropzone shows the gateway's real upload stages.
-            const summary = await uploadTenantDocument({
-                file,
-                tenantId: activeTenantId,
-                overwrite,
-                docId,
-                onStage,
-            });
-
-            await refreshAllData(
-                activeTenantId,
-                chunkDocFilter,
-                chunkSearch,
-                1
-            );
-            setChunkPage(1);
-            setTargetDocId("");
-
-            showToast(
-                "success",
-                "Document Indexed to Atlas",
-                `${summary.doc_id} (${summary.chunks_created} vector chunks written to doc_vectors).`
-            );
-
-            return summary;
-        },
-        [activeTenantId, chunkDocFilter, chunkSearch, refreshAllData, showToast]
-    );
+    // Reload the document list when a background upload is stored (the chunk effect above does the rest).
+    useEffect(() => {
+        if (!activeTenantId || !uploadsDone) return;
+        let cancelled = false;
+        fetchTenantDocuments(activeTenantId)
+            .then((docsList) => {
+                if (!cancelled) setDocuments(docsList);
+            })
+            // Keep the previous list; the Refresh button reports gateway errors.
+            .catch(() => {});
+        return () => {
+            cancelled = true;
+        };
+    }, [activeTenantId, uploadsDone]);
 
     // Metric-card values; the defaults (0.7 threshold, 4 chunks, 0.2 temperature) mirror the gateway's
     // agent_config defaults and only show until the tenant's own config arrives.
@@ -343,7 +333,9 @@ export default function IngestionHubPage() {
                     tenantId={activeTenantId}
                     targetDocId={targetDocId}
                     onClearTargetDocId={() => setTargetDocId("")}
-                    onUploadFile={handleUploadDocument}
+                    onAddFiles={(files, options) =>
+                        enqueue(files, { ...options, tenantId: activeTenantId })
+                    }
                 />
 
                 {/* 3. Document Management Table */}
@@ -352,7 +344,19 @@ export default function IngestionHubPage() {
                     loading={loadingDocs}
                     onViewDocument={(docId) => setViewingDocId(docId)}
                     onSelectTargetDoc={(docId) => setTargetDocId(docId)}
-                    onReuploadDocument={handleUploadDocument}
+                    onReuploadDocument={({ file, docId }) => {
+                        enqueue([file], { tenantId: activeTenantId, target: docId });
+                        setTargetDocId("");
+                    }}
+                    onDeleteDocument={async (docId) => {
+                        await deleteTenantDocument(activeTenantId, docId);
+                        // Drop a filter or pending replacement that points at the removed document.
+                        setChunkDocFilter("");
+                        setChunkPage(1);
+                        setTargetDocId("");
+                        showToast("success", "Document deleted", `${docId} was removed from doc_vectors.`);
+                        await refreshAllData(activeTenantId, "", chunkSearch, 1);
+                    }}
                 />
 
                 {/* 4. Vector Chunk Explorer */}
@@ -374,6 +378,17 @@ export default function IngestionHubPage() {
                         setChunkPage(1);
                     }}
                     onChangePage={(nextPage) => setChunkPage(nextPage)}
+                    onDeleteChunk={async (chunk) => {
+                        await deleteTenantChunk(activeTenantId, chunk.doc_id, chunk.chunk_index);
+                        // Step back if this emptied the page, and drop a filter on a document that is now gone.
+                        const page = chunksData.chunks.length === 1 && chunkPage > 1 ? chunkPage - 1 : chunkPage;
+                        const lastOfDoc = documents.find((d) => d.doc_id === chunk.doc_id)?.chunk_count === 1;
+                        const docFilter = lastOfDoc && chunkDocFilter === chunk.doc_id ? "" : chunkDocFilter;
+                        setChunkPage(page);
+                        setChunkDocFilter(docFilter);
+                        showToast("success", "Chunk deleted", `Chunk #${chunk.chunk_index} of ${chunk.doc_id} was removed.`);
+                        await refreshAllData(activeTenantId, docFilter, chunkSearch, page);
+                    }}
                 />
             </main>
 

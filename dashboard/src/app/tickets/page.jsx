@@ -8,10 +8,12 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useTenant } from "@/context/TenantContext";
-import { fetchTenantTickets, updateTicketStatus } from "@/lib/api";
+import { deleteTicket, fetchTenantTickets, updateTicketStatus } from "@/lib/api";
 import MetricCard from "@/components/MetricCard";
 import TicketTable from "@/components/TicketTable";
 import TicketDetailModal from "@/components/TicketDetailModal";
+import ViewSwitch from "@/components/ViewSwitch";
+import SimpleTickets from "@/components/simple/SimpleTickets";
 
 const STATUS_FILTERS = [
     { key: "all", label: "All" },
@@ -20,12 +22,17 @@ const STATUS_FILTERS = [
     { key: "flagged", label: "Flagged" },
 ];
 
+/** "/tickets" shows the plain or the detailed queue, by the business's chosen view. */
+export default function TicketsRoute() {
+    return <ViewSwitch simple={<SimpleTickets />} detailed={<TicketsPage />} />;
+}
+
 /**
- * Page component, no props. All tickets are fetched once per tenant (status "all"); the status
+ * Detailed view, no props. All tickets are fetched once per tenant (status "all"); the status
  * filter, search box and the count badges are then computed client-side, so switching filters needs
  * no request and the counts always cover the whole queue.
  */
-export default function TicketsPage() {
+function TicketsPage() {
     const {
         activeTenant,
         activeTenantId,
@@ -394,6 +401,12 @@ export default function TicketsPage() {
                     updating={updatingTicket}
                     onClose={() => setSelectedTicketId("")}
                     onUpdateTicket={handleUpdateTicket}
+                    onDeleteTicket={async (ticketId) => {
+                        await deleteTicket(ticketId);
+                        setSelectedTicketId("");
+                        setAllTickets((prev) => prev.filter((item) => item.ticket_id !== ticketId));
+                        showToast("success", "Ticket deleted", `${ticketId} was removed.`);
+                    }}
                 />
             )}
         </div>

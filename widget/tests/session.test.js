@@ -25,6 +25,17 @@ test("different tenants get different ids", () => {
     assert.notEqual(getSessionId("a", storage), getSessionId("b", storage));
 });
 
+test("npm and gateway builds keep separate, tagged ids for the same tenant", () => {
+    const storage = fakeStorage();
+    const npm = getSessionId("a", storage, "npm");
+    const gateway = getSessionId("a", storage, "gateway");
+    assert.match(npm, /-npm$/);
+    assert.match(gateway, /-gateway$/);
+    assert.notEqual(npm, gateway);
+    assert.equal(getSessionId("a", storage, "npm"), npm);
+    assert.equal(getSessionId("a", storage), npm, "unbuilt code defaults to npm");
+});
+
 test("works when storage throws (private mode / blocked storage)", () => {
     const broken = {
         getItem() {

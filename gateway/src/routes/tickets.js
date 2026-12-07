@@ -14,6 +14,7 @@
 const express = require("express");
 const { getTicketLogsCollection } = require("../db/mongo");
 const { authorizeTenantAccess } = require("../middleware/auth");
+const { authorizeDelete } = require("../middleware/deleteAccess");
 
 const router = express.Router();
 
@@ -391,6 +392,33 @@ router.patch("/tickets/:ticketId", async (req, res) => {
         return res.status(500).json({
             error: "Failed to update ticket.",
         });
+    }
+});
+
+/**
+ * DELETE /api/tickets/:ticketId
+ * Auth: administrator session. Removes one ticket, scoped by BOTH ticket_id and the session's
+ * tenant_id. Response 200 { status, ticket_id }; 400 bad id; 403 demo login; 404 unknown ticket.
+ */
+router.delete("/tickets/:ticketId", async (req, res) => {
+    try {
+        const authorizedTenantId = authorizeDelete(req, res);
+        if (!authorizedTenantId) return;
+
+        const { ticketId } = req.params;
+        if (!TICKET_ID_PATTERN.test(ticketId)) {
+            return res.status(400).json({ error: "Invalid ticket identifier." });
+        }
+
+        const ticketLogs = await getTicketLogsCollection();
+        const result = await ticketLogs.deleteOne({ ticket_id: ticketId, tenant_id: authorizedTenantId });
+        if (!result.deletedCount) {
+            return res.status(404).json({ error: `Ticket '${ticketId}' not found.` });
+        }
+        return res.json({ status: "deleted", ticket_id: ticketId });
+    } catch (error) {
+        console.error("[DELETE /api/tickets/:ticketId] Error:", error.message);
+        return res.status(500).json({ error: "Failed to delete the ticket." });
     }
 });
 

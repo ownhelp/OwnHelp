@@ -63,22 +63,22 @@ export default function LoginPage() {
                 {/* Header */}
                 <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                        <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                            Support Admin Console
-                        </span>
-                        <span className="rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 font-mono text-[11px] text-zinc-300">
-                            mode: {appMode}
-                        </span>
+                        <span className="text-base font-semibold text-zinc-100">OwnHelp</span>
+                        {isPresetMode && (
+                            <span className="rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+                                mode: {appMode}
+                            </span>
+                        )}
                     </div>
                     <h1 className="text-xl font-semibold text-zinc-100">
                         {isPresetMode
                             ? "Preset Training Workspace"
-                            : "Sign in to your workspace"}
+                            : "Sign in to your account"}
                     </h1>
                     <p className="text-xs text-zinc-400">
                         {isPresetMode
                             ? "Select a synthetic training business below to launch a scoped demo session."
-                            : "Enter your administrator credentials to manage your tenant knowledge base and runtime configuration."}
+                            : "Manage what your assistant knows and see what customers ask."}
                     </p>
                 </div>
 
@@ -106,7 +106,7 @@ export default function LoginPage() {
                                     htmlFor="login-email"
                                     className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
-                                    Work Email
+                                    Email
                                 </label>
                                 <input
                                     id="login-email"
@@ -152,13 +152,13 @@ export default function LoginPage() {
 
                         <div className="mt-5 pt-4 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
                             <span className="text-zinc-400">
-                                New business deployment?
+                                New to OwnHelp?
                             </span>
                             <Link
                                 href="/signup"
                                 className="font-medium text-zinc-200 hover:text-white underline underline-offset-4"
                             >
-                                Complete onboarding &rarr;
+                                Set up your business &rarr;
                             </Link>
                         </div>
                     </div>

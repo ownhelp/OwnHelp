@@ -28,6 +28,7 @@ const {
     isValidDocId,
 } = require("../config/presets");
 const { authorizeTenantAccess } = require("../middleware/auth");
+const { authorizeDelete } = require("../middleware/deleteAccess");
 
 const router = express.Router();
 
@@ -603,6 +604,76 @@ router.get("/tenants/:tenantId/documents", async (req, res) => {
         return res.status(500).json({
             error: "Failed to fetch tenant documents.",
         });
+    }
+});
+
+/**
+ * DELETE /api/tenants/:tenantId/documents/:docId
+ * Auth: administrator session. Removes every stored chunk of one document, so the assistant stops
+ * using it. Response 200 { status, doc_id, deleted_chunks }; 400 bad docId; 403 wrong tenant, demo
+ * login or preset training tenant (its documents are evaluation data); 404 unknown document.
+ */
+router.delete("/tenants/:tenantId/documents/:docId", async (req, res) => {
+    try {
+        const authorizedTenantId = authorizeDelete(req, res, req.params.tenantId);
+        if (!authorizedTenantId) return;
+
+        if (isPresetTenantId(authorizedTenantId)) {
+            return res.status(403).json({ error: "Preset training documents cannot be deleted." });
+        }
+        const { docId } = req.params;
+        if (!isValidDocId(docId)) {
+            return res.status(400).json({ error: "Invalid document identifier." });
+        }
+
+        const docVectors = await getDocVectorsCollection();
+        const result = await docVectors.deleteMany({ tenant_id: authorizedTenantId, doc_id: docId });
+        if (!result.deletedCount) {
+            return res.status(404).json({ error: "Document not found." });
+        }
+        return res.json({ status: "deleted", doc_id: docId, deleted_chunks: result.deletedCount });
+    } catch (error) {
+        console.error("[DELETE /api/tenants/:tenantId/documents] Error:", error.message);
+        return res.status(500).json({ error: "Failed to delete the document." });
+    }
+});
+
+/**
+ * DELETE /api/tenants/:tenantId/chunks/:docId/:chunkIndex
+ * Auth: administrator session. Removes one stored chunk; the other chunks keep their indexes, and
+ * removing the last one removes the document. Response 200 { status, doc_id, chunk_index }; 400
+ * bad input; 403 as for deleting a document; 404 unknown chunk.
+ */
+router.delete("/tenants/:tenantId/chunks/:docId/:chunkIndex", async (req, res) => {
+    try {
+        const authorizedTenantId = authorizeDelete(req, res, req.params.tenantId);
+        if (!authorizedTenantId) return;
+
+        if (isPresetTenantId(authorizedTenantId)) {
+            return res.status(403).json({ error: "Preset training documents cannot be deleted." });
+        }
+        const { docId } = req.params;
+        if (!isValidDocId(docId)) {
+            return res.status(400).json({ error: "Invalid doc_id." });
+        }
+        if (!/^\d{1,9}$/.test(req.params.chunkIndex)) {
+            return res.status(400).json({ error: "Invalid chunk index." });
+        }
+        const chunkIndex = parseInt(req.params.chunkIndex, 10);
+
+        const docVectors = await getDocVectorsCollection();
+        const result = await docVectors.deleteOne({
+            tenant_id: authorizedTenantId,
+            doc_id: docId,
+            chunk_index: chunkIndex,
+        });
+        if (!result.deletedCount) {
+            return res.status(404).json({ error: "Chunk not found." });
+        }
+        return res.json({ status: "deleted", doc_id: docId, chunk_index: chunkIndex });
+    } catch (error) {
+        console.error("[DELETE /api/tenants/:tenantId/chunks] Error:", error.message);
+        return res.status(500).json({ error: "Failed to delete the chunk." });
     }
 });
 

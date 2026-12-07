@@ -15,6 +15,7 @@ import {
     TONE_PRESETS,
     buildDefaultBusinessInstructions as buildGeneratedPrompt,
 } from "@/lib/agentDefaults.mjs";
+import { VIEW_OPTIONS } from "@/lib/view.mjs";
 
 // Display-only preview of the tenant_id the gateway will derive from the business name; the gateway
 // decides the real value (and handles collisions), so this is never sent.
@@ -36,6 +37,9 @@ export default function SignupOnboardingPage() {
     const router = useRouter();
     const { appMode, signup } = useAuth();
 
+    // Preselected for a new business; "simple" also hides the technical preview below.
+    const [dashboardView, setDashboardView] = useState("simple");
+    const simple = dashboardView === "simple";
     const [adminName, setAdminName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -81,9 +85,11 @@ export default function SignupOnboardingPage() {
                 industry: industry.trim(),
                 contact_email: effectiveSupportEmail.toLowerCase(),
                 agent_tone: agentTone,
-                system_prompt: useCustomPrompt
+                // The simple form does not show the prompt, so a hidden custom edit is never sent.
+                system_prompt: useCustomPrompt && !simple
                     ? customPrompt.trim()
                     : autoSystemPrompt,
+                dashboard_view: dashboardView,
             });
             router.replace("/");
         } catch (err) {
@@ -125,15 +131,12 @@ export default function SignupOnboardingPage() {
                 {/* Top Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-zinc-800 pb-4">
                     <div>
-                        <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                            Workspace Onboarding
-                        </span>
+                        <span className="text-base font-semibold text-zinc-100">OwnHelp</span>
                         <h1 className="text-xl font-semibold text-zinc-100 mt-0.5">
-                            Create Administrator Account &amp; Tenant Profile
+                            Set up your business
                         </h1>
                         <p className="text-xs text-zinc-400 mt-1">
-                            Configure your business identity and initial grounded
-                            RAG system prompt.
+                            Create your account and tell your assistant about your business.
                         </p>
                     </div>
                     <Link
@@ -157,15 +160,49 @@ export default function SignupOnboardingPage() {
                 )}
 
                 <form onSubmit={handleSignupSubmit} className="space-y-6">
+                    <fieldset className="rounded border border-zinc-800 bg-zinc-900/30 p-4 sm:p-5">
+                        <legend className="px-1 text-sm font-semibold text-zinc-100">
+                            How would you like your dashboard?
+                        </legend>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+                            {VIEW_OPTIONS.map((option) => (
+                                <label
+                                    key={option.value}
+                                    className={`flex items-start gap-3 rounded border p-3 cursor-pointer ${
+                                        dashboardView === option.value
+                                            ? "border-zinc-300 bg-zinc-900"
+                                            : "border-zinc-800 hover:border-zinc-700"
+                                    }`}
+                                >
+                                    <input
+                                        type="radio"
+                                        name="dashboard-view"
+                                        value={option.value}
+                                        checked={dashboardView === option.value}
+                                        onChange={() => setDashboardView(option.value)}
+                                        className="mt-1 accent-zinc-200"
+                                    />
+                                    <span>
+                                        <span className="block text-sm font-medium text-zinc-100">{option.label}</span>
+                                        <span className="block text-xs text-zinc-400 mt-0.5">{option.help}</span>
+                                    </span>
+                                </label>
+                            ))}
+                        </div>
+                        <p className="text-xs text-zinc-500 mt-2">You can change this at any time.</p>
+                    </fieldset>
+
                     {/* Step 1: Administrator Credentials */}
                     <section className="rounded border border-zinc-800 bg-zinc-900/30 p-4 sm:p-5 space-y-4">
                         <div className="border-b border-zinc-800/80 pb-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                             <h2 className="text-sm font-semibold text-zinc-100">
-                                1. Administrator Credentials
+                                1. Your account
                             </h2>
-                            <span className="font-mono text-xs text-zinc-500">
-                                admin_users
-                            </span>
+                            {!simple && (
+                                <span className="font-mono text-xs text-zinc-500">
+                                    admin_users
+                                </span>
+                            )}
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -174,7 +211,7 @@ export default function SignupOnboardingPage() {
                                     htmlFor="signup-admin-name"
                                     className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
-                                    Admin / Team Lead Name
+                                    Your name
                                 </label>
                                 <input
                                     id="signup-admin-name"
@@ -195,7 +232,7 @@ export default function SignupOnboardingPage() {
                                     htmlFor="signup-email"
                                     className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
-                                    Work Email (Login ID)
+                                    Email (you sign in with this)
                                 </label>
                                 <input
                                     id="signup-email"
@@ -237,11 +274,13 @@ export default function SignupOnboardingPage() {
                     <section className="rounded border border-zinc-800 bg-zinc-900/30 p-4 sm:p-5 space-y-4">
                         <div className="border-b border-zinc-800/80 pb-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                             <h2 className="text-sm font-semibold text-zinc-100">
-                                2. Get to Know Your Business
+                                2. Your business
                             </h2>
-                            <span className="font-mono text-xs text-zinc-500">
-                                businesses
-                            </span>
+                            {!simple && (
+                                <span className="font-mono text-xs text-zinc-500">
+                                    businesses
+                                </span>
+                            )}
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -271,7 +310,7 @@ export default function SignupOnboardingPage() {
                                     htmlFor="signup-industry"
                                     className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
-                                    Sector / Industry
+                                    What kind of business?
                                 </label>
                                 <input
                                     id="signup-industry"
@@ -292,7 +331,7 @@ export default function SignupOnboardingPage() {
                                     htmlFor="signup-contact-email"
                                     className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
-                                    Customer Support Escalation Email
+                                    Email customers can reach you at
                                 </label>
                                 <input
                                     id="signup-contact-email"
@@ -311,7 +350,7 @@ export default function SignupOnboardingPage() {
 
                             <div className="sm:col-span-2">
                                 <span className="block text-xs font-medium text-zinc-300 mb-2">
-                                    Agent Voice &amp; Tone
+                                    How should your assistant sound?
                                 </span>
                                 <div className="flex flex-wrap gap-2">
                                     {TONE_PRESETS.map((tone) => {
@@ -338,7 +377,8 @@ export default function SignupOnboardingPage() {
                         </div>
                     </section>
 
-                    {/* Step 3: Live Tenant ID & System Prompt Preview */}
+                    {/* Step 3: Live Tenant ID & System Prompt Preview (detailed view only) */}
+                    {!simple && (
                     <section className="rounded border border-zinc-800 bg-zinc-900/30 p-4 sm:p-5 space-y-4">
                         <div className="border-b border-zinc-800/80 pb-2.5 flex flex-wrap items-center justify-between gap-2">
                             <div>
@@ -421,6 +461,7 @@ export default function SignupOnboardingPage() {
                             </div>
                         </div>
                     </section>
+                    )}
 
                     <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
                         <Link
@@ -435,8 +476,8 @@ export default function SignupOnboardingPage() {
                             className="rounded bg-zinc-100 hover:bg-white px-5 py-3 sm:py-2 text-xs font-medium text-zinc-900 disabled:opacity-50 cursor-pointer transition-colors"
                         >
                             {submitting
-                                ? "Provisioning Workspace..."
-                                : "Complete Onboarding & Launch Console"}
+                                ? "Setting up..."
+                                : "Create my account"}
                         </button>
                     </div>
                 </form>

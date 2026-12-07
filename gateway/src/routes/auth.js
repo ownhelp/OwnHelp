@@ -19,6 +19,7 @@ const {
     getAdminUsersCollection,
 } = require("../db/mongo");
 const { resolveRuntimeConfig, getAppMode } = require("../config/mode");
+const { DASHBOARD_VIEW_ERROR, isDashboardView } = require("../tenants/dashboardView");
 const {
     PUBLIC_PRESET_FIXTURES,
     isPresetTenantId,
@@ -189,6 +190,9 @@ publicAuthRouter.post("/signup", async (req, res) => {
         if (!validEmail(contactEmail)) {
             errors.push("A valid support contact_email is required.");
         }
+        if (body.dashboard_view !== undefined && !isDashboardView(body.dashboard_view)) {
+            errors.push(DASHBOARD_VIEW_ERROR);
+        }
 
         if (errors.length > 0) {
             return res.status(400).json({
@@ -292,6 +296,7 @@ publicAuthRouter.post("/signup", async (req, res) => {
                 max_context_chunks: 4,
                 similarity_threshold: 0.7,
             },
+            ...(body.dashboard_view ? { dashboard_view: body.dashboard_view } : {}),
             created_at: nowIso,
             updated_at: nowIso,
         };

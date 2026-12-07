@@ -40,7 +40,7 @@ from pydantic import BaseModel, Field, ValidationError
 from src.chat.answer_stream import GuardedAnswerStream
 from src.inference.client import SupportInferenceClient
 from src.inference.schema import SupportResponse
-from src.inference.policy import build_policy_prompt, requires_handoff_safeguard, SAFE_FOLLOWUP_ANSWER
+from src.inference.policy import build_policy_prompt, reconcile_action, requires_handoff_safeguard, SAFE_FOLLOWUP_ANSWER
 
 logger = logging.getLogger(__name__)
 
@@ -202,6 +202,10 @@ class ChatOrchestrator:
                 remaining = ("\n\n" if guard.released_text else "") + SAFE_FOLLOWUP_ANSWER
             else:
                 remaining = guard.remainder(response.answer)
+                reconciled = reconcile_action(response.action, response.confidence)
+                if reconciled != response.action:
+                    reason = "confidence_action_mismatch"
+                    response = response.model_copy(update={"action": reconciled})
             log_result = logger.warning if reason != "none" else logger.info
             log_result("Support response raw_action=%s effective_action=%s safeguard=%s",
                        raw_action, response.action, reason)

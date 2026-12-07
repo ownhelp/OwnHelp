@@ -8,10 +8,11 @@
 
 import React, { useRef, useState } from "react";
 import { formatLocalDateTime } from "@/lib/dateTime.mjs";
+import DeleteButton from "@/components/DeleteButton";
 
 /**
  * Props: documents, loading; onViewDocument (open the viewer); onReuploadDocument (called with
- * { file, overwrite: true, docId } after the hidden file input picks a file); onSelectTargetDoc
+ * { file, docId } after the hidden file input picks a file); onSelectTargetDoc
  * (optional, tells the page which doc the dropzone is replacing).
  */
 export default function DocumentTable({
@@ -20,10 +21,19 @@ export default function DocumentTable({
     onViewDocument,
     onReuploadDocument,
     onSelectTargetDoc,
+    onDeleteDocument,
 }) {
+    const deleteButton = (docId, className) => (
+        <DeleteButton
+            name={docId}
+            title={`Delete ${docId}?`}
+            message="All of its chunks are removed from doc_vectors and the assistant stops using it. To get it back, upload the file again."
+            onDelete={() => onDeleteDocument(docId)}
+            className={className}
+        />
+    );
     const fileInputRef = useRef(null);
     const [reuploadDocId, setReuploadDocId] = useState("");
-    const [reuploadingId, setReuploadingId] = useState("");
 
     // One shared hidden file input serves every row: remember which doc was clicked, then open the picker.
     // The value is cleared first so choosing the same file twice still fires onChange.
@@ -38,23 +48,11 @@ export default function DocumentTable({
         }
     };
 
-    const handleQuickFileChange = async (e) => {
+    const handleQuickFileChange = (e) => {
         const file = e.target.files?.[0];
         if (!file || !reuploadDocId) return;
-
-        setReuploadingId(reuploadDocId);
-        try {
-            await onReuploadDocument({
-                file,
-                overwrite: true,
-                docId: reuploadDocId,
-            });
-        } finally {
-            setReuploadingId("");
-            if (fileInputRef.current) {
-                fileInputRef.current.value = "";
-            }
-        }
+        onReuploadDocument({ file, docId: reuploadDocId });
+        e.target.value = "";
     };
 
     return (
@@ -111,8 +109,6 @@ export default function DocumentTable({
                         </thead>
                         <tbody className="divide-y divide-zinc-800/80 text-xs">
                             {documents.map((doc) => {
-                                const isRowReuploading =
-                                    reuploadingId === doc.doc_id;
                                 return (
                                     <tr
                                         key={doc.doc_id}
@@ -148,18 +144,16 @@ export default function DocumentTable({
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    disabled={isRowReuploading}
                                                     onClick={() =>
                                                         handleTriggerRowReupload(
                                                             doc.doc_id
                                                         )
                                                     }
-                                                    className="rounded border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-100 disabled:opacity-50 cursor-pointer"
+                                                    className="rounded border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-100 cursor-pointer"
                                                 >
-                                                    {isRowReuploading
-                                                        ? "Indexing..."
-                                                        : "Re-upload"}
+                                                    Re-upload
                                                 </button>
+                                                {deleteButton(doc.doc_id, "px-2.5 py-1 text-xs font-medium")}
                                             </div>
                                         </td>
                                     </tr>
@@ -174,7 +168,6 @@ export default function DocumentTable({
             {!loading && documents.length > 0 && (
                 <ul className="md:hidden divide-y divide-zinc-800/80">
                     {documents.map((doc) => {
-                        const isRowReuploading = reuploadingId === doc.doc_id;
                         return (
                             <li key={doc.doc_id} className="p-4 space-y-2.5">
                                 <div className="flex items-start justify-between gap-3">
@@ -202,16 +195,14 @@ export default function DocumentTable({
                                     </button>
                                     <button
                                         type="button"
-                                        disabled={isRowReuploading}
                                         onClick={() =>
                                             handleTriggerRowReupload(doc.doc_id)
                                         }
-                                        className="flex-1 rounded border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 px-3 py-2 text-xs font-medium text-zinc-100 disabled:opacity-50 cursor-pointer"
+                                        className="flex-1 rounded border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 px-3 py-2 text-xs font-medium text-zinc-100 cursor-pointer"
                                     >
-                                        {isRowReuploading
-                                            ? "Indexing..."
-                                            : "Re-upload"}
+                                        Re-upload
                                     </button>
+                                    {deleteButton(doc.doc_id, "px-3 py-2 text-xs font-medium")}
                                 </div>
                             </li>
                         );

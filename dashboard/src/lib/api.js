@@ -230,6 +230,33 @@ export async function updateTenantConfig(tenantId, configPayload) {
     );
 }
 
+/**
+ * Permanently deletes the signed-in business and everything it owns. The gateway requires the
+ * tenant id to be repeated as `confirm_tenant_id` and ends the session on success.
+ */
+export async function deleteTenant(tenantId, confirmTenantId) {
+    if (!tenantId) {
+        throw new Error("tenantId is required");
+    }
+
+    const response = await fetch(
+        `${GATEWAY_BASE_URL}/api/tenants/${encodeURIComponent(tenantId)}`,
+        {
+            method: "DELETE",
+            headers: buildHeaders({
+                "Content-Type": "application/json",
+            }),
+            credentials: "include",
+            body: JSON.stringify({ confirm_tenant_id: confirmTenantId }),
+        }
+    );
+
+    // The caller decides what a 401 means here (the session may already be gone after a partial run).
+    return handleApiResponse(response, `Failed to delete ${tenantId}`, {
+        suppressUnauthorizedRedirect: true,
+    });
+}
+
 export async function fetchTenantDocuments(tenantId) {
     if (!tenantId) {
         throw new Error("tenantId is required");
@@ -381,6 +408,71 @@ export async function fetchTenantTickets(
         `Failed to load tickets for ${tenantId}`
     );
     return Array.isArray(data) ? data : data.tickets || [];
+}
+
+/**
+ * Loads the recorded conversations of one business (newest first) with a summary and whether
+ * recording is switched on. Response: { recording_enabled, truncated, summary, conversations[] }.
+ */
+export async function fetchTenantConversations(tenantId) {
+    if (!tenantId) {
+        throw new Error("tenantId is required");
+    }
+
+    const response = await fetch(
+        `${GATEWAY_BASE_URL}/api/tenants/${encodeURIComponent(tenantId)}/conversations`,
+        {
+            method: "GET",
+            headers: buildHeaders({
+                "Content-Type": "application/json",
+            }),
+            credentials: "include",
+            cache: "no-store",
+        }
+    );
+
+    return handleApiResponse(
+        response,
+        `Failed to load conversations for ${tenantId}`
+    );
+}
+
+async function deleteRecord(path, failureMessage) {
+    const response = await fetch(`${GATEWAY_BASE_URL}${path}`, {
+        method: "DELETE",
+        headers: buildHeaders(),
+        credentials: "include",
+    });
+    return handleApiResponse(response, failureMessage);
+}
+
+/** Removes a document (all its chunks) from the tenant's knowledge base. */
+export function deleteTenantDocument(tenantId, docId) {
+    return deleteRecord(
+        `/api/tenants/${encodeURIComponent(tenantId)}/documents/${encodeURIComponent(docId)}`,
+        "Failed to delete the document"
+    );
+}
+
+/** Removes one vector chunk; the rest of its document stays. */
+export function deleteTenantChunk(tenantId, docId, chunkIndex) {
+    return deleteRecord(
+        `/api/tenants/${encodeURIComponent(tenantId)}/chunks/${encodeURIComponent(docId)}/${encodeURIComponent(chunkIndex)}`,
+        "Failed to delete the chunk"
+    );
+}
+
+/** Removes every recorded turn of one conversation. */
+export function deleteTenantConversation(tenantId, conversationId) {
+    return deleteRecord(
+        `/api/tenants/${encodeURIComponent(tenantId)}/conversations/${encodeURIComponent(conversationId)}`,
+        "Failed to delete the conversation"
+    );
+}
+
+/** Removes one ticket. */
+export function deleteTicket(ticketId) {
+    return deleteRecord(`/api/tickets/${encodeURIComponent(ticketId)}`, "Failed to delete the ticket");
 }
 
 export async function updateTicketStatus(ticketId, payload = {}) {

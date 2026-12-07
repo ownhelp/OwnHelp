@@ -10,6 +10,7 @@ import React, { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import Sidebar from "@/components/Sidebar";
+import UploadPanel from "@/components/UploadPanel";
 
 /** Props: children (the active page). Renders the sidebar layout, or a bare/loading view per auth state. */
 export default function AppShell({ children }) {
@@ -52,7 +53,7 @@ export default function AppShell({ children }) {
             <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
                 <div className="rounded border border-zinc-800 bg-zinc-900/40 px-6 py-4 text-center">
                     <p className="font-mono text-xs text-zinc-300">
-                        Verifying session with Orchestration Gateway...
+                        Loading OwnHelp...
                     </p>
                 </div>
             </div>
@@ -64,7 +65,7 @@ export default function AppShell({ children }) {
             <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
                 <div className="rounded border border-zinc-800 bg-zinc-900/40 px-6 py-4 text-center">
                     <p className="font-mono text-xs text-zinc-400">
-                        Redirecting to authentication...
+                        Taking you to sign in...
                     </p>
                 </div>
             </div>
@@ -75,6 +76,7 @@ export default function AppShell({ children }) {
         <div className="min-h-screen flex flex-col lg:flex-row">
             <Sidebar />
             <div className="flex-1 flex flex-col min-w-0">{children}</div>
+            <UploadPanel />
         </div>
     );
 }
