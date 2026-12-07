@@ -4,7 +4,7 @@ Usage:
     python scripts/setup_stack.py --model-dir DIR --model-sha256 HEX64 [--output PATH]
 
 Arguments:
-    --model-dir     Directory containing Llama-3.2-3B-Instruct.Q4_K_M.gguf (required).
+    --model-dir     Directory containing Llama-3.2-3B-Instruct.Q8_0.gguf (required).
     --model-sha256  Expected SHA-256 of that file, 64 hex characters (required).
     --output        File to create (default: .env in the project root, which plain
                     `docker compose` reads with no --env-file flag).
@@ -39,7 +39,7 @@ def main():
         ),
     )
     parser.add_argument("--model-dir", required=True, type=Path,
-                        help="Directory containing Llama-3.2-3B-Instruct.Q4_K_M.gguf.")
+                        help="Directory containing Llama-3.2-3B-Instruct.Q8_0.gguf.")
     parser.add_argument("--model-sha256", required=True,
                         help="Expected SHA-256 of the GGUF (64 hex characters); setup stops on mismatch.")
     parser.add_argument("--output", type=Path, default=ROOT / ".env",

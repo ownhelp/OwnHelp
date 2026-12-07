@@ -45,10 +45,10 @@ On a CPU-only host, remove the `deploy.resources.reservations` block from the `o
 
 **Symptom:** `model-init` exits non-zero with "GGUF checksum mismatch; model import stopped."
 **Cause:** the file in `MODEL_GGUF_DIR` is not the one whose digest is in `MODEL_GGUF_SHA256` (wrong, swapped or corrupted download). The stack never falls back to another model.
-**Fix:** `sha256sum $MODEL_GGUF_DIR/Llama-3.2-3B-Instruct.Q4_K_M.gguf`, compare with the published digest, and either re-download the file or correct `MODEL_GGUF_SHA256`. Then run `docker compose up -d --wait`.
+**Fix:** `sha256sum $MODEL_GGUF_DIR/Llama-3.2-3B-Instruct.Q8_0.gguf`, compare with the published digest, and either re-download the file or correct `MODEL_GGUF_SHA256`. Then run `docker compose up -d --wait`.
 
 **Symptom:** `model-init` fails because the GGUF is missing, or Compose errors on the bind mount.
-**Cause:** the GGUF is bind-mounted read-only from `${MODEL_GGUF_DIR}/Llama-3.2-3B-Instruct.Q4_K_M.gguf` with `create_host_path: false`, so the path and exact filename must exist on the host.
+**Cause:** the GGUF is bind-mounted read-only from `${MODEL_GGUF_DIR}/Llama-3.2-3B-Instruct.Q8_0.gguf` with `create_host_path: false`, so the path and exact filename must exist on the host.
 **Fix:** set `MODEL_GGUF_DIR` to the absolute directory containing that exact filename. The host file is never modified.
 
 **Symptom:** `chat-service` never starts.

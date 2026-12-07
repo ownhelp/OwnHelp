@@ -8,10 +8,10 @@ Environment variables are read from the process environment and the project `.en
 
 Creates `.env` (read automatically by Docker Compose) for the stack after verifying the model file and the Atlas connection string format.
 
-- Arguments: `--model-dir DIR` (required, directory holding `Llama-3.2-3B-Instruct.Q4_K_M.gguf`), `--model-sha256 HEX` (required, 64 hex characters), `--output PATH` (default `.env`; an existing file is never overwritten, so rename an old development `.env` to `.env.dev` first). The Atlas URI is deliberately not an argument.
+- Arguments: `--model-dir DIR` (required, directory holding `Llama-3.2-3B-Instruct.Q8_0.gguf`), `--model-sha256 HEX` (required, 64 hex characters), `--output PATH` (default `.env`; an existing file is never overwritten, so rename an old development `.env` to `.env.dev` first). The Atlas URI is deliberately not an argument.
 - Env vars: `MONGODB_URI` (your Atlas connection string, `mongodb+srv://` or `mongodb://`). If unset, the script asks for it with a hidden prompt.
 - Effects: hashes the GGUF, writes the file with mode 0600, the Atlas URI and fresh random secrets, refuses to overwrite an existing file, makes no network calls, starts nothing. The URI is never printed.
-- Example: `python scripts/setup_stack.py --model-dir /models/hardneg_full01 --model-sha256 <digest>`, then paste the URI at the hidden prompt (this keeps it out of shell history; setting `MONGODB_URI` inline would not).
+- Example: `python scripts/setup_stack.py --model-dir /models/hardneg_v2_runA --model-sha256 <digest>`, then paste the URI at the hidden prompt (this keeps it out of shell history; setting `MONGODB_URI` inline would not).
 
 ## import_model.sh
 

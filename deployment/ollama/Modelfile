@@ -1,11 +1,11 @@
-# Ollama import recipe for the fine-tuned Llama-3.2-3B-Instruct, Q4_K_M quantization
-# (trained on retrieved-context data with hard negatives).
+# Ollama import recipe for the fine-tuned Llama-3.2-3B-Instruct, Q8_0 quantization
+# (hard-negative v2 run A: retrieved-context data with hard negatives).
 # Used by scripts/import_model.sh (`ollama create <OLLAMA_MODEL> -f Modelfile`) inside the
 # model-init service; see deployment/README.md.
 #
 # FROM: the GGUF weights, resolved relative to this file. The import script mounts both files in
 # the same directory, and verifies the GGUF SHA-256 before running `ollama create`.
-FROM ./Llama-3.2-3B-Instruct.Q4_K_M.gguf
+FROM ./Llama-3.2-3B-Instruct.Q8_0.gguf
 
 # Text-only branch of tokenizer.chat_template, including its fixed default date.
 # The demo sends system/user text without tools. GGUF add_bos_token=true;

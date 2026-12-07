@@ -19,7 +19,7 @@ import re
 import secrets
 from typing import Callable, Mapping, Optional
 
-GGUF_FILENAME = "Llama-3.2-3B-Instruct.Q4_K_M.gguf"
+GGUF_FILENAME = "Llama-3.2-3B-Instruct.Q8_0.gguf"
 URI_SCHEMES = ("mongodb+srv://", "mongodb://")
 
 
@@ -92,7 +92,7 @@ def configure_stack(model_dir: Path, expected_sha256: str, output: Path, mongodb
         "CHAT_FOLLOW_UP_SECRET": secrets.token_hex(32),
         "MODEL_GGUF_DIR": str(directory),
         "MODEL_GGUF_SHA256": expected_sha256,
-        "OLLAMA_MODEL": "llama3.2:3b-qlora-hardneg-full01-q4",
+        "OLLAMA_MODEL": "llama3.2:3b-qlora-hardneg-v2-runA-q8",
         "OLLAMA_IMAGE": "ollama/ollama:0.40.16",
         "GATEWAY_PORT": "4002",
         "DASHBOARD_PORT": "3002",

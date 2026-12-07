@@ -21,14 +21,14 @@ Files covered here:
 
 - Docker Engine with the Compose plugin (`docker compose`).
 - An NVIDIA GPU, the NVIDIA driver, and the NVIDIA Container Toolkit. `compose.yaml` reserves all GPUs for the `ollama` service (`driver: nvidia`, `capabilities: [gpu]`); on a host without them the service cannot start. To confirm the toolkit works before starting, run `docker run --rm --gpus all <any CUDA or ollama image> nvidia-smi`. On a CPU-only host, remove the `deploy.resources.reservations` block from the `ollama` service in a local copy of the file. Inference is much slower without a GPU.
-- The fine-tuned GGUF `Llama-3.2-3B-Instruct.Q4_K_M.gguf` in a host directory outside the repository, and its SHA-256.
+- The fine-tuned GGUF `Llama-3.2-3B-Instruct.Q8_0.gguf` in a host directory outside the repository, and its SHA-256.
 - Free host ports for the gateway (default 4002) and dashboard (default 3002). Both are bound to `127.0.0.1` only.
 - A MongoDB Atlas cluster (a free M0 cluster works for small installations), a database user with read/write access, and a network access rule that allows this machine. The cluster must support Atlas Vector Search.
 
 ## Quick start
 
 ```bash
-sha256sum /path/to/model-dir/Llama-3.2-3B-Instruct.Q4_K_M.gguf     # note the digest
+sha256sum /path/to/model-dir/Llama-3.2-3B-Instruct.Q8_0.gguf     # note the digest
 python scripts/setup_stack.py --model-dir /path/to/model-dir --model-sha256 <digest>
 docker compose up -d --wait
 ```
@@ -98,7 +98,7 @@ Running the gateway and scripts directly on the host (not in Docker) uses a diff
 
 `deployment/ollama/Modelfile` registers the GGUF with Ollama:
 
-- `FROM ./Llama-3.2-3B-Instruct.Q4_K_M.gguf` points at the weights next to the Modelfile (both are mounted into `/model-import` in `model-init`).
+- `FROM ./Llama-3.2-3B-Instruct.Q8_0.gguf` points at the weights next to the Modelfile (both are mounted into `/model-import` in `model-init`).
 - `TEMPLATE` is the text-only branch of the Llama 3 chat template: a system header with the fixed "Cutting Knowledge Date / Today Date" lines, followed by user and assistant turns, each ended by `<|eot_id|>`. The GGUF already adds the BOS token, so the template does not add a second one. No `SYSTEM` line is set, so the prompt sent by the chat service (tenant system prompt and retrieved context) is used as is.
 - `PARAMETER stop` lists the Llama 3 end and header markers (`<|eot_id|>`, `<|end_of_text|>`, `<|eom_id|>`, `<|start_header_id|>`, `<|end_header_id|>`) so generation ends at the turn boundary and never leaks header tokens.
 - `num_ctx 4096` is the context window; `temperature 0.2` is a default that the chat service overrides per request from the tenant configuration.
@@ -109,12 +109,12 @@ If you change the Modelfile, `import_model.sh` detects it (the fingerprint inclu
 
 The GGUF is never baked into an image and never copied into the repository. The check happens twice:
 
-1. `scripts/setup_stack.py` hashes `$MODEL_GGUF_DIR/Llama-3.2-3B-Instruct.Q4_K_M.gguf` and refuses to write `.env` when it differs from `--model-sha256`.
+1. `scripts/setup_stack.py` hashes `$MODEL_GGUF_DIR/Llama-3.2-3B-Instruct.Q8_0.gguf` and refuses to write `.env` when it differs from `--model-sha256`.
 2. `scripts/import_model.sh` runs in `model-init`, recomputes the SHA-256 of the mounted file, and exits non-zero on mismatch, so a swapped or corrupted file can never reach Ollama. It never falls back to another model.
 
 On success it runs `ollama create "$OLLAMA_MODEL" -f /model-import/Modelfile` and stores a fingerprint (GGUF hash, Modelfile hash, installed Modelfile hash) in `/root/.ollama/ownhelp-imports` on the `ollama_models` volume. A later `up` with the same inputs skips the import. Because `chat-service` requires `model-init` to complete successfully, the stack does not start with an unverified model.
 
-To verify a file manually: `sha256sum Llama-3.2-3B-Instruct.Q4_K_M.gguf` and compare with the published digest.
+To verify a file manually: `sha256sum Llama-3.2-3B-Instruct.Q8_0.gguf` and compare with the published digest.
 
 ## Hashed CPU dependency lock
 
