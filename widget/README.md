@@ -56,7 +56,8 @@ export default function App() {
 
 Props: `apiUrl` and `tenantId` (required), `title`, `greeting`, `position` (`"left"` or `"right"`),
 `accentColor`, `defaultOpen` (start with the panel open) and `fetchImpl` (replace `fetch`, for tests
-or a custom proxy). React 18+ is a peer dependency; styles are injected, so there is no CSS import.
+or a custom proxy). Session ids end in `-npm` for this package and `-gateway` for the script embed,
+so both can run for the same tenant on one page without sharing a conversation. React 18+ is a peer dependency; styles are injected, so there is no CSS import.
 The package also exports `streamChat`, `submitContact`, `ChatError`, `getSessionId` and
 `newSessionId` for building your own UI, with TypeScript types included.
 

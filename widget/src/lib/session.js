@@ -20,16 +20,31 @@ function defaultStorage() {
     }
 }
 
+// Which build this is: "gateway" for the <script> embed, "npm" for the React package (set by the
+// Vite `define` in vite.config.js; unbuilt code such as the unit tests counts as "npm"). Each build
+// keeps its own stored id and tags it with this suffix, so a React widget and a script embed for
+// the same tenant on one page never share a conversation, and the gateway can tell them apart.
+const WIDGET_SOURCE = typeof __WIDGET_SOURCE__ !== "undefined" ? __WIDGET_SOURCE__ : "npm";
+
+function storageKey(tenantId, source) {
+    return `support_widget_session:${tenantId}:${source}`;
+}
+
+function generateSessionId(source) {
+    return `${generateId()}-${source}`;
+}
+
 /**
  * Returns a stable per-tenant visitor session id. Uses localStorage when it is
  * available and falls back to in-memory storage (private windows, blocked storage).
  *
  * @param {string} tenantId Tenant the session belongs to.
  * @param {Pick<Storage, "getItem"|"setItem">|null} [storage] Storage to use (default: localStorage).
- * @returns {string} The session id (a UUID where `crypto.randomUUID` exists).
+ * @param {string} [source] Build tag; defaults to this build's (tests pass it explicitly).
+ * @returns {string} The session id, e.g. `<uuid>-npm` or `<uuid>-gateway`.
  */
-export function getSessionId(tenantId, storage = defaultStorage()) {
-    const key = `support_widget_session:${tenantId}`;
+export function getSessionId(tenantId, storage = defaultStorage(), source = WIDGET_SOURCE) {
+    const key = storageKey(tenantId, source);
     if (memoryStore.has(key)) return memoryStore.get(key);
     try {
         const existing = storage ? storage.getItem(key) : null;
@@ -43,7 +58,7 @@ export function getSessionId(tenantId, storage = defaultStorage()) {
     if (memoryStore.has(key)) {
         return memoryStore.get(key);
     }
-    const id = generateId();
+    const id = generateSessionId(source);
     memoryStore.set(key, id);
     try {
         if (storage) {
@@ -66,11 +81,12 @@ export function resetSessionMemory() {
  *
  * @param {string} tenantId Tenant the session belongs to.
  * @param {Pick<Storage, "getItem"|"setItem">|null} [storage] Storage to use (default: localStorage).
+ * @param {string} [source] Build tag; defaults to this build's (tests pass it explicitly).
  * @returns {string} The new session id.
  */
-export function newSessionId(tenantId, storage = defaultStorage()) {
-    const key = `support_widget_session:${tenantId}`;
-    const id = generateId();
+export function newSessionId(tenantId, storage = defaultStorage(), source = WIDGET_SOURCE) {
+    const key = storageKey(tenantId, source);
+    const id = generateSessionId(source);
     memoryStore.set(key, id);
     try { storage?.setItem(key, id); } catch { /* private-window fallback */ }
     return id;

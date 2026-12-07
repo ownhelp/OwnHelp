@@ -7,6 +7,10 @@ export default defineConfig(({ mode }) => {
     if (mode === "lib") {
         return {
             plugins: [react()],
+            // Tags session ids with the build they came from (see src/lib/session.js).
+            define: {
+                __WIDGET_SOURCE__: JSON.stringify("npm"),
+            },
             build: {
                 outDir: "dist/lib",
                 emptyOutDir: true,
@@ -28,6 +32,7 @@ export default defineConfig(({ mode }) => {
         // `process.env.NODE_ENV` checks must be resolved here (and `process` does not exist in a browser).
         define: {
             "process.env.NODE_ENV": JSON.stringify("production"),
+            __WIDGET_SOURCE__: JSON.stringify("gateway"),
         },
         build: {
             outDir: "dist",
