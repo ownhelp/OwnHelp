@@ -437,6 +437,44 @@ export async function fetchTenantConversations(tenantId) {
     );
 }
 
+async function deleteRecord(path, failureMessage) {
+    const response = await fetch(`${GATEWAY_BASE_URL}${path}`, {
+        method: "DELETE",
+        headers: buildHeaders(),
+        credentials: "include",
+    });
+    return handleApiResponse(response, failureMessage);
+}
+
+/** Removes a document (all its chunks) from the tenant's knowledge base. */
+export function deleteTenantDocument(tenantId, docId) {
+    return deleteRecord(
+        `/api/tenants/${encodeURIComponent(tenantId)}/documents/${encodeURIComponent(docId)}`,
+        "Failed to delete the document"
+    );
+}
+
+/** Removes one vector chunk; the rest of its document stays. */
+export function deleteTenantChunk(tenantId, docId, chunkIndex) {
+    return deleteRecord(
+        `/api/tenants/${encodeURIComponent(tenantId)}/chunks/${encodeURIComponent(docId)}/${encodeURIComponent(chunkIndex)}`,
+        "Failed to delete the chunk"
+    );
+}
+
+/** Removes every recorded turn of one conversation. */
+export function deleteTenantConversation(tenantId, conversationId) {
+    return deleteRecord(
+        `/api/tenants/${encodeURIComponent(tenantId)}/conversations/${encodeURIComponent(conversationId)}`,
+        "Failed to delete the conversation"
+    );
+}
+
+/** Removes one ticket. */
+export function deleteTicket(ticketId) {
+    return deleteRecord(`/api/tickets/${encodeURIComponent(ticketId)}`, "Failed to delete the ticket");
+}
+
 export async function updateTicketStatus(ticketId, payload = {}) {
     if (!ticketId) {
         throw new Error("ticketId is required");

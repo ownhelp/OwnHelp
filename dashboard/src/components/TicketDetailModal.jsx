@@ -9,6 +9,7 @@
 
 import React, { useState, useEffect } from "react";
 import { formatLocalDateTime } from "@/lib/dateTime.mjs";
+import DeleteButton from "@/components/DeleteButton";
 import {
     getScoreBadgeClasses,
     getStatusBadge,
@@ -58,6 +59,7 @@ export default function TicketDetailModal({
     tenantName = "",
     onClose,
     onUpdateTicket,
+    onDeleteTicket,
     updating = false,
 }) {
     const [adminNotes, setAdminNotes] = useState("");
@@ -418,9 +420,13 @@ export default function TicketDetailModal({
 
                 {/* Drawer Footer Actions */}
                 <div className="border-t border-zinc-800 px-4 sm:px-6 py-3 sm:py-4 bg-zinc-900/40 flex flex-wrap items-center justify-between gap-3">
-                    <span className="hidden sm:block min-w-0 truncate font-mono text-xs text-zinc-500">
-                        PATCH /api/tickets/{ticket.ticket_id}
-                    </span>
+                    <DeleteButton
+                        label="Delete ticket"
+                        title={`Delete ${ticket.ticket_id}?`}
+                        message="The ticket, its transcript and your notes are removed for good. A recorded conversation from the same chat is kept."
+                        onDelete={() => onDeleteTicket(ticket.ticket_id)}
+                        className="w-full sm:w-auto px-3.5 py-2.5 sm:py-1.5 text-xs font-medium"
+                    />
 
                     <div className="grid w-full sm:w-auto grid-cols-2 sm:flex items-center gap-2.5">
                         <button

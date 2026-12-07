@@ -10,6 +10,7 @@ import React, { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import Sidebar from "@/components/Sidebar";
+import UploadPanel from "@/components/UploadPanel";
 
 /** Props: children (the active page). Renders the sidebar layout, or a bare/loading view per auth state. */
 export default function AppShell({ children }) {
@@ -75,6 +76,7 @@ export default function AppShell({ children }) {
         <div className="min-h-screen flex flex-col lg:flex-row">
             <Sidebar />
             <div className="flex-1 flex flex-col min-w-0">{children}</div>
+            <UploadPanel />
         </div>
     );
 }

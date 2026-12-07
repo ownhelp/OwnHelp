@@ -4,12 +4,15 @@
  * Paged browser for a tenant's stored vector chunks (doc_vectors) with a detail view and manual
  * editing. Saving sends the new text to the gateway, which re-embeds it with the ingestion model
  * and stores text and vector together; the UI then shows the text the server stored, so a failed
- * save never looks like a successful one. Deleting chunks is not supported.
+ * save never looks like a successful one. A single chunk can also be deleted from its detail view.
  */
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { useTenant } from "@/context/TenantContext";
 import { updateTenantChunk } from "@/lib/chunkApi";
+import ColumnResizeHandle from "@/components/ColumnResizeHandle";
+import DeleteButton from "@/components/DeleteButton";
+import { CHUNK_COLUMN_WIDTHS, resizeColumns } from "@/lib/columnWidths.mjs";
 
 // Token budget of the embedding model; chunks above it are flagged (amber) because the model cannot
 // embed more than this, and the gateway rejects edits it cannot embed in full.
@@ -25,6 +28,25 @@ function estimateTokens(text) {
     return Math.max(1, Math.ceil(words * 1.3));
 }
 
+// Table columns, in the order of CHUNK_COLUMN_WIDTHS. The classes hide some below wide screens.
+const COLUMNS = [
+    { label: "Index", className: "" },
+    { label: "doc_id", className: "" },
+    { label: "Section Header", className: "" },
+    { label: "Text Snippet", className: "hidden xl:table-cell" },
+    { label: "Chars", className: "hidden lg:table-cell" },
+    { label: "Tokens", className: "" },
+    { label: "Actions", className: "text-right" },
+];
+
+// Tailwind's xl breakpoint: where all columns show and become resizable.
+const WIDE_QUERY = "(min-width: 1280px)";
+function subscribeWide(onChange) {
+    const media = window.matchMedia(WIDE_QUERY);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+}
+
 // A chunk is identified by its document plus its position in it (no standalone chunk id is exposed).
 function chunkKey(chunk) {
     return `${chunk.doc_id}-${chunk.chunk_index}`;
@@ -33,7 +55,8 @@ function chunkKey(chunk) {
 /**
  * Props: chunks, total, page, totalPages, loading (page data from the gateway); documents (for the
  * filter dropdown); selectedDocId and searchQuery (controlled filters); onChangeDocFilter,
- * onChangeSearch, onChangePage (callbacks; the parent page does the fetching).
+ * onChangeSearch, onChangePage (callbacks; the parent page does the fetching); onDeleteChunk (async,
+ * takes the chunk).
  */
 export default function ChunkExplorer({
     chunks = [],
@@ -47,8 +70,15 @@ export default function ChunkExplorer({
     onChangeDocFilter,
     onChangeSearch,
     onChangePage,
+    onDeleteChunk,
 }) {
     const { activeTenantId } = useTenant();
+    const [widths, setWidths] = useState(CHUNK_COLUMN_WIDTHS);
+    const isWide = useSyncExternalStore(
+        subscribeWide,
+        () => window.matchMedia(WIDE_QUERY).matches,
+        () => false
+    );
     const [activeChunk, setActiveChunk] = useState(null);
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState("");
@@ -233,21 +263,35 @@ export default function ChunkExplorer({
                     })}
                 </ul>
 
-                {/* md and up: the snippet column shows from xl and the chars column from lg, so the
-                    table fits without sideways scrolling at common widths. */}
+                {/* md and up: the snippet column shows from xl and the chars column from lg. From xl
+                    the layout is fixed: every column shows, widths are percentages of the table
+                    (so it never scrolls sideways) and the dividers can be dragged. */}
                 <div className="hidden md:block overflow-x-auto">
-                    <table className="w-full text-left border-collapse">
+                    <table className="w-full text-left border-collapse xl:table-fixed">
+                        {isWide && (
+                            <colgroup>
+                                {widths.map((width, index) => (
+                                    <col key={index} style={{ width: `${width}%` }} />
+                                ))}
+                            </colgroup>
+                        )}
                         <thead>
                             <tr className="border-b border-zinc-800 bg-zinc-900/20 font-mono text-[11px] uppercase text-zinc-400">
-                                <th className="py-2.5 px-4 lg:px-5 font-medium">Index</th>
-                                <th className="py-2.5 px-4 font-medium">doc_id</th>
-                                <th className="py-2.5 px-4 font-medium">Section Header</th>
-                                <th className="hidden xl:table-cell py-2.5 px-4 font-medium">Text Snippet</th>
-                                <th className="hidden lg:table-cell py-2.5 px-4 font-medium">Chars</th>
-                                <th className="py-2.5 px-4 font-medium">Tokens</th>
-                                <th className="py-2.5 px-4 lg:px-5 font-medium text-right">
-                                    Actions
-                                </th>
+                                {COLUMNS.map((column, index) => (
+                                    <th
+                                        key={column.label}
+                                        className={`relative py-2.5 px-4 xl:px-3 font-medium ${column.className}`}
+                                    >
+                                        <span className="block xl:truncate">{column.label}</span>
+                                        {index < COLUMNS.length - 1 && (
+                                            <ColumnResizeHandle
+                                                label={column.label}
+                                                onResize={(delta) => setWidths((prev) => resizeColumns(prev, index, delta))}
+                                                onReset={() => setWidths(CHUNK_COLUMN_WIDTHS)}
+                                            />
+                                        )}
+                                    </th>
+                                ))}
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-zinc-800/80 text-xs">
@@ -260,22 +304,28 @@ export default function ChunkExplorer({
                                         onClick={() => openChunk(chunk)}
                                         className="hover:bg-zinc-900/30 transition-colors cursor-pointer"
                                     >
-                                        <td className="py-2.5 px-4 lg:px-5 font-mono text-xs text-zinc-300">
+                                        <td className="py-2.5 px-4 xl:px-3 font-mono text-xs text-zinc-300 xl:truncate">
                                             #{chunk.chunk_index}
                                         </td>
-                                        <td className="py-2.5 px-4 font-mono text-xs text-zinc-200 max-w-[160px] truncate">
+                                        <td
+                                            title={chunk.doc_id}
+                                            className="py-2.5 px-4 xl:px-3 font-mono text-xs text-zinc-200 max-w-[160px] xl:max-w-none truncate"
+                                        >
                                             {chunk.doc_id}
                                         </td>
-                                        <td className="py-2.5 px-4 text-zinc-300 max-w-[180px] truncate">
+                                        <td
+                                            title={chunk.section}
+                                            className="py-2.5 px-4 xl:px-3 text-zinc-300 max-w-[180px] xl:max-w-none truncate"
+                                        >
                                             {chunk.section}
                                         </td>
-                                        <td className="hidden xl:table-cell py-2.5 px-4 font-mono text-xs text-zinc-400 max-w-md truncate">
+                                        <td className="hidden xl:table-cell py-2.5 px-3 font-mono text-xs text-zinc-400 truncate">
                                             {chunk.snippet}
                                         </td>
-                                        <td className="hidden lg:table-cell py-2.5 px-4 font-mono text-xs text-zinc-400">
+                                        <td className="hidden lg:table-cell py-2.5 px-4 xl:px-3 font-mono text-xs text-zinc-400 xl:truncate">
                                             {chunk.char_count}
                                         </td>
-                                        <td className="py-2.5 px-4 whitespace-nowrap">
+                                        <td className="py-2.5 px-4 xl:px-3 whitespace-nowrap xl:overflow-hidden">
                                             <span
                                                 className={`rounded border px-1.5 py-0.5 font-mono text-xs ${
                                                     withinBudget
@@ -286,7 +336,7 @@ export default function ChunkExplorer({
                                                 ~{chunk.token_estimate}/{MAX_MODEL_TOKENS}
                                             </span>
                                         </td>
-                                        <td className="py-2.5 px-4 lg:px-5">
+                                        <td className="py-2.5 px-4 xl:px-3">
                                             {/* nowrap + gap: the two buttons never wrap onto or over each other */}
                                             <div className="flex items-center justify-end gap-2 whitespace-nowrap">
                                                 <button
@@ -446,13 +496,25 @@ export default function ChunkExplorer({
                             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-xs text-zinc-500">
                                 <span>embedding: BAAI/bge-small-en-v1.5 (384 dims)</span>
                                 {!editing && (
-                                    <button
-                                        type="button"
-                                        onClick={startEditing}
-                                        className="rounded border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 px-2.5 py-1 text-zinc-200 cursor-pointer"
-                                    >
-                                        Edit chunk
-                                    </button>
+                                    <div className="flex items-center gap-2">
+                                        <DeleteButton
+                                            label="Delete chunk"
+                                            title={`Delete chunk #${activeChunk.chunk_index} of ${activeChunk.doc_id}?`}
+                                            message="The assistant stops retrieving this text. The document's other chunks stay; if this is its only one, the document is removed. Re-uploading the file brings it back."
+                                            onDelete={async () => {
+                                                await onDeleteChunk(activeChunk);
+                                                setActiveChunk(null);
+                                            }}
+                                            className="px-2.5 py-1"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={startEditing}
+                                            className="rounded border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 px-2.5 py-1 text-zinc-200 cursor-pointer"
+                                        >
+                                            Edit chunk
+                                        </button>
+                                    </div>
                                 )}
                             </div>
                         </div>

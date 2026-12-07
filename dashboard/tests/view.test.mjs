@@ -10,12 +10,15 @@ test("only an explicit simple choice changes the layout", () => {
     }
 });
 
-test("both layouts reach the same pages under different names; only detailed adds analytics", () => {
+test("both layouts share pages under different names; files is simple only, analytics detailed only", () => {
+    const hrefs = (view) => navItems(view).map((item) => item.href);
     assert.deepEqual(
-        navItems("simple").map((item) => item.href),
-        navItems("detailed").map((item) => item.href).filter((href) => href !== "/analytics")
+        hrefs("simple").filter((href) => href !== "/documents"),
+        hrefs("detailed").filter((href) => href !== "/analytics")
     );
-    assert.equal(navItems("simple")[3].name, "Settings");
+    assert.equal(hrefs("detailed").includes("/documents"), false);
+    assert.equal(navItems("simple").find((item) => item.href === "/documents").name, "Your files");
+    assert.equal(navItems("simple").find((item) => item.href === "/profile").name, "Settings");
     assert.deepEqual(navItems("anything"), navItems("detailed"));
 });
 

@@ -3,15 +3,16 @@
 /**
  * Right-hand drawer (full width on phones) showing one recorded conversation turn by turn: the
  * visitor's question, the assistant's answer, what it did (answered or escalated), its confidence,
- * and the documents it cited and retrieved. Read-only. Props: conversation (renders nothing when
- * falsy), onClose. Escape closes it.
+ * and the documents it cited and retrieved. Props: conversation (renders nothing when falsy),
+ * onClose, onDelete (async, takes the conversation id). Escape closes it.
  */
 
 import React, { useEffect } from "react";
+import DeleteButton from "@/components/DeleteButton";
 import { formatLocalDateTime } from "@/lib/dateTime.mjs";
 import { formatConfidence, formatLatency } from "@/lib/conversations.mjs";
 
-export default function ConversationDetailModal({ conversation, onClose }) {
+export default function ConversationDetailModal({ conversation, onClose, onDelete }) {
     useEffect(() => {
         if (!conversation) return undefined;
         const onKey = (event) => {
@@ -97,6 +98,13 @@ export default function ConversationDetailModal({ conversation, onClose }) {
                             </article>
                         );
                     })}
+
+                    <DeleteButton
+                        label="Delete conversation"
+                        title="Delete this conversation?"
+                        message="Every recorded turn of it is removed for good. A ticket opened from the same chat is kept."
+                        onDelete={() => onDelete(conversation.conversation_id)}
+                    />
                 </div>
             </aside>
         </div>

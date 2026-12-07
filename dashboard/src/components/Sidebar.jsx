@@ -11,6 +11,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
     LayoutDashboard,
     BarChart3,
+    FileText,
     Inbox,
     MessagesSquare,
     Sliders,
@@ -21,6 +22,7 @@ import {
 } from "lucide-react";
 import { useTenant } from "@/context/TenantContext";
 import { useAuth } from "@/context/AuthContext";
+import { useUploads } from "@/context/UploadContext";
 import { fetchGatewayHealth, updateTenantConfig } from "@/lib/api";
 import { describeVectorIndex, nextHealthPollDelay } from "@/lib/health.mjs";
 import { VIEW_OPTIONS, assistantStatus, navItems, resolveView } from "@/lib/view.mjs";
@@ -32,6 +34,7 @@ const NAV_ICONS = {
     conversations: MessagesSquare,
     settings: Sliders,
     analytics: BarChart3,
+    files: FileText,
 };
 
 const STATUS_DOT = { ok: "bg-emerald-500", pending: "bg-amber-400", error: "bg-red-500" };
@@ -57,6 +60,8 @@ export default function Sidebar() {
         loading,
         error,
     } = useTenant();
+    const { summary: uploads } = useUploads();
+    const [copied, setCopied] = useState("");
     const view = resolveView(activeTenant);
     const simple = view === "simple";
     const [savingView, setSavingView] = useState(false);
@@ -119,7 +124,21 @@ export default function Sidebar() {
         }
     };
 
+    // The clipboard is unavailable on plain http away from localhost; the ID stays selectable.
+    const copyTenantId = async () => {
+        try {
+            await navigator.clipboard.writeText(activeTenantId);
+            setCopied(activeTenantId);
+            setTimeout(() => setCopied(""), 2000);
+        } catch {
+            setCopied("");
+        }
+    };
+
     const handleLogout = async () => {
+        if (uploads.active && !window.confirm("Files are still being added. Sign out and stop the rest?")) {
+            return;
+        }
         setLoggingOut(true);
         try {
             await logout();
@@ -277,6 +296,25 @@ export default function Sidebar() {
                                 user?.tenant_id ||
                                 "No workspace loaded"
                             )}
+                        </div>
+                    )}
+
+                    {activeTenant && simple && (
+                        <div className="mt-2">
+                            <p className="text-xs text-zinc-500">Business ID</p>
+                            <div className="mt-1 flex items-start justify-between gap-2">
+                                <span className="min-w-0 break-all select-all font-mono text-xs text-zinc-200">
+                                    {activeTenant.tenant_id}
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={copyTenantId}
+                                    aria-label="Copy business ID"
+                                    className="shrink-0 rounded border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 px-2 py-1 text-xs text-zinc-300 cursor-pointer"
+                                >
+                                    {copied === activeTenant.tenant_id ? "Copied" : "Copy"}
+                                </button>
+                            </div>
                         </div>
                     )}
 

@@ -8,7 +8,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useTenant } from "@/context/TenantContext";
-import { fetchTenantTickets, updateTicketStatus } from "@/lib/api";
+import { deleteTicket, fetchTenantTickets, updateTicketStatus } from "@/lib/api";
 import MetricCard from "@/components/MetricCard";
 import TicketTable from "@/components/TicketTable";
 import TicketDetailModal from "@/components/TicketDetailModal";
@@ -401,6 +401,12 @@ function TicketsPage() {
                     updating={updatingTicket}
                     onClose={() => setSelectedTicketId("")}
                     onUpdateTicket={handleUpdateTicket}
+                    onDeleteTicket={async (ticketId) => {
+                        await deleteTicket(ticketId);
+                        setSelectedTicketId("");
+                        setAllTickets((prev) => prev.filter((item) => item.ticket_id !== ticketId));
+                        showToast("success", "Ticket deleted", `${ticketId} was removed.`);
+                    }}
                 />
             )}
         </div>

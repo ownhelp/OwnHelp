@@ -8,10 +8,11 @@
 
 import React, { useEffect, useState } from "react";
 import { formatLocalDateTime } from "@/lib/dateTime.mjs";
+import DeleteButton from "@/components/DeleteButton";
 import { reasonText, replyLink, sourceNames, ticketState, ticketTurns } from "@/lib/simpleTickets.mjs";
 
-/** Props: ticket; businessName; saving; error; onClose; onSave ({ status, admin_notes }). */
-export default function SimpleTicketDrawer({ ticket, businessName, saving, error, onClose, onSave }) {
+/** Props: ticket; businessName; saving; error; onClose; onSave ({ status, admin_notes }); onDelete (async). */
+export default function SimpleTicketDrawer({ ticket, businessName, saving, error, onClose, onSave, onDelete }) {
     const [notes, setNotes] = useState(ticket.admin_notes || "");
     const [copied, setCopied] = useState(false);
 
@@ -134,6 +135,14 @@ export default function SimpleTicketDrawer({ ticket, businessName, saving, error
                             Save notes
                         </button>
                     </section>
+
+                    <DeleteButton
+                        label="Delete this question"
+                        title="Delete this question?"
+                        message="The question, what was said and your notes are removed for good. A saved copy under Conversations is kept."
+                        onDelete={onDelete}
+                        className="px-4 py-2.5 sm:py-2 text-sm"
+                    />
                 </div>
 
                 <footer className="border-t border-zinc-800 px-4 sm:px-6 py-3 space-y-2">

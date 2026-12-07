@@ -1,47 +1,53 @@
 "use client";
 
 /**
- * Plain-wording upload box for the simple view. Same gateway upload as the detailed FileDropzone; a
- * file with the same name as an existing document replaces it.
+ * Plain-wording upload box for the simple view. Chosen files join the background queue
+ * (context/UploadContext), where progress and errors are shown. A file with the same name as an
+ * existing document replaces it.
  */
 
 import React, { useRef, useState } from "react";
-import { uploadTenantDocument } from "@/lib/api";
-import { plainUploadStage } from "@/lib/view.mjs";
+import { useUploads } from "@/context/UploadContext";
 import DashboardCard from "@/components/v2/DashboardCard";
 
-/** Props: tenantId; onUploaded (called after a file is stored, to refresh the figures). */
-export default function SimpleUpload({ tenantId, onUploaded }) {
+/**
+ * Props: tenantId; replacing ({ docId, name }, optional: the next file takes this one's place
+ * whatever it is called); onCancelReplace; onReplaceQueued (called once the replacement is queued).
+ */
+export default function SimpleUpload({ tenantId, replacing = null, onCancelReplace, onReplaceQueued }) {
+    const { enqueue } = useUploads();
     const inputRef = useRef(null);
-    const [status, setStatus] = useState({ tone: "idle", text: "" });
+    const [message, setMessage] = useState("");
     const [dragActive, setDragActive] = useState(false);
-    const busy = status.tone === "busy";
 
-    const upload = async (file) => {
-        if (!file || !tenantId || busy) return;
-        if (!/\.(md|json)$/i.test(file.name)) {
-            setStatus({ tone: "error", text: "That file type isn't supported. Use a .md or .json file." });
+    const add = (fileList) => {
+        const files = Array.from(fileList || []);
+        if (files.length === 0 || !tenantId) return;
+        if (replacing && files.length > 1) {
+            setMessage("Choose just one file to replace this one.");
             return;
         }
-        setStatus({ tone: "busy", text: plainUploadStage("uploading") });
-        try {
-            await uploadTenantDocument({
-                file,
-                tenantId,
-                overwrite: true,
-                onStage: (stage) => setStatus({ tone: "busy", text: plainUploadStage(stage) }),
-            });
-            setStatus({ tone: "done", text: `Done. Your assistant can now use ${file.name}.` });
-            onUploaded?.();
-        } catch (err) {
-            setStatus({ tone: "error", text: `That didn't work: ${err.message || "please try again."}` });
-        }
+        setMessage("");
+        enqueue(files, { tenantId, target: replacing?.docId || "" });
+        if (replacing) onReplaceQueued?.();
     };
-
-    const colors = { busy: "text-zinc-300", done: "text-emerald-400", error: "text-red-400" };
 
     return (
         <DashboardCard title="Add information for your assistant" note="Policies, product details, common questions">
+            {replacing && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-amber-900 bg-amber-950/30 px-3 py-2">
+                    <p className="text-sm text-amber-200 break-words">
+                        The next file you choose will replace &quot;{replacing.name}&quot;.
+                    </p>
+                    <button
+                        type="button"
+                        onClick={onCancelReplace}
+                        className="text-xs text-zinc-200 underline cursor-pointer"
+                    >
+                        Cancel
+                    </button>
+                </div>
+            )}
             <div
                 onDragOver={(event) => {
                     event.preventDefault();
@@ -51,38 +57,41 @@ export default function SimpleUpload({ tenantId, onUploaded }) {
                 onDrop={(event) => {
                     event.preventDefault();
                     setDragActive(false);
-                    upload(event.dataTransfer?.files?.[0]);
+                    add(event.dataTransfer?.files);
                 }}
                 className={`rounded border border-dashed px-4 py-6 text-center space-y-3 ${
                     dragActive ? "border-zinc-400 bg-zinc-900/80" : "border-zinc-800"
                 }`}
             >
-                <p className="text-sm text-zinc-200">Drag a file here, or choose one</p>
+                <p className="text-sm text-zinc-200">
+                    {replacing ? "Drag a file here, or choose one" : "Drag files here, or choose them"}
+                </p>
                 <input
                     ref={inputRef}
                     type="file"
                     accept=".md,.json"
+                    multiple={!replacing}
                     className="hidden"
                     onChange={(event) => {
-                        upload(event.target.files?.[0]);
+                        add(event.target.files);
                         event.target.value = "";
                     }}
                 />
                 <button
                     type="button"
-                    disabled={busy || !tenantId}
+                    disabled={!tenantId}
                     onClick={() => inputRef.current?.click()}
                     className="rounded bg-zinc-100 hover:bg-white px-4 py-2.5 sm:py-2 text-sm font-medium text-zinc-900 disabled:opacity-50 cursor-pointer"
                 >
-                    {busy ? "Working..." : "Choose a file"}
+                    {replacing ? "Choose a file" : "Choose files"}
                 </button>
                 <p className="text-xs text-zinc-500">
                     Text files ending in .md or .json. A file with the same name replaces the old one.
                 </p>
             </div>
-            {status.text && (
-                <p role="status" className={`text-sm break-words ${colors[status.tone] || "text-zinc-300"}`}>
-                    {status.text}
+            {message && (
+                <p role="alert" className="text-sm text-red-400">
+                    {message}
                 </p>
             )}
         </DashboardCard>

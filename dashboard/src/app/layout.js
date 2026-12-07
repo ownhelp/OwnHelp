@@ -9,6 +9,7 @@ import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { TenantProvider } from "@/context/TenantContext";
 import AppShell from "@/components/AppShell";
+import { UploadProvider } from "@/context/UploadContext";
 
 // Fonts ship inside the "geist" package, so builds never fetch them from Google Fonts.
 // They expose the same --font-geist-sans / --font-geist-mono variables globals.css uses.
@@ -29,7 +30,9 @@ export default function RootLayout({ children }) {
             <body className="min-h-full bg-zinc-950 text-zinc-100">
                 <AuthProvider>
                     <TenantProvider>
-                        <AppShell>{children}</AppShell>
+                        <UploadProvider>
+                            <AppShell>{children}</AppShell>
+                        </UploadProvider>
                     </TenantProvider>
                 </AuthProvider>
             </body>

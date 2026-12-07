@@ -12,7 +12,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useTenant } from "@/context/TenantContext";
-import { fetchTenantConversations } from "@/lib/api";
+import { deleteTenantConversation, fetchTenantConversations } from "@/lib/api";
 import {
     buildExportJson,
     filterConversations,
@@ -21,6 +21,8 @@ import {
 import MetricCard from "@/components/MetricCard";
 import ConversationList from "@/components/ConversationList";
 import ConversationDetailModal from "@/components/ConversationDetailModal";
+import ViewSwitch from "@/components/ViewSwitch";
+import SimpleConversations from "@/components/simple/SimpleConversations";
 
 const FILTERS = [
     { key: "all", label: "All" },
@@ -28,8 +30,13 @@ const FILTERS = [
     { key: "escalated", label: "Escalated" },
 ];
 
-/** Page component, no props; reads the active business from TenantContext. */
-export default function ConversationsPage() {
+/** "/conversations" shows plain transcripts or the detailed history, by the business's chosen view. */
+export default function ConversationsRoute() {
+    return <ViewSwitch simple={<SimpleConversations />} detailed={<ConversationsPage />} />;
+}
+
+/** Detailed view, no props; reads the active business from TenantContext. */
+function ConversationsPage() {
     const { activeTenant, activeTenantId, loading: tenantsLoading } = useTenant();
 
     const [data, setData] = useState(null);
@@ -284,7 +291,15 @@ export default function ConversationsPage() {
                 )}
             </main>
 
-            <ConversationDetailModal conversation={selected} onClose={() => setSelectedId("")} />
+            <ConversationDetailModal
+                conversation={selected}
+                onClose={() => setSelectedId("")}
+                onDelete={async (conversationId) => {
+                    await deleteTenantConversation(activeTenantId, conversationId);
+                    setSelectedId("");
+                    await load(activeTenantId);
+                }}
+            />
         </div>
     );
 }

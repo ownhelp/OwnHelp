@@ -7,7 +7,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { useTenant } from "@/context/TenantContext";
-import { fetchTenantTickets, updateTicketStatus } from "@/lib/api";
+import { deleteTicket, fetchTenantTickets, updateTicketStatus } from "@/lib/api";
 import { formatLocalDateTime } from "@/lib/dateTime.mjs";
 import { TICKET_TABS, filterTickets, plainText, ticketState } from "@/lib/simpleTickets.mjs";
 import SimpleTicketDrawer from "@/components/simple/SimpleTicketDrawer";
@@ -171,6 +171,15 @@ export default function SimpleTickets() {
                     error={saveError}
                     onClose={close}
                     onSave={save}
+                    onDelete={async () => {
+                        const ticketId = selected.ticket_id;
+                        await deleteTicket(ticketId);
+                        close();
+                        setResult((prev) => ({
+                            ...prev,
+                            tickets: prev.tickets.filter((t) => t.ticket_id !== ticketId),
+                        }));
+                    }}
                 />
             )}
         </div>

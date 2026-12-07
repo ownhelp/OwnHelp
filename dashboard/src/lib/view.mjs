@@ -24,6 +24,7 @@ const NAV = {
     ],
     simple: [
         { name: "Home", href: "/", icon: "home" },
+        { name: "Your files", href: "/documents", icon: "files" },
         { name: "Needs your reply", href: "/tickets", icon: "tickets" },
         { name: "Conversations", href: "/conversations", icon: "conversations" },
         { name: "Settings", href: "/profile", icon: "settings" },

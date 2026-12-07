@@ -9,6 +9,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { useTenant } from "@/context/TenantContext";
+import { useUploads } from "@/context/UploadContext";
 import { fetchTenantConversations, fetchTenantDocuments, fetchTenantTickets } from "@/lib/api";
 import {
     WINDOW_DAYS,
@@ -41,6 +42,7 @@ async function loadHome(tenantId) {
 /** Page component, no props; reads the active business from TenantContext. */
 export default function SimpleHome() {
     const { activeTenant, activeTenantId } = useTenant();
+    const { uploadsDone } = useUploads();
     const [result, setResult] = useState(null);
     const [refreshing, setRefreshing] = useState(false);
 
@@ -63,7 +65,7 @@ export default function SimpleHome() {
         return () => {
             cancelled = true;
         };
-    }, [activeTenantId]);
+    }, [activeTenantId, uploadsDone]);
 
     // Never show one business's figures under another while the next one is loading.
     const data = result && result.tenantId === activeTenantId ? result : null;
@@ -91,7 +93,7 @@ export default function SimpleHome() {
 
             <main className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5 sm:space-y-6">
                 {data ? (
-                    <HomeBody data={data} tenant={activeTenant} onUploaded={refresh} />
+                    <HomeBody data={data} tenant={activeTenant} />
                 ) : (
                     <p className="text-sm text-zinc-400">Loading...</p>
                 )}
@@ -100,7 +102,7 @@ export default function SimpleHome() {
     );
 }
 
-function HomeBody({ data, tenant, onUploaded }) {
+function HomeBody({ data, tenant }) {
     const { documents, tickets, history, failed } = data;
     const conversations = history?.conversations || [];
     const stats = chatStats(conversations);
@@ -139,7 +141,7 @@ function HomeBody({ data, tenant, onUploaded }) {
                 <MetricCard
                     label="Files"
                     value={documents ? totals.documents : "—"}
-                    subtext="your assistant can read"
+                    subtext="see Your files"
                 />
                 <MetricCard
                     label="Conversations"
@@ -158,7 +160,7 @@ function HomeBody({ data, tenant, onUploaded }) {
                 />
             </div>
 
-            <SimpleUpload tenantId={tenant?.tenant_id} onUploaded={onUploaded} />
+            <SimpleUpload tenantId={tenant?.tenant_id} />
 
             {hasHistory && recordingOff && (
                 <p className="rounded border border-amber-900 bg-amber-950/30 px-3 py-2 text-sm text-amber-200">

@@ -1,72 +1,37 @@
 "use client";
 
-/** Drag-and-drop / file-picker uploader for .md and .json knowledge documents. */
+/**
+ * Drag-and-drop / file-picker for .md and .json knowledge documents. Chosen files join the
+ * background queue (context/UploadContext), where stages and errors are shown.
+ */
 
 import React, { useRef, useState } from "react";
-import { describeUploadStage } from "@/lib/uploadStream.mjs";
 
 /**
- * Props: tenantId; onUploadFile (async, receives { file, overwrite, docId, onStage } and returns
- * the gateway summary; it should forward onStage to uploadTenantDocument so the stage shown is the
- * server's real one); targetDocId (when set, the upload replaces that document and overwrite is forced on);
- * onClearTargetDocId (clears that target). The extension is checked here for fast feedback only;
- * the gateway validates the file again.
+ * Props: tenantId; onAddFiles(files, { overwrite, target }); targetDocId (when set, one file replaces
+ * that document and overwrite is forced on); onClearTargetDocId (clears that target).
  */
 export default function FileDropzone({
     tenantId,
-    onUploadFile,
+    onAddFiles,
     targetDocId = "",
     onClearTargetDocId,
 }) {
     const fileInputRef = useRef(null);
     const [dragActive, setDragActive] = useState(false);
     const [overwrite, setOverwrite] = useState(true);
-    const [stage, setStage] = useState("idle"); // idle | uploading | parsing | embedding | writing | processing (non-streaming gateway) | ready | error
-    const [statusMessage, setStatusMessage] = useState("");
-    const [selectedFileName, setSelectedFileName] = useState("");
+    const [message, setMessage] = useState("");
 
-    const validateAndProcessFile = async (file) => {
-        if (!file) return;
-
-        const lowerName = file.name.toLowerCase();
-        if (!lowerName.endsWith(".md") && !lowerName.endsWith(".json")) {
-            setStage("error");
-            setStatusMessage("Invalid file type. Only .md and .json files are accepted.");
+    const addFiles = (fileList) => {
+        const files = Array.from(fileList || []);
+        if (files.length === 0 || !tenantId) return;
+        if (targetDocId && files.length > 1) {
+            setMessage(`Choose a single file to replace '${targetDocId}'.`);
             return;
         }
-
-        setSelectedFileName(file.name);
-        setStage("uploading");
-        setStatusMessage(describeUploadStage("uploading", file.name));
-
-        // Stages come from the gateway's NDJSON stream. A gateway that does not stream makes
-        // api.js report a single generic "processing" stage instead, which gets the generic label.
-        const handleStage = (nextStage) => {
-            setStage(nextStage);
-            setStatusMessage(describeUploadStage(nextStage, file.name));
-        };
-
-        try {
-            const summary = await onUploadFile({
-                file,
-                overwrite: targetDocId ? true : overwrite,
-                docId: targetDocId || "",
-                onStage: handleStage,
-            });
-            setStage("ready");
-            setStatusMessage(
-                `Ready — ${summary.doc_id} (${summary.chunks_created} chunks indexed)`
-            );
-            if (fileInputRef.current) {
-                fileInputRef.current.value = "";
-            }
-        } catch (err) {
-            setStage("error");
-            setStatusMessage(err.message || "Ingestion failed.");
-            if (fileInputRef.current) {
-                fileInputRef.current.value = "";
-            }
-        }
+        setMessage("");
+        onAddFiles(files, { overwrite: targetDocId ? true : overwrite, target: targetDocId });
+        if (targetDocId) onClearTargetDocId?.();
     };
 
     const handleDragOver = (e) => {
@@ -85,22 +50,13 @@ export default function FileDropzone({
         e.preventDefault();
         e.stopPropagation();
         setDragActive(false);
-        const droppedFile = e.dataTransfer?.files?.[0];
-        if (droppedFile) {
-            validateAndProcessFile(droppedFile);
-        }
+        addFiles(e.dataTransfer?.files);
     };
 
     const handleFileSelect = (e) => {
-        const pickedFile = e.target.files?.[0];
-        if (pickedFile) {
-            validateAndProcessFile(pickedFile);
-        }
+        addFiles(e.target.files);
+        e.target.value = "";
     };
-
-    const isBusy = !["idle", "ready", "error"].includes(stage);
-    // Parsing, embedding and writing are all the server-side "embedding" step of the indicator.
-    const isProcessingStep = isBusy && stage !== "uploading";
 
     return (
         <section className="rounded border border-zinc-800 bg-zinc-950">
@@ -133,7 +89,7 @@ export default function FileDropzone({
                     <input
                         type="checkbox"
                         checked={targetDocId ? true : overwrite}
-                        disabled={Boolean(targetDocId) || isBusy}
+                        disabled={Boolean(targetDocId)}
                         onChange={(e) => setOverwrite(e.target.checked)}
                         className="h-3.5 w-3.5 rounded border-zinc-700 bg-zinc-900 accent-zinc-200 cursor-pointer"
                     />
@@ -156,15 +112,16 @@ export default function FileDropzone({
                         ref={fileInputRef}
                         type="file"
                         accept=".md,.json"
+                        multiple={!targetDocId}
                         onChange={handleFileSelect}
-                        disabled={isBusy || !tenantId}
+                        disabled={!tenantId}
                         className="hidden"
                     />
 
                     <p className="text-sm text-zinc-200 font-medium">
                         {targetDocId
                             ? `Drop replacement file for '${targetDocId}' or browse from disk`
-                            : "Drop a Markdown (.md) or JSON (.json) document here"}
+                            : "Drop Markdown (.md) or JSON (.json) documents here"}
                     </p>
                     <p className="hidden sm:block break-words font-mono text-xs text-zinc-500 mt-1">
                         POST /api/documents/upload → scripts.ingest_uploaded_document → {tenantId || "tenant"}.doc_vectors
@@ -173,69 +130,21 @@ export default function FileDropzone({
                     <div className="mt-4 flex items-center justify-center gap-3">
                         <button
                             type="button"
-                            disabled={isBusy || !tenantId}
+                            disabled={!tenantId}
                             onClick={() => fileInputRef.current?.click()}
                             className="w-full sm:w-auto rounded border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 px-3.5 py-2.5 sm:py-1.5 text-xs font-medium text-zinc-100 disabled:opacity-50 cursor-pointer transition-colors"
                         >
-                            {isBusy ? "Processing..." : "Browse Files"}
+                            Browse Files
                         </button>
                     </div>
                 </div>
 
-                {/* Pipeline Stage Indicator */}
-                <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded border border-zinc-800/80 bg-zinc-900/30 px-3.5 py-2 font-mono text-xs">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span
-                            className={
-                                stage === "uploading"
-                                    ? "text-zinc-100 font-semibold"
-                                    : isProcessingStep || stage === "ready"
-                                    ? "text-zinc-400"
-                                    : "text-zinc-600"
-                            }
-                        >
-                            1. Uploading...
-                        </span>
-                        <span className="text-zinc-700">→</span>
-                        <span
-                            className={
-                                isProcessingStep
-                                    ? "text-zinc-100 font-semibold"
-                                    : stage === "ready"
-                                    ? "text-zinc-400"
-                                    : "text-zinc-600"
-                            }
-                        >
-                            2. Embedding...
-                        </span>
-                        <span className="text-zinc-700">→</span>
-                        <span
-                            className={
-                                stage === "ready"
-                                    ? "text-emerald-400 font-semibold"
-                                    : "text-zinc-600"
-                            }
-                        >
-                            3. Ready
-                        </span>
-                    </div>
-
-                    <div className="min-w-0 break-words sm:truncate">
-                        {stage === "idle" ? (
-                            <span className="text-zinc-500">
-                                status: idle {selectedFileName ? `(${selectedFileName})` : ""}
-                            </span>
-                        ) : stage === "error" ? (
-                            <span className="text-red-400">{statusMessage}</span>
-                        ) : stage === "ready" ? (
-                            <span className="text-emerald-400">{statusMessage}</span>
-                        ) : (
-                            <span className="text-zinc-300">{statusMessage}</span>
-                        )}
-                    </div>
-                </div>
+                {message && (
+                    <p role="alert" className="mt-3 font-mono text-xs text-red-400 break-words">
+                        {message}
+                    </p>
+                )}
             </div>
         </section>
     );
 }
-
