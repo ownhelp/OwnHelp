@@ -60,6 +60,20 @@ def requires_handoff_safeguard(answer: str) -> bool:
     return bool(re.search(r"\b(?:" + "|".join((transfer, notification, passive, automatic)) + r")", answer, re.IGNORECASE))
 
 
+ANSWER_CONFIDENCE_THRESHOLD = 0.9
+
+
+def reconcile_action(action: str, confidence: float) -> str:
+    """Make the label agree with the model's own confidence: answer only at confidence >= 0.9.
+
+    The fine-tuned model writes ``action`` before the answer and confidence, so the label is often
+    inconsistent with both (for example ``answer`` at confidence 0.3 on a text that hands off).
+    Confidence is nearly bimodal (about 0.3 or 0.95) and the more reliable signal. Validated on the
+    held-out dev tenant before use (see research report saltbridge_v2_diagnosis.md).
+    """
+    return "answer" if confidence >= ANSWER_CONFIDENCE_THRESHOLD else "escalate"
+
+
 SAFE_FOLLOWUP_ANSWER = (
     "This request needs help from the business. You can request email follow-up using the contact form. "
     "Email follow-up is not immediate; for time-sensitive help, contact the business directly "

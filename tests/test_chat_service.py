@@ -113,7 +113,8 @@ class FakeOllama:
 
 
 def model_json(answer="Items are refundable within 30 days.", action="answer"):
-    return json.dumps({"answer": answer, "cited_sources": ["policy"], "confidence": 0.9, "action": action})
+    confidence = 0.9 if action == "answer" else 0.3  # consistent with the confidence/action rule
+    return json.dumps({"answer": answer, "cited_sources": ["policy"], "confidence": confidence, "action": action})
 
 
 def split(text, size=4):
@@ -215,6 +216,20 @@ class OrchestratorTests(unittest.TestCase):
             events[-1], {"type": "done", "action": "escalate", "confidence": 0.31, "cited_sources": []}
         )
         self.assertEqual("".join(e["text"] for e in events if e["type"] == "token"), "A person will follow up.")
+
+    def test_action_is_reconciled_with_confidence(self):
+        cases = [
+            ("answer", 0.3, "escalate"),   # handoff text mislabelled as an answer
+            ("escalate", 0.95, "answer"),  # correct answer mislabelled as an escalation
+            ("answer", 0.9, "answer"),
+            ("escalate", 0.31, "escalate"),
+        ]
+        for action, confidence, expected in cases:
+            reply = json.dumps(
+                {"answer": "Some reply.", "cited_sources": [], "confidence": confidence, "action": action}
+            )
+            events = list(self.build(pieces=split(reply, 7)).stream(self.request()))
+            self.assertEqual(events[-1]["action"], expected, (action, confidence))
 
     def test_closing_the_stream_stops_generation(self):
         stream = self.build().stream(self.request())
