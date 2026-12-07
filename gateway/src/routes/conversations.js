@@ -16,6 +16,7 @@
 const express = require("express");
 const { getBusinessesCollection, getConversationLogsCollection } = require("../db/mongo");
 const { authorizeTenantAccess } = require("../middleware/auth");
+const { authorizeDelete } = require("../middleware/deleteAccess");
 const { groupConversations, summarizeTurns } = require("../chat/conversationView");
 
 const router = express.Router();
@@ -71,6 +72,36 @@ router.get("/tenants/:tenantId/conversations", async (req, res) => {
     } catch (error) {
         console.error("[GET /api/tenants/:tenantId/conversations] Error:", error.message);
         return res.status(500).json({ error: "Failed to fetch recorded conversations." });
+    }
+});
+
+const CONVERSATION_ID_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$/;
+
+/**
+ * DELETE /api/tenants/:tenantId/conversations/:conversationId
+ * Auth: administrator session. Removes every recorded turn of one conversation. A ticket opened
+ * from the same chat is a separate record and stays. Response 200 { status, conversation_id,
+ * deleted_turns }; 400 bad id; 403 wrong tenant or demo login; 404 unknown conversation.
+ */
+router.delete("/tenants/:tenantId/conversations/:conversationId", async (req, res) => {
+    try {
+        const authorizedTenantId = authorizeDelete(req, res, req.params.tenantId);
+        if (!authorizedTenantId) return;
+
+        const { conversationId } = req.params;
+        if (!CONVERSATION_ID_PATTERN.test(conversationId)) {
+            return res.status(400).json({ error: "Invalid conversation identifier." });
+        }
+
+        const logs = await getConversationLogsCollection();
+        const result = await logs.deleteMany({ tenant_id: authorizedTenantId, conversation_id: conversationId });
+        if (!result.deletedCount) {
+            return res.status(404).json({ error: "Conversation not found." });
+        }
+        return res.json({ status: "deleted", conversation_id: conversationId, deleted_turns: result.deletedCount });
+    } catch (error) {
+        console.error("[DELETE /api/tenants/:tenantId/conversations] Error:", error.message);
+        return res.status(500).json({ error: "Failed to delete the conversation." });
     }
 });
 
