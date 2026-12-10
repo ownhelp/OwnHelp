@@ -1,0 +1,28 @@
+# Hard-negative v2 run A Q4_K_M (Kaggle run llama32_3b_hardneg_v2_runA; data hardneg_v2, sha256 3e6d7a8a...eae4a).
+# Exported by gguf-exports-v2 from adapter sha256 353398d2...5c2f26 (see kaggle_export/.../source_provenance.json).
+# GGUF sha256 a232c61e...22964db7 (models/hardneg_v2_runA/SHA256SUMS). BOS 128000, EOS 128009, add_bos_token=true,
+# same as hardneg_full01; the embedded chat template differs only in its tool-call branch, unused here.
+FROM ../../models/hardneg_v2_runA/Llama-3.2-3B-Instruct.Q4_K_M.gguf
+
+# Text-only branch of tokenizer.chat_template, including its fixed default date.
+# The demo sends system/user text without tools. GGUF add_bos_token=true;
+# do not insert a second explicit BOS here. No SYSTEM overrides the client prompt.
+TEMPLATE """<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 July 2024
+
+{{ .System }}<|eot_id|>{{ range .Messages }}{{ if ne .Role "system" }}<|start_header_id|>{{ .Role }}<|end_header_id|>
+
+{{ .Content }}<|eot_id|>{{ end }}{{ end }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ .Response }}"""
+
+# EOS from GGUF is 128009 (<|eot_id|>); preserve other Llama end markers.
+PARAMETER stop "<|eot_id|>"
+PARAMETER stop "<|end_of_text|>"
+PARAMETER stop "<|eom_id|>"
+PARAMETER stop "<|start_header_id|>"
+PARAMETER stop "<|end_header_id|>"
+PARAMETER num_ctx 4096
+PARAMETER temperature 0.2

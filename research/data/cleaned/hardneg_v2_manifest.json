@@ -1,0 +1,32 @@
+{
+  "v1_csv": "data/cleaned/hardneg_v1/train_tickets.csv",
+  "v1_sha256": "797653bb3547c6f3b6f07f8e576a716f8e0ca7028ba0be6cecb51fa0d82509ef",
+  "out_csv_sha256": "3e6d7a8a74f0d31ae5a041207f2bdc44a8d7d779f0af96b6f52dd4b88f3eae4a",
+  "rows_v1": 3947,
+  "rows_added": 750,
+  "rows_total": 4697,
+  "added_by_label": [
+    {
+      "action": "answer",
+      "escalation_reason": "none",
+      "n": 74
+    },
+    {
+      "action": "escalate",
+      "escalation_reason": "docs_require_human",
+      "n": 26
+    },
+    {
+      "action": "escalate",
+      "escalation_reason": "not_in_docs",
+      "n": 650
+    }
+  ],
+  "rejected": {
+    "quote_not_verbatim_in_cited_passage": 1
+  },
+  "skipped_no_context": 0,
+  "gemini_usd_actual": 2.86,
+  "model": "gemini-3.8-flash",
+  "held_out_tenant_absent": true
+}

@@ -1,0 +1,127 @@
+{
+    "knowledgebase_metadata": {
+        "company": "Saltbridge Ceramics",
+        "system_id": "KB-SC-2026-V1",
+        "total_entries": 16,
+        "categories": [
+            "Orders & Shipping",
+            "Custom Orders",
+            "Workshops & Studio",
+            "Products & Studio"
+        ]
+    },
+    "faqs": [
+        {
+            "id": "FAQ-SHP-001",
+            "category": "Orders & Shipping",
+            "question": "How much does shipping cost?",
+            "answer": "Shipping is a $9 flat rate within about 500 miles of the studio, $14 for the rest of the contiguous United States and $26 to Canada. Orders of $120 or more before tax ship free within the United States.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-SHP-002",
+            "category": "Orders & Shipping",
+            "question": "How long will my order take to arrive?",
+            "answer": "In-stock items leave the studio within 2 business days, then take 3 to 5 business days in the nearest zone or 5 to 8 business days elsewhere in the United States. Canada takes 7 to 12 business days after dispatch.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-SHP-003",
+            "category": "Orders & Shipping",
+            "question": "My order arrived broken. What do I do?",
+            "answer": "Email us within 3 days of delivery with your order number, a photo of the box and a photo of the broken piece. Breakage in transit is never your cost: choose a free replacement or a full refund.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-SHP-004",
+            "category": "Orders & Shipping",
+            "question": "Can I change my delivery address after ordering?",
+            "answer": "Yes, within 24 hours of placing the order, as long as the shipping label has not been printed. After that the order cannot be changed.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-SHP-005",
+            "category": "Orders & Shipping",
+            "question": "Do you ship outside the United States and Canada?",
+            "answer": "No. We ship only to the United States and Canada, and not to PO boxes. Canadian buyers pay any duties and import taxes on delivery.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-SHP-006",
+            "category": "Orders & Shipping",
+            "question": "Where is my parcel? Tracking has not moved in over a week.",
+            "answer": "If tracking shows no movement for 7 business days, email us. We open a carrier trace and send a replacement once the carrier confirms the parcel is lost.",
+            "escalate_to_human": true
+        },
+        {
+            "id": "FAQ-CUS-001",
+            "category": "Custom Orders",
+            "question": "How long does a custom order take?",
+            "answer": "A set of up to 6 pieces, such as a custom mug set, takes 5 to 6 weeks from the deposit to dispatch. Larger orders take 7 to 12 weeks. November and December can add 1 to 2 weeks.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-CUS-002",
+            "category": "Custom Orders",
+            "question": "Do you need a deposit for custom work?",
+            "answer": "Yes. A 50 percent deposit is due when you approve the quote, and the balance is due before dispatch. The deposit is refunded in full if you cancel within 7 days of paying it.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-CUS-003",
+            "category": "Custom Orders",
+            "question": "Can you put my company logo on mugs?",
+            "answer": "No. We can incise a name or short word of up to 12 characters, but we do not make logos, photographs or detailed artwork. For anything bigger, email us and the studio will tell you what is possible.",
+            "escalate_to_human": true
+        },
+        {
+            "id": "FAQ-WRK-001",
+            "category": "Workshops & Studio",
+            "question": "Do I need experience for the beginner workshop?",
+            "answer": "No. The beginner wheel workshop is a 2.5-hour session for up to 6 people, costs $75 and includes clay and tools. You make up to two pieces.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-WRK-002",
+            "category": "Workshops & Studio",
+            "question": "When will my workshop pieces be ready?",
+            "answer": "Workshop pieces are dried, fired and glazed by the studio, which takes 3 to 4 weeks. We email you when they are ready, and we keep them for 60 days.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-WRK-003",
+            "category": "Workshops & Studio",
+            "question": "Can I bring my child to a workshop?",
+            "answer": "Workshops are for ages 14 and up. Anyone under 16 must be accompanied by a paying adult.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-WRK-004",
+            "category": "Workshops & Studio",
+            "question": "Can I rent the studio to practise?",
+            "answer": "Yes, if you can already centre and throw on your own. A drop-in session is $22 for 3 hours and a monthly membership is $140. You need insurance and a signed studio agreement before your first session.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-GEN-001",
+            "category": "Products & Studio",
+            "question": "What are your opening hours?",
+            "answer": "The studio shop is open to visitors Wednesday to Sunday, 10:00 AM to 5:00 PM, and closed on Monday and Tuesday.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-GEN-002",
+            "category": "Products & Studio",
+            "question": "Do you sell gift vouchers?",
+            "answer": "Yes. Workshop gift vouchers are valid for 12 months from purchase.",
+            "escalate_to_human": false
+        },
+        {
+            "id": "FAQ-GEN-003",
+            "category": "Products & Studio",
+            "question": "How do I contact the studio?",
+            "answer": "Email support@saltbridgeceramics.example. We answer within 1 business day, Tuesday to Saturday.",
+            "escalate_to_human": false
+        }
+    ]
+}

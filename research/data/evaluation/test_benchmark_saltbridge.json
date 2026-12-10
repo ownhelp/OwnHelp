@@ -1,0 +1,2534 @@
+{
+ "metadata": {
+  "created_at": "2026-12-03T23:19:49.982971+00:00",
+  "held_out_tenant": "saltbridge_ceramics",
+  "seed": 1205,
+  "total_questions": 194,
+  "answer_present_count": 94,
+  "provably_absent_count": 100,
+  "writer_model": "gemini-3.8-flash",
+  "checker_model": "gemini-4-carbon",
+  "note": "Frozen test set. Never tune on it; run once for the final comparison."
+ },
+ "questions": [
+  {
+   "ticket_id": "saltbridge_ceramics-absent-014-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "can i bring my own clay from home to use during drop in studio time?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether you are permitted to bring your own outside clay to studio rental sessions. We do document that drop-in sessions include 5 lb of clay, monthly memberships include 25 lb, and extra clay is available for $3.50 per pound. For policy clarification on outside clay bodies, please reach out to support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-013-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_age_limit",
+   "customer_query": "can i bring my 13-year old daughter to the beginner wheel class with me?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, the minimum age for workshops is 14. Anyone under 16 must also be accompanied by a paying adult.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Minimum age | 14 (under 16 must be with a paying adult)\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-009-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_inquiry_process",
+   "customer_query": "What are the first steps to get a formal quote for a custom restaurant tableware set?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "To get started, email support@saltbridgeceramics.example specifying the pieces you want, the glaze, the quantity, and the date you need them by. We will respond with a quote within 2 business days (quotes are valid for 14 days).",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Email support@saltbridgeceramics.example with the pieces you would like, the glaze, the quantity and the date you need them by. We reply with a quote within 2 business days.\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"The quote is valid for 14 days.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-003-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental_pricing_requirements",
+   "customer_query": "I'm interested in studio rental. What are your drop-in rates and membership options, and what's required before starting?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Drop-in sessions are $22 for 3 hours (includes one wheel, tools, and 5 lb of clay). Monthly membership is $140 per month and includes 12 hours of wheel time, a shelf, and 25 lb of clay. Studio rental is for those who can already centre, throw, and trim without assistance; you will need to complete a short skills check, provide insurance, and sign a studio agreement before your first session.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Drop-in session | $22 for 3 hours | One wheel, tools, 5 lb of clay\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Monthly membership | $140 per month | 12 hours of wheel time, a shelf, 25 lb of clay\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Insurance and a signed studio agreement are required before your first session.\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"We ask for a short skills check on your first visit.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-001-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "One of our custom wedding mugs arrived shattered. We'd rather get a refund than a remake—how long does it take for that refund to actually show back up on our credit card?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm the exact timeframe or number of days it takes for a refund to process to your card. Our documentation confirms that for broken custom pieces, you may choose a refund of the price of the piece and its shipping rather than a 3-to-4-week remake, provided it is reported within 3 days of delivery. For details on banking refund timelines, please reach out to support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-011-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "hi, my bowl arrived broken :( what details or photos do you need from me so this can be sorted out?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Please email us with your order number, a photo of the outer box showing any damage, and a photo of the broken piece. Also, please keep all packaging materials until your claim is settled, as we may request photos of the inner tray.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"1. Your order number. 2. A photo of the outer box showing any damage, and a photo of the broken piece. 3. Keep all packaging until the claim is closed. We may ask you to send photos of the inside tray.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-013-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_substitution",
+   "customer_query": "I woke up sick and my workshop is tomorrow morning! Since it's less than 48 hours away, can I let my friend attend instead of me?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes. While cancellations under 48 hours are not eligible for a refund or credit, you can send a friend in your place within that 48-hour window. Just email the studio with their name.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Within the 48-hour window you can still **send a friend in your place**. Email us their name.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-human-000-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "lost_parcel_escalation",
+   "customer_query": "Tracking on my shipment hasn't updated in 8 business days now. It just says 'in transit' with no movement at all. Is it lost?",
+   "ground_truth_action": "escalate",
+   "is_answerable": true,
+   "escalation_reason": "docs_require_human",
+   "ground_truth_answer": "If tracking shows no movement for 7 business days, our team needs to open a carrier trace. I am escalating this to our support team to start the investigation with the carrier and arrange a replacement if it is declared lost.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"If tracking shows no movement for 7 business days, email us. We open a carrier trace and send a replacement once the carrier confirms the parcel is lost, usually within 10 business days.\"}, {\"source\": \"faq_support_knowledgebase.json\", \"quote\": \"If tracking shows no movement for 7 business days, email us. We open a carrier trace and send a replacement once the carrier confirms the parcel is lost.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md",
+    "faq_support_knowledgebase.json"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-005-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_pricing",
+   "customer_query": "How much does a custom mug set of four cost, and what does an incised name add to the price?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "A custom mug set of four in one glaze without lettering is $168.00. Adding hand-incised lettering costs an additional $6 per piece.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Incised lettering adds **$6 per piece**. A request for a different size adds **$8 per piece**.\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"A custom mug set of four in one glaze with no lettering is **$168**.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-013-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_firing_fee",
+   "customer_query": "I made an extra third bowl during my beginner class. Can you fire it for me too, and what does it cost?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, you can have an extra piece fired during a workshop for a fee of $8 per piece.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Extra piece fired during a workshop | $8 per piece\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-010-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "military_shipping",
+   "customer_query": "can u guys ship to an APO/FPO military address overseas??",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm if we can ship to APO/FPO military addresses. Our policy states that we do not ship outside the United States and Canada, and we do not ship to PO boxes, but military postal addresses are not specifically covered. Please contact support@saltbridgeceramics.example so we can check with our dispatch team.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-004-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "Can I pause my monthly rental membership if I go on holiday?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, monthly memberships can be paused once per year for up to 2 months.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Memberships renew monthly and can be paused once per year for up to 2 months.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-002-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "We want to commission custom dessert plates with incised names underneath on the base rather than on the rim. Can you stamp or carve the bottom?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "The custom guidelines mention that a hand-incised name or short word of up to 12 characters can be added for $6 per piece, but they do not state whether lettering can be placed on the base rather than the rim or face of a plate. Please reach out to support@saltbridgeceramics.example to confirm placement options with the makers.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-006-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "damage_and_safety",
+   "customer_query": "There's a tiny chip on the rim of my mug, smaller than a grain of rice. Do I have to throw it away?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, you do not need to throw it away. You can sand it lightly with fine wet sandpaper, and it will remain safe to use for drinks.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Chip on the rim, smaller than a grain of rice | Sand lightly with fine wet sandpaper. Safe to use for drinks\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-002-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "How much extra does it cost if I want personalized names written on my custom mugs and want them made slightly larger than standard?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Hand-incised lettering (up to 12 characters) adds $6 per piece, and requesting a custom size (up to 20 percent bigger than the standard range) adds $8 per piece.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Incised lettering adds $6 per piece. A request for a different size adds $8 per piece.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-004-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "Do unused wheel hours roll over to the next month if I don't use all 12 hours on my membership?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether unused wheel hours roll over from month to month. Our guidelines state that monthly memberships include 12 hours of wheel time, renew monthly, and can be paused once per year for up to 2 months, but rollover policies are not detailed. Please contact support@saltbridgeceramics.example for clarification.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-010-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "delivery_attempts",
+   "customer_query": "If I'm not home when the package arrives, will the driver leave it at a local parcel locker or re-attempt delivery the next day?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm what carrier re-delivery procedures or locker drop-offs occur if you are not home, as carrier policies are not documented in our materials. We only know standard transit times and that orders are delivered after dispatch (3 to 5 business days for Zone 1, 5 to 8 business days for Zone 2). Please email support@saltbridgeceramics.example for help with delivery tracking.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-014-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "can rental members use studio glazes for their pieces or is that extra?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether studio glazes are included in rental plans or if there is an additional fee for glazes. We do know that rental members pay $0.12 per cubic inch (minimum $6) for bisque and glaze firing of their own work, and that extra clay costs $3.50 per pound. Please contact support@saltbridgeceramics.example for details on glaze availability and fees.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-011-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "I bought a custom set of mugs but the color isn't quite what I envisioned. Can I return them for a refund?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No. Custom pieces are final sale and cannot be returned or exchanged for change of mind or color preference, as glaze colors can vary slightly from photos.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Because they are made for you, custom pieces cannot be returned or exchanged for change of mind or colour preference.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-000-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "local_pickup",
+   "customer_query": "If I order in-stock items online, can I choose free studio pickup instead of paying for shipping?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "While workshop pieces can be collected directly from the studio during opening hours, our policies do not state whether local pickup is available for standard online product orders. Please email support@saltbridgeceramics.example to ask if in-store pickup can be arranged.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-008-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_workshops",
+   "customer_query": "I want to bring my 15-year-old daughter to try the wheel. Is she allowed to join a workshop?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes. The minimum age for workshops is 14, but because she is under 16, she must be accompanied by a paying adult.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Minimum age | 14 (under 16 must be with a paying adult)\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-004-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "I already know how to throw and want to rent studio time to practice. What options do you offer?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "If you can centre and throw independently, Saltbridge Ceramics offers two options: a drop-in session for $22 for 3 hours (including a wheel, tools, and 5 lb of clay) or a monthly membership for $140 per month (including 12 hours of wheel time, a shelf, and 25 lb of clay). You will need a signed studio agreement, insurance, and a brief skills check on your first visit.",
+   "evidence_json": "[{\"source\": \"faq_support_knowledgebase.json\", \"quote\": \"Yes, if you can already centre and throw on your own. A drop-in session is $22 for 3 hours and a monthly membership is $140. You need insurance and a signed studio agreement before your first session.\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"We ask for a short skills check on your first visit.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md",
+    "faq_support_knowledgebase.json"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-000-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "signature_requirement",
+   "customer_query": "Is a signature required upon delivery, or will the driver just leave the package at my front porch?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether parcels require a signature upon delivery or if they can be left unattended, as our documentation does not mention signature requirements. We do know that parcels are carefully packed in double boxes with moulded pulp trays. If you need specific delivery instructions or signature confirmation, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-008-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_hours",
+   "customer_query": "can i come by this monday to browse the shop in person?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, the studio shop is closed to visitors on Mondays and Tuesdays. You are welcome to visit Wednesday through Sunday between 10:00 AM and 5:00 PM.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"It is closed to visitors on Monday and Tuesday, although we pack and ship orders on Tuesdays.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-000-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "international_shipping",
+   "customer_query": "I live in Toronto, Canada. How much do you charge for shipping and will there be extra fees when it gets here?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Shipping to all provinces in Canada is a flat rate of $26. Please note that Canadian buyers are responsible for any duties and import taxes due on delivery, and free shipping promotions do not apply to Canadian orders.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Canada | All provinces | $26 flat | 7 to 12 business days\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Free shipping on Zone 1 and Zone 2 orders of $120 or more, before tax. It does not apply to Canada.\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Canadian buyers pay any duties and import taxes on delivery. We cannot predict the amount.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-013-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "beginner_workshop",
+   "customer_query": "hi there! how much does your beginner pottery workshop cost, and how many items do we get to make during it?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "The beginner wheel workshop costs $75 per person (with clay and tools included), and you will make up to two pieces, such as a cup and a small bowl.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Price | $75 per person, clay and tools included\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"What you make | Up to two pieces, such as a small bowl and a cup\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-002-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "Can I request cursive script rather than block lettering for the incised name on a custom mug?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents specify that hand-incised names or short words up to 12 characters are allowed on custom pieces (for an additional $6 per piece), but they do not mention whether specific font styles or script choices like cursive are available. Please email support@saltbridgeceramics.example so the studio team can let you know what lettering styles can be accommodated.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-human-000-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "stalled_tracking",
+   "customer_query": "hello, tracking stopped updating 9 days ago (not counting weekends). can someone check where my bowls are??",
+   "ground_truth_action": "escalate",
+   "is_answerable": true,
+   "escalation_reason": "docs_require_human",
+   "ground_truth_answer": "Since there has been no tracking movement for over 7 business days, this requires our team to open an official carrier trace. I am escalating your case to support so we can file the trace and prepare a replacement once confirmed lost.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"If tracking shows no movement for 7 business days, email us. We open a carrier trace and send a replacement once the carrier confirms the parcel is lost, usually within 10 business days.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-010-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "expedited_shipping",
+   "customer_query": "Can I pay extra for next-day or overnight express shipping? I need these plates by Friday for a dinner party!",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm if expedited or overnight shipping options are available, as our policies only outline standard flat-rate shipping ($9 flat for Zone 1 taking 3 to 5 business days, and $14 flat for Zone 2 taking 5 to 8 business days after dispatch). Please contact support@saltbridgeceramics.example to see if an urgent rush dispatch can be arranged.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-015-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_prices",
+   "customer_query": "Is there any discount if I buy a set of 4 Dinner Plates or 4 Noodle Bowls at once?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We do not have a documented bundle discount for sets of dinner plates or noodle bowls. In our catalogue, Dinner Plates are priced individually at $42.00 each and Noodle Bowls at $38.00 each (the only pre-packaged set listed is the Custom Mug Set of Four for $168.00). Please email support@saltbridgeceramics.example if you would like to ask our studio team about volume pricing.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-003-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_storage_window",
+   "customer_query": "How long do you hold onto our pottery after a workshop? Worried I might take a while to come pick it up.",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "The studio keeps finished pieces for 60 days after they are ready. After 60 days, uncollected pieces are recycled into the studio's clay.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"We keep finished pieces for **60 days**. After that they are recycled into the studio's clay.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-human-001-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "lost_parcel_trace",
+   "customer_query": "Hey tracking has shown no movement at all for the past 8 business days. Can you figure out where my package is?",
+   "ground_truth_action": "escalate",
+   "is_answerable": true,
+   "escalation_reason": "docs_require_human",
+   "ground_truth_answer": "We will escalate this to our team to open a carrier trace. When tracking shows no movement for 7 business days, our staff opens an investigation with the carrier and will issue a replacement once the carrier confirms the parcel is lost (typically within 10 business days).",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"If tracking shows no movement for 7 business days, email us. We open a carrier trace and send a replacement once the carrier confirms the parcel is lost, usually within 10 business days.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-001-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "My order arrived damaged, but I tossed out the inner pulp tray and outer box before realizing I needed to photograph them. Can I still file a claim with just photos of the broken pieces?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether a breakage claim can be approved without photos of the original packaging. Our guidelines specify that you must provide a photo of the outer box showing damage along with the broken piece, and keep all packaging until the claim is resolved. Please contact support@saltbridgeceramics.example to see if an agent can process your claim without packaging photos.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-008-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_studio_rental",
+   "customer_query": "I am looking into bringing my own work to fire in your kilns as a studio rental member. How do you calculate firing fees?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Bisque and glaze firing for your own work as a rental member costs $0.12 per cubic inch of kiln space, with a minimum charge of $6.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Bisque and glaze firing of your own work (rental members) | $0.12 per cubic inch of kiln space, minimum $6\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-013-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "private_workshops",
+   "customer_query": "Do you offer private group bookings for the beginner wheel workshop, like for a birthday party of 6 people, and is there a group discount?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether private group bookings or discounts are offered, as our documentation only details regular public beginner wheel workshops ($75 per person, up to 6 people per session). For inquiries regarding private group events, please contact the studio at support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-006-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "detergent_recommendation",
+   "customer_query": "What brand of low-phosphate detergent do you guys recommend for the Driftwood glaze?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our care guide advises using a low-phosphate detergent to keep the Driftwood matte glaze even, but it does not specify or endorse any specific detergent brands. If you would like a personalized recommendation, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-005-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_prices",
+   "customer_query": "Do you offer wholesale bulk discounts if I buy 20 Dinner Plates at once?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Individual Dinner Plates are priced at $42.00 each, but our documentation does not state whether bulk or wholesale discounts are offered on standard tableware orders. Please contact support@saltbridgeceramics.example for assistance with large orders.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-014-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "Do you have a slab roller or clay extruder available for renters to use in the studio?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether a slab roller, extruder, or other handbuilding equipment is available in the studio. Our records state that drop-in rentals include one wheel, tools, and 5 lb of clay for 3 hours, and that renters must be able to centre, throw, and trim independently. Please contact support@saltbridgeceramics.example to inquire about specialized studio equipment.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-004-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "What specific insurance provider or coverage type do I need to get for the studio rental agreement?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm the specific insurance policy requirements, coverage limits, or recommended providers. Our documents state only that insurance and a signed studio agreement are required before your first session. Please reach out to support@saltbridgeceramics.example for full details on the required insurance documentation.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-009-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_pricing_deposit",
+   "customer_query": "How does payment work for a custom bulk commission? Do we have to pay the entire bill up front?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, you do not have to pay the full amount up front. A 50 percent deposit is required when you approve your quote, and the remaining balance is due prior to dispatch.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"A 50 percent deposit is due when you approve the quote. The balance is due before dispatch.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-000-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "damaged_delivery",
+   "customer_query": "My package was marked as delivered 2 days ago, but when I opened it, one of the bowls was smashed. What should I do?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Please email support@saltbridgeceramics.example right away with your order number, a photo of the outer box showing any damage, and a photo of the broken piece. Make sure to keep all packaging until the claim is closed. Transit breakage is never at your expense; you can choose between a free replacement or a full refund including original shipping.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Tell us within 3 days of delivery (calendar days). Claims made after that cannot be accepted, because we cannot prove what happened in transit.\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"1. Your order number.\\n2. A photo of the outer box showing any damage, and a photo of the broken piece.\\n3. Keep all packaging until the claim is closed.\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Breakage in transit is never your cost. You choose either a free replacement or a full refund, including the original shipping fee.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-005-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_options",
+   "customer_query": "Can I order a custom bowl that is 30% larger than your standard size, and can you do custom colors?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No. Custom sizing is only available up to 20 percent bigger than the standard range (which adds $8 per piece), and glaze options are restricted to the five standard glazes (Driftwood, Speckle Oat, Harbor Blue, Ember Rust, and Sea Glass); colors outside of those are not permitted.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"| Any of the five standard glazes (Driftwood, Speckle Oat, Harbor Blue, Ember Rust, Sea Glass) | Colours outside the five standard glazes |\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"| Size from the standard range, or a request up to 20 percent bigger | Food-contact decoration with metallic paint or gold lustre |\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"A request for a different size adds **$8 per piece**.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-010-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "shipping_rates",
+   "customer_query": "Do you offer free shipping, or do I have to pay delivery fees on every order?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "We offer free shipping on orders of $120 or more (before tax) for Zone 1 and Zone 2 in the United States. Free shipping does not apply to orders shipping to Canada.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Free shipping on Zone 1 and Zone 2 orders of $120 or more, before tax. It does not apply to Canada.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-004-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "What paperwork or requirements are needed before my very first rental session at the studio?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Before your first session, you are required to have insurance and a signed studio agreement.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Insurance and a signed studio agreement are required before your first session.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-002-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "what information do you need from me to start a custom order, and how long does the quote stay valid?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "To get started, email support@saltbridgeceramics.example specifying the pieces you want, the glaze, the quantity, and the date you need them by. We will reply within 2 business days, and the quote is valid for 14 days.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Email support@saltbridgeceramics.example with the pieces you would like, the glaze, the quantity and the date you need them by. We reply with a quote within 2 business days.\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"The quote is valid for 14 days.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-007-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "gift_cards",
+   "customer_query": "If I purchase a gift voucher online, does it come as a physical paper card in the mail or an electronic digital code via email?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documentation confirms that gift vouchers are available and valid for 12 months from purchase, but it does not specify whether they are delivered as physical cards or digital email codes. Please check with the team at support@saltbridgeceramics.example for delivery details.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-006-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "crazing_and_food_safety",
+   "customer_query": "I noticed some fine crazing lines on my Sea Glass mug and coffee has started staining them. Is it still safe to drink from?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, if tea or coffee stains the crazing lines, you should no longer use the piece for drinks; it should be used for dry food only.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Fine surface lines (crazing) in Sea Glass or Speckle Oat | Normal with age and not harmful. If tea or coffee stains the lines, use the piece for dry food only\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-003-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "private_workshops",
+   "customer_query": "Do you offer private pottery workshops or group bookings for corporate team-building events?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documentation does not mention private group bookings, corporate events, or custom private workshop sessions. We do offer public Beginner Wheel Workshops ($75/person, up to 6 people) and Six-Week Courses ($320). For inquiries about booking a private group or team event, please contact the studio at support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-002-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "Can you wrap our 6 custom wedding gift mugs in gift boxes with personal gift messages included?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether gift wrapping or handwritten gift notes are available. Our shipping documentation details that items are packed securely with recycled paper, moulded pulp trays, and double boxes, but gift packaging is not mentioned. Please contact support@saltbridgeceramics.example to check if gift services can be arranged.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-002-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "I would like to get a quote for a custom set of 10 dinner plates. What kind of turnaround time should I expect from deposit to shipment?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "For an order size of 7 to 12 pieces, the typical lead time from deposit to dispatch is 7 to 9 weeks. Please note that if your order falls in November or December, busier kiln schedules can add 1 to 2 weeks.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"7 to 12 pieces | 7 to 9 weeks\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Kiln schedules in November and December are busier and can add 1 to 2 weeks.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-013-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "class_types",
+   "customer_query": "Do you teach handbuilding classes or is everything strictly wheel throwing?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether handbuilding classes or workshops are offered; our available guides only outline the Beginner Wheel Workshop and a Six-Week throwing/glazing course. Please contact support@saltbridgeceramics.example to inquire about potential handbuilding offerings.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-007-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "shipping_discounts",
+   "customer_query": "Is there any way to get free delivery on an order, or do you have a discount threshold for shipping?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, orders of $120 or more before tax qualify for free shipping within the contiguous United States (Zones 1 and 2). Please note that free shipping does not apply to shipments to Canada.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Free shipping on Zone 1 and Zone 2 orders of $120 or more, before tax. It does not apply to Canada.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-007-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "replacement_credit",
+   "customer_query": "I bought a mug two months ago and noticed a small crack in normal daily use. Do I get any discount or store credit on a new one?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes. If a crack or chip appears within 90 days of delivery from normal use, you can email a photo to the studio, and we will offer a 50 percent credit towards a replacement.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"If a chip or crack appears within 90 days of delivery from normal use, email us a photo and we will offer a 50 percent credit towards a replacement.\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-007-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "firing_fees",
+   "customer_query": "Are workshop firing costs included in the price, or do you charge extra fees to fire pieces in the kiln?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Firing for your workshop pieces is included in the workshop price. However, if you want an extra piece fired during a workshop, there is a fee of $8 per piece. For rental members firing their own work, the cost is $0.12 per cubic inch of kiln space, with a $6 minimum.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Firing for workshop pieces | Included in the price\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Extra piece fired during a workshop | $8 per piece\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Bisque and glaze firing of your own work (rental members) | $0.12 per cubic inch of kiln space, minimum $6\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-011-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "I noticed fine little hairline lines in the glaze of my new Sea Glass bowl. Is this considered shipping damage eligible for a return/replacement?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No. Hairline crazing (very fine surface lines) is a natural property of certain glazes and is not considered transit damage.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Hairline crazing in the glaze (very fine surface lines) is a natural property of some glazes and is not damage.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-001-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "My parcel was delivered about 2 weeks ago, but I was out of town and just opened it today to find broken mugs. Can I still file a transit breakage claim?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Unfortunately, no. Transit damage must be reported within 3 calendar days of delivery. Claims submitted after this 3-day window cannot be accepted because we cannot verify what occurred during shipping.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Tell us within 3 days of delivery (calendar days). Claims made after that cannot be accepted, because we cannot prove what happened in transit.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-009-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "bulk_discount_tiers",
+   "customer_query": "quick question do you offer tierd bulk discounts if i buy like 30 or 50 everyday mugs for an event??",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We do not have documented tiered volume discounts or bulk percentage savings for large quantities. The standard price for an Everyday Mug is $28.00, and custom orders over 24 pieces require contacting the studio directly for a quote. Please email support@saltbridgeceramics.example with your order details and date needed so the team can provide a direct quote.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-006-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "microwave_fume_safety",
+   "customer_query": "If I put an Ember Rust mug in the microwave by mistake, does it release toxic fumes into the food?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether toxic fumes are released. Our guide clearly states that Ember Rust must never go in the microwave because its iron-rich glaze can spark, though all standard glazes are lead-free, cadmium-free, and certified food safe. For specific chemical safety concerns after an accidental microwaving, please contact support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-006-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "dishwasher_rules",
+   "customer_query": "Why can't I wash my Speckle Oat bowls in the dishwasher?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Speckle Oat pieces require hand washing because the speckles hold stain and the unglazed foot ring absorbs water.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Speckle Oat | **Hand wash only** | The speckles hold stain and the unglazed foot ring absorbs water\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-010-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "packaging_methods",
+   "customer_query": "I am worried about fragile ceramics surviving the mail. What packaging materials do you use?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Each piece is wrapped in recycled paper, nestled in a moulded pulp tray inside an inner box, and placed inside a second outer box with 2 inches of cushioning on all sides. We do not use any plastic foam or loose-fill peanuts.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Each piece is wrapped in recycled paper, set in a moulded pulp tray inside an inner box, and then placed in a second outer box with a 2-inch cushion on every side. We use no plastic foam or loose-fill peanuts.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-001-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "One of the pieces from my custom mug set arrived with a cracked handle. Since it was custom made, how do returns or replacements work for it?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "For custom pieces damaged in transit, report it to us within 3 days of delivery. We will remake the damaged piece at no extra charge, which takes about 3 to 4 weeks. Alternatively, if you prefer not to wait for a remake, you can choose a refund for the price of that piece plus its shipping.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"If a custom piece is damaged in transit, report it within 3 days of delivery as described in `SHIPPING_AND_BREAKAGE.md`. We remake the piece at no charge. A remake takes 3 to 4 weeks, because the design is already approved and the clay can go straight into the queue. Instead of a remake you may take a refund of the price of that piece and its shipping.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-003-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_equipment",
+   "customer_query": "What brand and model of pottery wheels do you have in the studio?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "The specific brand, model, or technical specifications of our pottery wheels are not detailed in the available materials. We can confirm that beginner classes host a maximum of 6 people and rental options include drop-in wheel sessions ($22 for 3 hours). For equipment specifics, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-004-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "What does the skills check involve before my first rental session? How long does it take?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents specify that studio rental is for individuals who can already centre, throw, and trim without help and that a short skills check is required on your first visit, but the exact test criteria and duration are not stated. Please email support@saltbridgeceramics.example to find out what to expect for the skills assessment.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-000-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "gift_packaging",
+   "customer_query": "Can I order a dinner set as a gift and have it gift wrapped with a handwritten card sent with the shipment?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether gift wrapping or gift message enclosures are offered, as our packaging documentation only covers protective materials (recycled paper, moulded pulp trays, and double boxes). Please contact us at support@saltbridgeceramics.example to see if special gift arrangements can be accommodated.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-010-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "delivery_timeframes",
+   "customer_query": "How long will delivery take once an order is shipped if I live in Zone 1 versus Zone 2?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Once dispatched, delivery takes 3 to 5 business days for Zone 1 (within about 500 miles of the studio) and 5 to 8 business days for Zone 2 (the rest of the contiguous United States).",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Zone 1 | Within about 500 miles of the studio | $9 flat | 3 to 5 business days\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Zone 2 | Rest of the contiguous United States | $14 flat | 5 to 8 business days\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-001-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "My plate arrived with a tiny chip on the rim right out of the box. Does that count as shipping damage or do you only cover full breaks?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, small chips on the rim that are visible on arrival count as damage. Please contact us within 3 days of delivery with your order number and photos of the piece and outer box, and we will offer you a free replacement or a full refund.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Small chips on the rim that are visible on arrival count as damage. Hairline crazing in the glaze (very fine surface lines) is a natural property of some glazes and is not damage.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-000-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "non_contiguous_shipping",
+   "customer_query": "Do you ship to Alaska or Hawaii, and what would the delivery fee be?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documentation only specifies shipping rates and delivery times for Zone 1, Zone 2 (the rest of the contiguous United States), and Canada; it does not confirm whether we ship to Alaska or Hawaii or what rates would apply. Please reach out to support@saltbridgeceramics.example so our team can check if delivery to your area is possible.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-011-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "one of the custom commissioned mugs arrived broken. What happens now? Do I have to wait another 5-6 weeks for a remake?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "If reported within 3 days of delivery, we will remake the custom piece free of charge, which takes 3 to 4 weeks since the design is already approved. Alternatively, you may choose a refund for the price of that piece and its shipping.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"If a custom piece is damaged in transit, report it within 3 days of delivery as described in SHIPPING_AND_BREAKAGE.md. We remake the piece at no charge. A remake takes 3 to 4 weeks, because the design is already approved and the clay can go straight into the queue. Instead of a remake you may take a refund of the price of that piece and its shipping.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-001-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "My side plate chipped after 6 weeks of normal use and I got the 50% credit. Does that replacement credit ever expire?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether the 50 percent replacement credit has an expiration date, as our documentation does not specify a validity period for this credit (though it does note that workshop credits and vouchers have specific expiration rules). Please contact support@saltbridgeceramics.example to confirm the details regarding your replacement credit.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-008-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_studio_pet_policy",
+   "customer_query": "Can I bring my dog into the studio shop when I come browse your ceramics?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We do not have a documented pet or dog policy for visitors to our studio shop. We can confirm the shop welcomes visitors Wednesday to Sunday between 10:00 AM and 5:00 PM. Please contact us at support@saltbridgeceramics.example to confirm whether pets are permitted.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-013-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "instructor_info",
+   "customer_query": "Who teaches the beginner wheel workshop and the 6-week course?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm the names or backgrounds of the instructors teaching our workshops and courses. We can confirm that classes are held in our studio in small groups (up to 6 people for beginner workshops). Please email support@saltbridgeceramics.example if you would like instructor details.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-009-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "wholesale_moq",
+   "customer_query": "What is your minimum order quantity (MOQ) and opening order dollar value if we want to carry Saltbridge Ceramics in our lifestyle store?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our available materials do not state a wholesale minimum order quantity (MOQ) or opening order dollar minimum for commercial stockists. For standard custom and commission sets, quantities range from 2 to 24 pieces, but large runs are handled individually. Please reach out to support@saltbridgeceramics.example so the studio can assist you with retail partnership requirements.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-001-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "I just opened my box and my Everyday Mug is completely smashed! What do you need from me to fix this?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "We are so sorry to hear that! Please email us within 3 calendar days of delivery with your order number, a photo of the outer box showing any damage, and a photo of the broken piece. Please also hold on to all packaging materials until the claim is closed. Breakage during transit is never your cost, and you can choose between a free replacement or a full refund (including original shipping).",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Tell us within 3 days of delivery (calendar days). Claims made after that cannot be accepted, because we cannot prove what happened in transit.\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"1. Your order number.\\n2. A photo of the outer box showing any damage, and a photo of the broken piece.\\n3. Keep all packaging until the claim is closed. We may ask you to send photos of the inside tray.\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Breakage in transit is never your cost. You choose either a free replacement or a full refund, including the original shipping fee.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-008-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_studio_location",
+   "customer_query": "What is the physical street address of your studio? I'd love to drop by this weekend.",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents do not state our physical street address. We can confirm that our studio shop is open to visitors Wednesday through Sunday from 10:00 AM to 5:00 PM (closed Monday and Tuesday). Please email us at support@saltbridgeceramics.example so we can provide our exact location.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-004-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "Can I bring a guest or an assistant with me during my 3-hour drop-in session?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm our guest or visitor policy for studio rental. Our documents state that a drop-in session costs $22 for 3 hours and includes one wheel, tools, and 5 lb of clay for people who can throw independently, but they do not mention whether guests are permitted. Please contact support@saltbridgeceramics.example for guidance.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-010-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "local_pickup",
+   "customer_query": "Is it possible to order online and just choose local curbside pickup at the studio instead of paying for delivery?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm if online orders can be placed for studio pickup, as our shipping policy does not mention local pickup options for regular store purchases (pickup is only specifically documented for finished workshop pieces). Our studio shop is open to visitors Wednesday to Sunday from 10:00 AM to 5:00 PM. Please email support@saltbridgeceramics.example to inquire about picking up an order directly.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-008-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_pickup",
+   "customer_query": "I finished a beginner wheel workshop a month ago and want to come pick up my pieces in person. When can I drop by, and how long will you store them?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "You can collect your pieces at the studio during opening hours (Wednesday to Sunday, 10:00 AM to 5:00 PM). The studio keeps finished pieces for 60 days before they are recycled into studio clay.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Collection is from the studio during opening hours. We keep finished pieces for 60 days. After that they are recycled into the studio's clay.\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"The studio shop is open to visitors Wednesday to Sunday, 10:00 AM to 5:00 PM.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-008-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_studio_appointment_policy",
+   "customer_query": "Do I need to make an appointment or reserve a time slot to visit the studio shop, or can we just walk in?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents do not specify whether walk-ins are permitted without an appointment or if an advance shopping reservation is required, though our regular opening hours are Wednesday to Sunday, 10:00 AM to 5:00 PM. Please email support@saltbridgeceramics.example so we can clarify shop entry procedures.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-011-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "I received my order today and one of the mugs is completely shattered. How long do I have to contact you about this?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "You must notify us within 3 calendar days of delivery. Breakage claims submitted after this 3-day window cannot be accepted.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Tell us within 3 days of delivery (calendar days). Claims made after that cannot be accepted, because we cannot prove what happened in transit.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-003-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_membership_pause",
+   "customer_query": "Can I pause my monthly studio membership if I'm traveling?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, monthly memberships can be paused once per year for up to 2 months.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Memberships renew monthly and can be paused once per year for up to 2 months.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-010-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "processing_times",
+   "customer_query": "I placed an order on Friday afternoon at 3:00 PM for some in-stock dinner plates. When will they actually be processed and dispatched?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Orders placed after Friday 12:00 noon are processed the following Tuesday, as the studio only ships Tuesday through Friday. In-stock items require 2 business days of processing before dispatch.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"The studio ships Tuesday to Friday. Orders placed after Friday 12:00 noon are processed the following Tuesday.\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"In-stock items | 2 business days\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-000-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "free_shipping_eligibility",
+   "customer_query": "How much do I need to spend to get free shipping?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Free shipping is offered on orders of $120 or more before tax within Zone 1 and Zone 2 (the contiguous United States). Free shipping does not apply to orders shipping to Canada.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Free shipping on Zone 1 and Zone 2 orders of $120 or more, before tax. It does not apply to Canada.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-014-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "Is there 24/7 keycard access for monthly studio rental members?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether monthly members receive 24/7 keycard access or what specific studio hours apply to rentals. The documents mention that monthly membership ($140/month) includes 12 hours of wheel time, a shelf, and 25 lb of clay, while the studio shop is open Wednesday to Sunday from 10:00 AM to 5:00 PM. Please email support@saltbridgeceramics.example to confirm studio access hours for members.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-003-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_instructors",
+   "customer_query": "Who is the teacher for the beginner wheel classes?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documentation does not provide the names or bios of our class instructors. It confirms that the Beginner Wheel Workshop runs for 2.5 hours with a 6-person maximum at $75 per person. For instructor information, feel free to email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-004-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "What are the details and pricing for your monthly studio membership?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "The monthly membership costs $140 per month. It includes 12 hours of wheel time, a shelf, and 25 lb of clay.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Monthly membership | $140 per month | 12 hours of wheel time, a shelf, 25 lb of clay\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-002-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "Do you offer wholesale bulk discounts on custom restaurant orders of 24 dinner plates?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents state that custom sets range from 2 to 24 pieces (with a balance due before dispatch following a 50% deposit) and mention restaurant tableware as an option, but they do not mention any wholesale volume discounts or special bulk pricing tiers. Please email support@saltbridgeceramics.example to get a tailored quote for your restaurant order.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-005-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_prices",
+   "customer_query": "How much does a full 16-piece dinner set (4 dinner plates, 4 side plates, 4 bowls, 4 mugs) cost as a bundle?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "While individual prices are documented ($42 for a Dinner Plate, $26 for a Side Plate, $38 for a Noodle Bowl, and $28 for an Everyday Mug), our studio does not have a pre-set bundled price for a 16-piece dinnerware set. For custom quotes and set pricing, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-011-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "My order has already shipped, but I don't want it anymore. If I refuse the parcel when it arrives, do I get all my money back?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "You can refuse the parcel while it is in transit, but the original shipping fee will not be refunded.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"If the parcel is still in transit you may refuse it, but the shipping fee is not refunded.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-015-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_glazes",
+   "customer_query": "Why isn't the Tall Latte Mug offered in Ember Rust? Can I request that glaze if I order one?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents do not specify why Ember Rust is excluded from the Tall Latte Mug, which is only listed in Driftwood, Speckle Oat, Harbor Blue, and Sea Glass. In addition, custom orders require a minimum of 2 pieces. To see if a custom batch can be made for you, please reach out to support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-012-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_surcharges",
+   "customer_query": "How much extra would it cost if I want personalized lettering incised on custom mugs, and can I also request them slightly larger than normal?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Hand-incised lettering (up to 12 characters) adds $6 per piece. If you would like a size up to 20 percent bigger than the standard range, that request adds $8 per piece.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Incised lettering adds **$6 per piece**. A request for a different size adds **$8 per piece**.\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Size from the standard range, or a request up to 20 percent bigger\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-001-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "A crack just appeared in my noodle bowl that I've been using normally for about two months. Do you offer any replacement warranty or repair service?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "We cannot safely repair cracks, but because the crack appeared within 90 days of delivery from normal use, you can email us a photo and we will offer you a 50 percent credit towards a replacement piece. (Please note that you should stop using the cracked bowl for food or drink).",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Crack in the body | Stop using it for food or drink. We cannot repair cracks safely\"}, {\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"If a chip or crack appears within 90 days of delivery from normal use, email us a photo and we will offer a 50 percent credit towards a replacement.\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-012-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "bulk_custom_discount",
+   "customer_query": "If I want 60 custom dinner plates for my restaurant, what discount rate do you give for large runs?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm pricing or discount rates for orders exceeding standard quantities. Our standard custom orders accommodate sets between 2 and 24 pieces, and our policy directs inquiries for runs over 24 pieces to contact the studio. Please email support@saltbridgeceramics.example with your details to receive a tailored commercial quote.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-011-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_return_procedure",
+   "customer_query": "My dinner plate arrived cracked today. Do you need me to ship the broken pieces back to your studio before getting a replacement, and do you provide a prepaid return label?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "The documentation does not state whether broken pieces must physically be returned or if prepaid return labels are provided; it only instructs you to report damage within 3 days of delivery with your order number, a photo of the box, and a photo of the broken piece, while keeping all packaging until the claim is closed. I recommend emailing support@saltbridgeceramics.example with your order details and photos so a team member can assist you directly.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-006-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "food_safety",
+   "customer_query": "Do any of your tableware glazes contain lead or cadmium?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, every standard glaze is lead-free and cadmium-free, and they are certified food safe for tableware.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Every standard glaze is lead-free and cadmium-free, and is certified food safe for tableware.\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-009-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "wholesale_international_shipping",
+   "customer_query": "We are a kitchenware store in the UK. Can we set up an international wholesale account to import your ceramics?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot establish an international wholesale account for the UK. According to our shipping policy, we only ship to the contiguous United States and Canada, and do not ship overseas. If you would like to ask whether any international distributor exceptions exist, please reach out to support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-009-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "bulk_shipping_freight",
+   "customer_query": "can u guys do bulk packaging or pallet freight for large orders? ordered 40 dinner plates before elsewhere and shipping individual boxes was crazy expensive",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether palletized freight or consolidated bulk packaging options are available. Our standard shipping policy specifies individual boxing with recycled paper, moulded pulp trays, and double-walled cartons with flat-rate shipping ($9 Zone 1, $14 Zone 2, free on US orders of $120+). For orders exceeding 24 pieces or freight inquiries, please email support@saltbridgeceramics.example for assistance.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-001-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "I had a workshop piece shipped to me for $12, but it arrived with a broken rim. How do you handle breakages for items made during workshops that are damaged in transit?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm the specific compensation or replacement procedure for custom workshop pieces broken during shipping, as workshop pieces cannot simply be remade from stock like standard catalog items. Our policy notes that workshop pieces are packed according to standard shipping guidelines and transit breakage must be reported within 3 days. Please email support@saltbridgeceramics.example so the studio can assist you.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-014-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "If I don't use all 12 hours of my monthly membership wheel time, do unused hours roll over to the next month?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether unused wheel hours roll over into the following month. Documented membership terms state that memberships cost $140 per month (including 12 hours of wheel time, a shelf, and 25 lb of clay), renew monthly, and can be paused once per year for up to 2 months. Please email support@saltbridgeceramics.example to ask about rollover policies.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-006-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "cutlery_marking_durability",
+   "customer_query": "can i put knives in the dishwasher with the harbor blue dinner plates, or will stainless steel cutlery leave gray scratch marks on the glaze?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our guide confirms that Harbor Blue plates are dishwasher safe on either the top or bottom rack, but it does not provide details on whether metal cutlery causes grey friction marks or scratches. If you'd like to check about cutlery marking, feel free to reach out to support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-007-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "sample_credit",
+   "customer_query": "I want to see the glaze color in person before placing a custom order. Can I order a sample tile, and can that cost be credited toward my order?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, the studio can mail a swatch tile for any standard glaze for $4, and this amount is refunded against your order.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"We keep a swatch tile for every standard glaze and can mail one for $4, refunded against your order.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-015-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_prices",
+   "customer_query": "Is there a wholesale price sheet for retail shops wanting to stock your dinnerware?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We do not have wholesale pricing or retail terms listed in our documentation; our catalog only details standard individual retail prices (such as $28.00 for the Everyday Mug and $42.00 for the Dinner Plate). For commercial or wholesale inquiries, please contact our team directly at support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-003-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental_clay_policy",
+   "customer_query": "Can I bring my own clay that I bought elsewhere to use during studio rental drop-in sessions?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our guidelines do not specify whether outside clays from third-party suppliers are permitted in the studio. We do note that drop-in rental sessions ($22 for 3 hours) include 5 lb of clay, monthly memberships include 25 lb, and extra studio clay costs $3.50 per pound. To verify outside clay compatibility with our kilns, please reach out to support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-012-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_cancellation",
+   "customer_query": "It has been 12 days since I paid my custom deposit, and we haven't approved the final design yet. If I cancel now, do I lose all of my deposit?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, you do not lose the entire deposit. If you cancel from day 8 until the design is approved, we keep 25 percent of the deposit to cover clay and studio time, and refund the remainder.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"From day 8 until the design is approved: you can cancel, and we keep 25 percent of the deposit to cover clay and studio time.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-012-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_quantity_limits",
+   "customer_query": "I am thinking about ordering a custom dinnerware set. What is the minimum and maximum number of pieces I can order in a custom run?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "You can choose a set quantity between 2 and 24 pieces. Orders under 2 pieces or over 24 pieces are not part of our standard custom range (though you can contact us directly for larger runs).",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Set quantity from 2 to 24 pieces\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Orders under 2 pieces or over 24 pieces (contact us for large runs)\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-007-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "discounts",
+   "customer_query": "We are ordering 20 custom mugs for a corporate holiday gift. Do you have a volume or wholesale bulk discount?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We take custom orders for sets between 2 and 24 pieces, but our documentation does not specify any bulk or volume discounts; standard pricing applies (such as $168 for a 4-mug set, plus $6 per piece for incised lettering). For specific bulk quotes or larger orders, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-002-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "One of the pieces from my custom commission arrived completely broken in the mail! How is this handled and how long does a remake take?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "If you report the transit damage within 3 days of delivery with your order number and photos of the box and piece, we will remake the piece at no charge. A custom remake takes 3 to 4 weeks. Alternatively, you may choose a refund for that piece and its shipping.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"If a custom piece is damaged in transit, report it within 3 days of delivery as described in SHIPPING_AND_BREAKAGE.md. We remake the piece at no charge. A remake takes 3 to 4 weeks\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Instead of a remake you may take a refund of the price of that piece and its shipping.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-013-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_collection",
+   "customer_query": "I made some pots in a workshop 4 weeks ago. How long do you hold onto our finished pieces before tossing them?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "The studio keeps finished pieces for 60 days after notifying you that they are ready. After 60 days, they are recycled into the studio's clay.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Collection is from the studio during opening hours. We keep finished pieces for **60 days**. After that they are recycled into the studio's clay.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-003-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_piece_pickup_shipping",
+   "customer_query": "How long will it take for our workshop pieces to be ready, and can you mail them to me in Ohio since I was just visiting?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Pieces made in a workshop take 3 to 4 weeks to be dried, fired, and glazed. We can ship your finished pieces within the contiguous United States (including Ohio) for a flat fee of $12.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"This takes **3 to 4 weeks**, and we email you when they are ready.\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Shipping finished workshop pieces is available for $12 flat in the contiguous United States.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-006-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "coffee_dripper_care",
+   "customer_query": "How should I pre-warm my pour-over coffee dripper before brewing?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Pre-warm the coffee dripper with hot tap water, not boiling water.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Coffee dripper | Pre-warm with hot tap water, not boiling water\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-007-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "discounts",
+   "customer_query": "Do you offer any discounts for military members, veterans, or first responders?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether we offer military or first responder discounts, as our policies do not specify special community discounts. We do offer free standard shipping on orders of $120 or more before tax within Zones 1 and 2 of the United States. Please email support@saltbridgeceramics.example to ask about any available promotional discounts.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-004-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "If I run through the clay provided in my rental package, can I buy more? How much is it?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, you can purchase extra clay for $3.50 per pound.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Extra clay is $3.50 per pound.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-001-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "Can I return a custom commissioned set of plates if I change my mind about the glaze color after seeing them in person?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No. Custom pieces are final sale because they are made specifically for you. They cannot be returned or exchanged due to a change of mind or color preference.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Because they are made for you, custom pieces cannot be returned or exchanged for change of mind or colour preference.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-012-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "glaze_swatches",
+   "customer_query": "Are we able to see the glaze color in person before placing a custom order? I'm worried the shade won't match what I see on my phone screen.",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes. We maintain a swatch tile for each of our standard glazes. We can mail you one for $4, and that cost is refunded against your order.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"We keep a swatch tile for every standard glaze and can mail one for $4, refunded against your order.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-001-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "I got my Sea Glass mug and I see very fine surface lines all over the glaze. Is this cracked/damaged? Should I send it back?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No need to send it back. Hairline crazing (fine surface lines) in Sea Glass or Speckle Oat is a natural characteristic that develops and is completely normal, not transit damage or harmful. If tea or coffee begins to stain those lines over time, we simply recommend using the mug for dry food only.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Hairline crazing in the glaze (very fine surface lines) is a natural property of some glazes and is not damage.\"}, {\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Fine surface lines (crazing) in Sea Glass or Speckle Oat | Normal with age and not harmful. If tea or coffee stains the lines, use the piece for dry food only\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md",
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-007-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_pricing",
+   "customer_query": "How much does a drop-in studio session cost, and how does that compare to the monthly rental membership fee?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "A drop-in session costs $22 for 3 hours (including one wheel, tools, and 5 lb of clay), whereas a monthly membership is $140 per month (including 12 hours of wheel time, a shelf, and 25 lb of clay).",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Drop-in session | $22 for 3 hours | One wheel, tools, 5 lb of clay\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Monthly membership | $140 per month | 12 hours of wheel time, a shelf, 25 lb of clay\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-000-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "dispatch_schedule",
+   "customer_query": "What days do you ship out packages? If I put in an order on Friday evening, will it go out right away?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "The studio ships Tuesday through Friday. Orders submitted after 12:00 noon on Friday are processed the following Tuesday.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"The studio ships Tuesday to Friday. Orders placed after Friday 12:00 noon are processed the following Tuesday.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-012-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_item_types",
+   "customer_query": "Can you make a custom set of 6 matching soup spoons or ceramic cutlery to go with the bowls?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether custom ceramic spoons or cutlery can be commissioned. While we offer custom sets of tableware such as mugs, bowls, and plates from our catalog, specific cutlery products are not documented. Please email support@saltbridgeceramics.example to check if bespoke items outside our standard catalog can be produced.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-002-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "Hi, I paid my deposit for a custom dinnerware set 5 days ago, but we need to cancel. Will I get my money back?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes. If you cancel within 7 days of paying the deposit, your deposit is refunded in full.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Within 7 days of paying the deposit: you can change the design or cancel, and the deposit is refunded in full.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-000-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "order_processing_time",
+   "customer_query": "I bought a planter set that comes with a saucer. How long before it ships out?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Planters with a saucer set require 3 business days of processing time before dispatch.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Planters with a saucer set | 3 business days\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-010-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "shipping_insurance",
+   "customer_query": "Do you offer optional third-party shipping insurance at checkout for higher value orders over $500?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether extra shipping insurance can be purchased at checkout. However, our breakage policy guarantees that breakage in transit is never at your cost (we provide a full refund including shipping, or a free replacement if reported within 3 days), and lost parcels are investigated and replaced once confirmed lost. For additional insurance questions, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-001-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "My order arrived broken, but the item I bought is currently showing as out of stock on your website. What are my options?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "If your broken piece is out of stock, we will refund you in full (including original shipping), unless you prefer to wait 3 to 4 weeks for a new one to be made.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"If the piece is out of stock, we refund you in full unless you prefer to wait for it to be made again (3 to 4 weeks).\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"Breakage in transit is never your cost. You choose either a free replacement or a full refund, including the original shipping fee.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-008-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_studio_payment_methods",
+   "customer_query": "Can I buy a pot in person at your studio shop using cash, or are you cashless/card only?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm what payment methods are accepted in person at the studio shop, as cash or card policies are not detailed in our materials. We do know the shop is open Wednesday through Sunday, 10:00 AM to 5:00 PM. Please contact support@saltbridgeceramics.example to check our accepted in-person payment methods.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-006-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "food_safety",
+   "customer_query": "Can I serve snacks or salad out of the small planter?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, planters are not food safe. They are sealed on the inside solely for plants, so food should never be served from them.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Planters are **not** food safe. They are sealed on the inside for plants only, so never serve food from them.\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-007-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "discounts",
+   "customer_query": "Is there a student or teacher discount code available for the 6-week pottery course?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our six-week course costs $320 and requires booking online or by email, but our documents do not mention any student or educator discounts. Please reach out to support@saltbridgeceramics.example to ask if any course discounts are available.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-010-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "shipping_zones",
+   "customer_query": "Do you ship to Hawaii or Alaska, and if so, how much does it cost?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether we ship to Alaska or Hawaii or what the shipping rate would be. Our shipping policy specifies rates only for Zone 1 (within ~500 miles), Zone 2 (the rest of the contiguous United States for $14), and Canada ($26). It does not mention non-contiguous US states or territories. Please reach out to support@saltbridgeceramics.example to check if shipping to your area is possible.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-012-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_glaze_options",
+   "customer_query": "Can we request a custom matte black glaze or gold lustre detailing on our custom tableware?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No. Custom orders are limited to our five standard glazes (Driftwood, Speckle Oat, Harbor Blue, Ember Rust, and Sea Glass). Colors outside those five are not offered, and food-contact decoration with metallic paint or gold lustre is not permitted.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Colours outside the five standard glazes\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Food-contact decoration with metallic paint or gold lustre\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Any of the five standard glazes (Driftwood, Speckle Oat, Harbor Blue, Ember Rust, Sea Glass)\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-005-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "glaze_finishes",
+   "customer_query": "Hi there, could you tell me the finish descriptions for Driftwood and Sea Glass?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Driftwood has a matte warm grey finish, while Sea Glass is a translucent pale green over white clay.",
+   "evidence_json": "[{\"source\": \"product_catalog_matrix.json\", \"quote\": \"{\\n            \\\"name\\\": \\\"Driftwood\\\",\\n            \\\"finish\\\": \\\"Matte warm grey\\\"\\n        },\\n        {\\n            \\\"name\\\": \\\"Speckle Oat\\\",\\n            \\\"finish\\\": \\\"Satin cream with dark iron speckles\\\"\\n        },\\n        {\\n            \\\"name\\\": \\\"Harbor Blue\\\",\\n            \\\"finish\\\": \\\"Glossy deep blue\\\"\\n        },\\n        {\\n            \\\"name\\\": \\\"Ember Rust\\\",\\n            \\\"finish\\\": \\\"Matte reddish brown with a metallic sheen\\\"\\n        },\\n        {\\n            \\\"name\\\": \\\"Sea Glass\\\",\\n            \\\"finish\\\": \\\"Translucent pale green over white clay\\\"\\n        }\"}]",
+   "cited_sources": [
+    "product_catalog_matrix.json"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-013-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "clay_specifications",
+   "customer_query": "What type of clay body do you provide for drop-in studio rental and beginner workshops?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm the specific clay body or brand provided, although our tableware is fired stoneware. The documentation notes that beginner workshops include clay and tools, and drop-in rental includes 5 lb of clay (with extra clay at $3.50/lb). For exact clay specifications, please contact support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-010-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_shipping",
+   "customer_query": "I attended a beginner wheel workshop, but I live across the country and can't pick up my pieces in person. Can you ship them to me?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, we can ship finished workshop pieces anywhere within the contiguous United States for a flat fee of $12.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Shipping finished workshop pieces is available for $12 flat in the contiguous United States. Pieces are packed as described in `SHIPPING_AND_BREAKAGE.md`.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-011-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "in_person_returns",
+   "customer_query": "Can I bring an item I bought online into your studio shop to return or exchange it in person?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "The available documents do not state whether online orders can be returned or exchanged in person at the studio shop, although the studio shop is open to visitors Wednesday to Sunday from 10:00 AM to 5:00 PM. Please email support@saltbridgeceramics.example to check if in-person returns or exchanges are permitted.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-005-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_sizes",
+   "customer_query": "What are the exact dimensions of the saucer that comes with the Small Planter?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "The Small Planter itself measures 4.0 inches in diameter and 3.8 inches in height, but the exact dimensions (diameter and depth) of the included saucer are not detailed in our records. Please contact support@saltbridgeceramics.example to get those measurements from the makers.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-009-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_lead_time",
+   "customer_query": "Hello, we are opening a small cafe and looking to order 20 custom mugs. How long would an order of that size take to dispatch once we pay?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "For an order of 13 to 24 pieces, the typical lead time from deposit to dispatch is 10 to 12 weeks. Please note that kiln schedules in November and December can add an extra 1 to 2 weeks.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"13 to 24 pieces | 10 to 12 weeks\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Kiln schedules in November and December are busier and can add 1 to 2 weeks.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-004-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "Is there a slab roller or clay extruder available for renters to use, or only pottery wheels?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documentation confirms that studio rental includes one wheel and tools, but it does not specify whether handbuilding equipment like slab rollers or extruders are available. Please contact support@saltbridgeceramics.example to ask about our studio handbuilding tools.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-014-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "Can I bring a guest or assistant with me to the studio during my drop-in rental session?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether guests, visitors, or assistants are allowed during rental sessions. Our guidelines state that studio rental is for individuals who can centre, throw, and trim without assistance, and that insurance and a signed agreement are required before the first session. Please reach out to support@saltbridgeceramics.example to ask about guest policies.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-003-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "course_schedule",
+   "customer_query": "What day of the week and time does the Six-Week Course meet?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "The exact meeting days and times for the Six-Week Course are not listed in our documentation; our guide notes that sessions meet once weekly for 2 hours and dates are posted on the website's workshop page. We know Beginner Wheel Workshops run Thursday evenings (6:00 to 8:30 PM) and Saturday mornings (10:00 AM to 12:30 PM). Please contact support@saltbridgeceramics.example for current course schedules.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-004-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "How much does it cost to just drop in and use a pottery wheel for a few hours, and what comes with that?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "A drop-in session costs $22 for 3 hours. It includes one wheel, tools, and 5 lb of clay.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Drop-in session | $22 for 3 hours | One wheel, tools, 5 lb of clay\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-004-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "What are the dimensions of the personal shelf included in the monthly membership?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents state that a monthly membership includes a shelf, 12 hours of wheel time, and 25 lb of clay for $140 per month, but the exact dimensions or weight limits of the rental shelves are not listed. Please email support@saltbridgeceramics.example for shelf specifications.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-012-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_lettering_placement",
+   "customer_query": "Where on the custom mugs do you engrave the incised word? Can it go inside the rim or on the handle?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm the exact placement options for hand-incised lettering, such as the handle or inside the rim. We only know that up to 12 characters can be incised for $6 per piece. Please contact support@saltbridgeceramics.example to discuss placement preferences with the maker.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-014-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "What are the exact dimensions of the personal shelf included with the monthly membership?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm the exact dimensions or weight capacity of the storage shelves. We can confirm that the monthly membership costs $140 per month and includes a shelf, 12 hours of wheel time, and 25 lb of clay. Please contact support@saltbridgeceramics.example for shelf measurements and storage specifications.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-014-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "What specific insurance provider or policy type do I need to get for the studio rental agreement?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm which specific insurance policies, coverage amounts, or providers are required. Our guidelines state that insurance and a signed studio agreement are required before your first rental session. Please email support@saltbridgeceramics.example so our team can provide the detailed insurance requirements.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-007-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_fees",
+   "customer_query": "What are the extra fees if I want custom lettering or custom sizing on commissioned pottery pieces?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Adding hand-incised lettering (up to 12 characters) costs an additional $6 per piece, and requesting a custom size (up to 20 percent bigger) adds $8 per piece.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Incised lettering adds $6 per piece. A request for a different size adds $8 per piece.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-003-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "six_week_course_details",
+   "customer_query": "What are the details on your six-week course? How much does it cost, what do we cover, and when does it start?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "The six-week course costs $320 and meets once a week for 2 hours. In the class, you learn centring, pulling walls, trimming, and glazing, and you take home 6 to 8 finished pieces. The course starts once 4 people have booked.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"A six-week course meets once a week for 2 hours and costs **$320**. You learn centring, pulling walls, trimming and glazing, and take home 6 to 8 finished pieces. A course starts when 4 people are booked.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-007-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "payment_methods",
+   "customer_query": "Can I pay with cash or a paper check if I come directly to the studio shop during open hours?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our studio shop is open to visitors Wednesday through Sunday from 10:00 AM to 5:00 PM, but our documentation does not state whether in-person payments can be made with cash or paper checks. Please contact support@saltbridgeceramics.example to confirm accepted payment methods at the shop.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-013-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "six_week_course",
+   "customer_query": "Could you give me the details on your six-week pottery course? Like price, class length, and how many items we end up with?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "The six-week course costs $320 and meets once a week for 2 hours. In the class, you will learn centring, pulling walls, trimming, and glazing, and you will take home 6 to 8 finished pieces. Note that a course starts once 4 people are booked.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"A six-week course meets once a week for 2 hours and costs **$320**. You learn centring, pulling walls, trimming and glazing, and take home 6 to 8 finished pieces. A course starts when 4 people are booked.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-006-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "dishwasher_rules",
+   "customer_query": "can i use the heated dry or sanitise setting on my dishwasher for harbor blue?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No. You should not use the 'sanitise' or 'heated dry' cycle on any piece, as rapid temperature changes can craze the glaze.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Do not use the dishwasher's \\\"sanitise\\\" or \\\"heated dry\\\" cycle on any piece, because rapid heat changes can craze the glaze.\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-003-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_age_policy",
+   "customer_query": "can my 15 yr old daughter do the wheel class alone or do i have to be there?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Because the minimum age is 14 and anyone under 16 must be accompanied by a paying adult, you would need to attend with her as a paying adult.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Minimum age | 14 (under 16 must be with a paying adult)\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-013-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "course_schedule",
+   "customer_query": "What day of the week and time do the 6-week pottery courses meet?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm the specific meeting days or times for the six-week course, as our materials note that upcoming dates are listed directly on the workshops page of our website once scheduled. We do know the course meets once a week for 2 hours, costs $320, and starts when 4 people enroll. Please check the website or contact support@saltbridgeceramics.example for current schedule details.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-010-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "order_modifications",
+   "customer_query": "I ordered an in-stock mug yesterday morning, but I realized I put in the wrong delivery address! Can I change it?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "You can change your delivery address for an in-stock order within 24 hours of placing it, provided that the shipping label has not already been printed.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"You can change the delivery address or cancel an in-stock order within 24 hours of placing it, as long as it has not been labelled.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-009-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "wholesale_pricing",
+   "customer_query": "Hi there, I run a small boutique gift shop and would love to stock your Everyday Mugs. Do you offer wholesale pricing or a keystone discount for retailers?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We do not have wholesale pricing, retail margin schedules, or retailer discount policies listed in our documentation. Custom orders can be placed for sets of 2 to 24 pieces (with a 50% deposit required upon quote approval), and large runs require contacting the studio directly. To discuss wholesale or boutique retail pricing, please email support@saltbridgeceramics.example so the team can provide a tailored response.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-000-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "order_modifications",
+   "customer_query": "I ordered an in-stock mug about 10 hours ago but entered the wrong apartment number! Can I update the address?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, you can change the delivery address for an in-stock order within 24 hours of placing it, provided the shipping label has not yet been printed.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"You can change the delivery address or cancel an in-stock order within 24 hours of placing it, as long as it has not been labelled.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-007-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "payment_methods",
+   "customer_query": "Can i split my payment using Klarna or Afterpay for a set of dinner plates?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether 'buy now, pay later' services like Klarna or Afterpay are supported at checkout, as available payment processors are not listed in our documentation. If you would like to know what payment options are accepted, please contact support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-005-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_specs",
+   "customer_query": "wats the difference in size and price between dinner plate and side plate??",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "The Dinner Plate has a diameter of 10.5 inches (26.7 cm) and costs $42.00, while the Side Plate has a diameter of 7.5 inches (19.1 cm) and costs $26.00.",
+   "evidence_json": "[{\"source\": \"product_catalog_matrix.json\", \"quote\": \"\\\"sku\\\": \\\"PLT-DN-105\\\",\\n            \\\"name\\\": \\\"Dinner Plate\\\",\\n            \\\"category\\\": \\\"Plates\\\",\\n            \\\"diameter_in\\\": 10.5,\\n            \\\"diameter_cm\\\": 26.7,\\n            \\\"weight_oz\\\": 26,\\n            \\\"price\\\": 42.00\"}, {\"source\": \"product_catalog_matrix.json\", \"quote\": \"\\\"sku\\\": \\\"PLT-SD-75\\\",\\n            \\\"name\\\": \\\"Side Plate\\\",\\n            \\\"category\\\": \\\"Plates\\\",\\n            \\\"diameter_in\\\": 7.5,\\n            \\\"diameter_cm\\\": 19.1,\\n            \\\"weight_oz\\\": 14,\\n            \\\"price\\\": 26.00\"}]",
+   "cited_sources": [
+    "product_catalog_matrix.json"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-006-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "mug_warmer_safety",
+   "customer_query": "hi there!! can you use ceramic mugs on one of those electric desktop coffee mug warmers? have the everyday mug in sea glass",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We do not have documentation regarding the use of electric desktop mug warmers. We can confirm that Sea Glass Everyday Mugs are microwave safe for up to 3 minutes, but stovetops, open flames, and toaster ovens are strictly prohibited. For advice on desktop mug warmers, please check with support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-005-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_sizes",
+   "customer_query": "Do you make an espresso cup or small 6 oz tumbler, and if so what does it cost?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether an espresso cup or 6 oz tumbler is available, as our catalog currently only lists the Everyday Mug (12 oz) and Tall Latte Mug (16 oz). If you would like to inquire about commissioning smaller drinkware, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-012-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_rush_fee",
+   "customer_query": "Can I pay extra for a rush fee to get a custom set of 4 mugs finished in 2 weeks?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether rush orders or expedited production fees are available. Standard lead times for a custom set of up to 6 pieces are 5 to 6 weeks from deposit to dispatch. For special scheduling requests, please reach out directly to support@saltbridgeceramics.example to see if an accommodation can be made.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-008-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_studio_accessibility",
+   "customer_query": "are you guys wheelchair accessible? want to visit your shop this friday with my grandma",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether our studio and shop are wheelchair accessible, as accessibility details are not mentioned in our records. We are open to visitors on Friday from 10:00 AM to 5:00 PM. Please email support@saltbridgeceramics.example so our team can provide accessibility information prior to your visit.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-000-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "shipping_carrier",
+   "customer_query": "Which courier service do you use for delivering packages—is it UPS, FedEx, or USPS?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm which specific carrier or shipping courier is used to deliver parcels, as our documentation does not specify the carrier name. We do know that orders are packed Tuesday through Friday and shipped with standard tracking. For specific details on courier services, please reach out to our team at support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-004-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "What kind of clay bodies do you provide with the rental—is it B-Mix, terracotta, or something else?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents do not specify the exact clay body provided with studio rentals, only that drop-in sessions include 5 lb of clay, monthly memberships include 25 lb, and extra clay costs $3.50 per pound. For specifics on the clay type, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-001-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "My noodle bowl arrived cracked, so I'm filing a breakage claim. Do I need to mail the broken pieces back to your studio, and if so, do you provide a prepaid return label?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether you need to ship the physical broken ceramic pieces back or if a return label is provided. The documented claim process requires emailing your order number, a photo of the outer box showing damage, and a photo of the broken piece within 3 calendar days of delivery, while keeping all packaging until the claim is closed. For specific instructions on whether the broken item must be returned, please reach out to support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-012-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_damage_remake",
+   "customer_query": "One of the pieces from my custom commission arrived cracked. How do you handle damaged custom items and how long does a remake take?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "If you report the damage within 3 days of delivery with photos of the outer box and broken piece, we will remake the piece at no charge. A custom remake takes 3 to 4 weeks. Alternatively, you may choose a refund for the cost of that piece and its shipping.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"If a custom piece is damaged in transit, report it within 3 days of delivery as described in `SHIPPING_AND_BREAKAGE.md`. We remake the piece at no charge. A remake takes **3 to 4 weeks**\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Instead of a remake you may take a refund of the price of that piece and its shipping.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-005-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "glaze_availability",
+   "customer_query": "can i get the tall latte mug in ember rust? thx",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, the Tall Latte Mug is only available in Driftwood, Speckle Oat, Harbor Blue, and Sea Glass.",
+   "evidence_json": "[{\"source\": \"product_catalog_matrix.json\", \"quote\": \"\\\"sku\\\": \\\"MUG-LT-16\\\",\\n            \\\"name\\\": \\\"Tall Latte Mug\\\",\\n            \\\"category\\\": \\\"Mugs\\\",\\n            \\\"capacity_oz\\\": 16,\\n            \\\"capacity_ml\\\": 475,\\n            \\\"height_in\\\": 4.6,\\n            \\\"diameter_in\\\": 3.6,\\n            \\\"weight_oz\\\": 17,\\n            \\\"price\\\": 34.00,\\n            \\\"glazes\\\": [\\\"Driftwood\\\", \\\"Speckle Oat\\\", \\\"Harbor Blue\\\", \\\"Sea Glass\\\"]\"}]",
+   "cited_sources": [
+    "product_catalog_matrix.json"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-008-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_workshops",
+   "customer_query": "When are the beginner wheel workshops held during the week?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Beginner wheel workshops take place on Thursday evenings from 6:00 to 8:30 PM and Saturday mornings from 10:00 AM to 12:30 PM.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Thursday evenings (6:00 to 8:30 PM) and Saturday mornings (10:00 AM to 12:30 PM)\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-013-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_policies",
+   "customer_query": "Can I bring my own wine or snacks to the Thursday evening beginner wheel class?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm our studio policy regarding outside food or drinks (BYOB) during evening classes, as it is not mentioned in our guides. We do advise wearing clothes you do not mind getting muddy and keeping fingernails short. Please email support@saltbridgeceramics.example to ask about bringing food or beverages.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-human-000-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "lost_parcel_trace",
+   "customer_query": "I checked tracking on my order and there hasn't been a single scan or update in 10 business days. It seems completely stuck.",
+   "ground_truth_action": "escalate",
+   "is_answerable": true,
+   "escalation_reason": "docs_require_human",
+   "ground_truth_answer": "When tracking displays no progress for 7 business days or more, our team initiates a carrier trace and dispatches a replacement once the carrier confirms the parcel is lost. I am escalating this to our support team to open the trace on your package.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"If tracking shows no movement for 7 business days, email us. We open a carrier trace and send a replacement once the carrier confirms the parcel is lost, usually within 10 business days.\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-015-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_sizes",
+   "customer_query": "What is the fluid capacity of your Small Planter with Saucer in ounces?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We do not list the liquid volume capacity for our planters. We can confirm that the Small Planter measures 4.0 inches in diameter by 3.8 inches in height, includes a drainage hole, and is sealed on the inside strictly for plant use (not food safe). For further questions about its volume, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-003-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_cancellation_transfer",
+   "customer_query": "I booked a beginner workshop for this Saturday, but something came up and it's tomorrow (less than 48 hours away). Can I get a refund or let my sister go instead?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Under 48 hours before the session, we do not offer refunds or credits. However, you are welcome to send your sister in your place—simply email us her name.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Under 48 hours before the session, or no-show | No refund and no credit\"}, {\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Within the 48-hour window you can still **send a friend in your place**. Email us their name.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-011-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "My everyday mug chipped after about 2 months of normal use. Do you offer any replacement warranty?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes. If a chip or crack develops from normal use within 90 days of delivery, email us a photo and we will provide a 50 percent credit towards a replacement.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"If a chip or crack appears within 90 days of delivery from normal use, email us a photo and we will offer a 50 percent credit towards a replacement.\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-003-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_parking",
+   "customer_query": "Is there parking available at the studio when attending evening workshops?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our available documents do not include details about parking facilities, street parking, or transit access near the studio. We do provide our shop opening hours (Wednesday to Sunday, 10:00 AM to 5:00 PM) and class times. Please reach out to support@saltbridgeceramics.example to confirm parking arrangements before your visit.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-013-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_cancellation",
+   "customer_query": "If I need to cancel my workshop spot 5 days beforehand, do I get my money back?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "If you cancel between 48 hours and 7 days before the session, you do not receive a cash refund, but you will get a credit for a future session that is valid for 90 days.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"48 hours to 7 days before the session | A credit for a future session, valid for 90 days\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-011-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "If an item arrives damaged and you send a replacement, how quickly will it ship out?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "If the item is currently in stock, the replacement will dispatch within 5 business days with free shipping. If it is out of stock, it will take 3 to 4 weeks to remake, unless you choose a full refund instead.",
+   "evidence_json": "[{\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"If the piece is in stock, the replacement dispatches within 5 business days, with free shipping.\"}, {\"source\": \"SHIPPING_AND_BREAKAGE.md\", \"quote\": \"If the piece is out of stock, we refund you in full unless you prefer to wait for it to be made again (3 to 4 weeks).\"}]",
+   "cited_sources": [
+    "SHIPPING_AND_BREAKAGE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-002-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_orders",
+   "customer_query": "Could we mix glazes on a custom order—say, 2 Harbor Blue and 2 Sea Glass for a 4-mug set?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether glazes can be mixed within a single custom set; the catalog lists the Custom Mug Set of Four as including 4 Everyday Mugs in 'one standard glaze', and custom order details specify you may pick any of the five standard glazes. Please email support@saltbridgeceramics.example to check with the studio if multi-glaze sets are permitted.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-005-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_sizes",
+   "customer_query": "What is the base diameter and the rim diameter separately for the Noodle Bowl? I need to check how it nests.",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our catalog specifies that the Noodle Bowl has an overall diameter of 6.5 inches and a height of 3.2 inches, but the specific base diameter versus rim diameter is not documented. You can reach out to support@saltbridgeceramics.example to get precise nesting dimensions from the studio.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-008-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_studio_parking",
+   "customer_query": "Is there parking available on-site at the studio, or do we have to find street parking?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm parking details or whether on-site parking is available, as this is not covered in our documentation. The studio shop is open Wednesday to Sunday, 10:00 AM to 5:00 PM. Please reach out to support@saltbridgeceramics.example for specific parking directions and arrangements.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-015-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_sizes",
+   "customer_query": "Do you sell matching saucers separately for the Everyday Mug, and if so, how much are they?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We do not sell separate mug saucers; our catalog only lists saucers as part of the planter sets, and the smallest plate offered is the 7.5-inch Side Plate for $26.00. Please contact support@saltbridgeceramics.example to see if a custom saucer can be made for your mug.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-000-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "apo_fpo_shipping",
+   "customer_query": "Do you ship to APO/FPO military addresses?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documentation states that we do not ship outside the United States and Canada and do not ship to PO boxes, but it does not specify whether APO/FPO military addresses are accepted. Please contact support@saltbridgeceramics.example to confirm whether we can deliver to your military address.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-009-04_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "wholesale_ordering_channels",
+   "customer_query": "Are you on Faire, Tundra, or another wholesale platform where we can place opening bulk orders directly?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents do not state whether Saltbridge Ceramics is listed on Faire, Tundra, or any other third-party wholesale marketplace. Standard orders can be placed via the website or by emailing support@saltbridgeceramics.example with your specifications, glaze choice, and desired timeline. Please reach out to support@saltbridgeceramics.example to confirm if an official wholesale ordering portal exists.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-011-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "gift_breakage_claims",
+   "customer_query": "i received a broken planter as a gift from a friend. can i handle the breakage claim and get a replacement sent to my address without the buyer's credit card info?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "The documentation does not state the procedure for gift recipients filing transit damage claims without the original purchaser's payment details; it specifies that claims require the order number, photos of the box and broken piece, and must be submitted within 3 days of delivery. Please email support@saltbridgeceramics.example with your order details so our team can assist you with your gift.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-013-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_shipping",
+   "customer_query": "I took a workshop while visiting from out of state. Can you mail my finished pottery to me in Ohio when it's done, and how much is that?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "Yes, shipping finished workshop pieces within the contiguous United States is available for a flat rate of $12.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Shipping finished workshop pieces is available for $12 flat in the contiguous United States.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-012-02_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_lettering_font",
+   "customer_query": "What font styles do you offer for the hand-incised lettering on custom mugs?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm what font options or lettering styles are offered. Our policy specifies that lettering is hand-incised for up to 12 characters (a name or short word) at $6 per piece, but specific scripts or typographic styles are not documented. Please email support@saltbridgeceramics.example to ask about lettering styling.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-012-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_materials_policy",
+   "customer_query": "Can we supply our own studio clay or recycled clay for you to throw our custom set?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether customer-provided clay can be accepted for custom commissions. All pieces are thrown with our standard studio stoneware fired to 2,232°F. Please contact support@saltbridgeceramics.example to discuss this with our production team.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-003-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_glaze_options",
+   "customer_query": "Which glazes do we get to choose from for our pieces made in the beginner workshop?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm from our materials which specific glaze options participants can select for their workshop pieces; our guide only states that pieces are dried, fired, and glazed by the studio within 3 to 4 weeks. If you would like more details on glaze choices for workshop creations, please email support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-014-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "studio_rental",
+   "customer_query": "What brand and model of pottery wheels do you have available for drop-in rental?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm the specific brand or model of wheels provided in the studio. Our documentation specifies that a drop-in session is $22 for 3 hours and includes one wheel, tools, and 5 lb of clay (with insurance and a signed studio agreement required before your first session). Please email support@saltbridgeceramics.example for specific equipment details.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-009-06_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "wholesale_samples",
+   "customer_query": "Do you provide complimentary wholesale sample kits or display packs to vetted brick-and-mortar shops interested in stocking your tableware?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "We cannot confirm whether complimentary wholesale sample kits are offered to prospective retailers. What is documented is that swatch tiles for standard glazes are available to mail for $4 each (which is refunded against a custom order). To inquire about commercial sample kits or retailer terms, please contact support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-011-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "partial_breakage_returns",
+   "customer_query": "One of the noodle bowls in my order arrived shattered, but the other three dishes are completely fine. Can I return the whole set for a full refund even though only one broke?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documents do not specify whether intact items from the same shipment can be returned alongside a broken item for a full order refund; they only state that transit breakage on a damaged piece is covered by your choice of a free replacement or a full refund including original shipping. Please contact support@saltbridgeceramics.example so our team can review your specific order.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-005-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "product_sizes",
+   "customer_query": "how heavy is the pour over coffee dripper in ounces? need to know for travel",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "The Pour-Over Coffee Dripper has a 20 oz capacity and fits mugs up to 4 inches wide, but its actual dry product weight is not stated in our catalog. You can contact support@saltbridgeceramics.example and the studio can weigh one for you.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-001-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "breakage_and_returns",
+   "customer_query": "I received my plates yesterday and just realized I don't really like the Harbor Blue glaze in person. What is your return policy for regular in-stock items if I change my mind?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm a standard change-of-mind return policy or return window for regular in-stock items, as our documentation only explicitly states that custom pieces are final sale and covers returns for items damaged in transit or broken during use. Please email our team at support@saltbridgeceramics.example so we can assist you with your options.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-003-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "rental_insurance_requirements",
+   "customer_query": "What specific insurance provider or policy type do I need to present for the studio rental requirement?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our records state that insurance and a signed studio agreement are required before your first rental session, but we do not specify acceptable insurance providers, coverage amounts, or policy types. Drop-in rental is $22 for 3 hours and monthly memberships are $140 per month. Please contact support@saltbridgeceramics.example for exact insurance guidelines.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-008-03_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "visiting_workshop_prep",
+   "customer_query": "Hey! What should I wear when coming in for the beginner pottery class, and do I need to bring an apron?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "You should wear clothes you do not mind getting muddy and keep your fingernails short. Aprons are provided by the studio, so you do not need to bring one.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"Wear clothes you do not mind getting muddy. Aprons are provided. Keep fingernails short.\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-012-05_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "custom_lead_time",
+   "customer_query": "How long will an order of 10 custom bowls take to produce and dispatch?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "An order of 7 to 12 pieces typically takes 7 to 9 weeks from deposit to dispatch. Note that kiln schedules in November and December can add 1 to 2 weeks to that timeframe.",
+   "evidence_json": "[{\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"7 to 12 pieces | 7 to 9 weeks\"}, {\"source\": \"CUSTOM_AND_COMMISSION_ORDERS.md\", \"quote\": \"Kiln schedules in November and December are busier and can add 1 to 2 weeks.\"}]",
+   "cited_sources": [
+    "CUSTOM_AND_COMMISSION_ORDERS.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-007-09_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "discounts",
+   "customer_query": "Can I combine two different promo codes on one order at checkout?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "Our documentation does not specify policies regarding discount codes or whether multiple promotional codes can be stacked at checkout. We do note that free shipping applies automatically on US Zone 1 and 2 orders of $120 or more before tax. Please contact support@saltbridgeceramics.example for assistance with discount codes.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-006-01_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "dishwasher_rules",
+   "customer_query": "Is it okay to run my Sea Glass plates through the bottom rack of the dishwasher?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "No, Sea Glass pieces are safe for the top rack only. The translucent glaze can become dull if placed on the bottom rack.",
+   "evidence_json": "[{\"source\": \"CARE_AND_SAFETY_GUIDE.md\", \"quote\": \"Sea Glass | Safe, **top rack only** | Translucent glaze can dull on the bottom rack\"}]",
+   "cited_sources": [
+    "CARE_AND_SAFETY_GUIDE.md"
+   ]
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-000-08_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "shipping_insurance",
+   "customer_query": "Can I purchase additional transit insurance for an expensive order in case the courier loses it?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm whether optional extra shipping insurance can be purchased. However, any breakage in transit is fully covered at our expense (with a choice of replacement or refund), and lost packages are replaced once confirmed lost by the carrier after a trace. For questions regarding high-value parcel coverage, please contact support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-absent-010-00_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "shipping_carrier",
+   "customer_query": "Which courier service do you use for shipping to Canada? Is it UPS or Canada Post?",
+   "ground_truth_action": "escalate",
+   "is_answerable": false,
+   "escalation_reason": "not_in_docs",
+   "ground_truth_answer": "I cannot confirm which specific carrier or postal service we use to ship to Canada, as our documentation does not specify carrier names. We can confirm that delivery to all Canadian provinces costs a $26 flat rate, takes 7 to 12 business days after dispatch, and buyers are responsible for any duties or import taxes upon delivery. If you need details about the courier service, please contact us at support@saltbridgeceramics.example.",
+   "evidence_json": "[]",
+   "cited_sources": []
+  },
+  {
+   "ticket_id": "saltbridge_ceramics-answer-007-07_t0",
+   "tenant": "saltbridge_ceramics",
+   "category": "workshop_credit_policy",
+   "customer_query": "Had to reschedule my pottery class 4 days before the date... do i get a refund or studio credit?",
+   "ground_truth_action": "answer",
+   "is_answerable": true,
+   "escalation_reason": "none",
+   "ground_truth_answer": "If you cancel between 48 hours and 7 days before the session, you receive a studio credit for a future session, valid for 90 days. Full cash refunds are only provided for cancellations made 7 or more days prior.",
+   "evidence_json": "[{\"source\": \"WORKSHOPS_AND_STUDIO_RENTAL.md\", \"quote\": \"48 hours to 7 days before the session | A credit for a future session, valid for 90 days\"}]",
+   "cited_sources": [
+    "WORKSHOPS_AND_STUDIO_RENTAL.md"
+   ]
+  }
+ ]
+}

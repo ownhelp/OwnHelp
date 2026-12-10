@@ -1,0 +1,32 @@
+{
+    "schema_version": 2,
+    "requested_quantizations": [
+        "q4_k_m",
+        "q8_0"
+    ],
+    "completed_quantizations": [
+        "q4_k_m",
+        "q8_0"
+    ],
+    "exports_complete": true,
+    "quantization": null,
+    "files": [
+        "/kaggle/working/GGUF_Exports/llama32_3b_hardneg_v2_runA/gguf/Llama-3.2-3B-Instruct.Q4_K_M.gguf",
+        "/kaggle/working/GGUF_Exports/llama32_3b_hardneg_v2_runA/gguf/Llama-3.2-3B-Instruct.Q8_0.gguf"
+    ],
+    "exports": {
+        "q4_k_m": [
+            {
+                "path": "/kaggle/working/GGUF_Exports/llama32_3b_hardneg_v2_runA/gguf/Llama-3.2-3B-Instruct.Q4_K_M.gguf",
+                "size_bytes": 2019378208
+            }
+        ],
+        "q8_0": [
+            {
+                "path": "/kaggle/working/GGUF_Exports/llama32_3b_hardneg_v2_runA/gguf/Llama-3.2-3B-Instruct.Q8_0.gguf",
+                "size_bytes": 3421899808
+            }
+        ]
+    },
+    "verification": "GGUF magic header and minimum file size; inference not tested"
+}

@@ -1,0 +1,151 @@
+{
+    "catalog_metadata": {
+        "brand": "Saltbridge Ceramics",
+        "version": "1.0",
+        "currency": "USD",
+        "units": "ounces and inches (millilitres and centimetres in brackets)",
+        "note": "Every piece is hand-thrown, so sizes vary by up to 5 percent. Prices are before tax and shipping.",
+        "standard_glazes": ["Driftwood", "Speckle Oat", "Harbor Blue", "Ember Rust", "Sea Glass"]
+    },
+    "glaze_finishes": [
+        {
+            "name": "Driftwood",
+            "finish": "Matte warm grey"
+        },
+        {
+            "name": "Speckle Oat",
+            "finish": "Satin cream with dark iron speckles"
+        },
+        {
+            "name": "Harbor Blue",
+            "finish": "Glossy deep blue"
+        },
+        {
+            "name": "Ember Rust",
+            "finish": "Matte reddish brown with a metallic sheen"
+        },
+        {
+            "name": "Sea Glass",
+            "finish": "Translucent pale green over white clay"
+        }
+    ],
+    "products": [
+        {
+            "sku": "MUG-EV-12",
+            "name": "Everyday Mug",
+            "category": "Mugs",
+            "capacity_oz": 12,
+            "capacity_ml": 355,
+            "height_in": 3.8,
+            "diameter_in": 3.4,
+            "weight_oz": 13,
+            "price": 28.00,
+            "glazes": ["Driftwood", "Speckle Oat", "Harbor Blue", "Ember Rust", "Sea Glass"],
+            "in_stock_default": true
+        },
+        {
+            "sku": "MUG-LT-16",
+            "name": "Tall Latte Mug",
+            "category": "Mugs",
+            "capacity_oz": 16,
+            "capacity_ml": 475,
+            "height_in": 4.6,
+            "diameter_in": 3.6,
+            "weight_oz": 17,
+            "price": 34.00,
+            "glazes": ["Driftwood", "Speckle Oat", "Harbor Blue", "Sea Glass"],
+            "in_stock_default": true
+        },
+        {
+            "sku": "BWL-NB-24",
+            "name": "Noodle Bowl",
+            "category": "Bowls",
+            "capacity_oz": 24,
+            "capacity_ml": 710,
+            "height_in": 3.2,
+            "diameter_in": 6.5,
+            "weight_oz": 20,
+            "price": 38.00,
+            "glazes": ["Driftwood", "Speckle Oat", "Harbor Blue", "Ember Rust", "Sea Glass"],
+            "in_stock_default": true
+        },
+        {
+            "sku": "BWL-SV-64",
+            "name": "Large Serving Bowl",
+            "category": "Bowls",
+            "capacity_oz": 64,
+            "capacity_ml": 1890,
+            "height_in": 4.5,
+            "diameter_in": 10.0,
+            "weight_oz": 44,
+            "price": 72.00,
+            "glazes": ["Driftwood", "Speckle Oat", "Harbor Blue"],
+            "in_stock_default": false
+        },
+        {
+            "sku": "PLT-DN-105",
+            "name": "Dinner Plate",
+            "category": "Plates",
+            "diameter_in": 10.5,
+            "diameter_cm": 26.7,
+            "weight_oz": 26,
+            "price": 42.00,
+            "glazes": ["Driftwood", "Speckle Oat", "Harbor Blue", "Ember Rust", "Sea Glass"],
+            "in_stock_default": true
+        },
+        {
+            "sku": "PLT-SD-75",
+            "name": "Side Plate",
+            "category": "Plates",
+            "diameter_in": 7.5,
+            "diameter_cm": 19.1,
+            "weight_oz": 14,
+            "price": 26.00,
+            "glazes": ["Driftwood", "Speckle Oat", "Harbor Blue", "Ember Rust", "Sea Glass"],
+            "in_stock_default": true
+        },
+        {
+            "sku": "PLN-SM-4",
+            "name": "Small Planter with Saucer",
+            "category": "Planters",
+            "diameter_in": 4.0,
+            "height_in": 3.8,
+            "drainage_hole": true,
+            "price": 32.00,
+            "glazes": ["Driftwood", "Speckle Oat", "Ember Rust"],
+            "in_stock_default": true
+        },
+        {
+            "sku": "PLN-LG-8",
+            "name": "Large Planter with Saucer",
+            "category": "Planters",
+            "diameter_in": 8.0,
+            "height_in": 7.5,
+            "drainage_hole": true,
+            "price": 58.00,
+            "glazes": ["Driftwood", "Speckle Oat", "Ember Rust"],
+            "in_stock_default": true
+        },
+        {
+            "sku": "DRP-PO-01",
+            "name": "Pour-Over Coffee Dripper",
+            "category": "Coffee",
+            "fits": "Mugs up to 4 inches wide",
+            "capacity_oz": 20,
+            "price": 46.00,
+            "glazes": ["Driftwood", "Harbor Blue"],
+            "in_stock_default": true
+        },
+        {
+            "sku": "SET-MUG-4",
+            "name": "Custom Mug Set of Four",
+            "category": "Custom Sets",
+            "includes": "4 Everyday Mugs in one standard glaze",
+            "price": 168.00,
+            "lettering_surcharge_per_piece": 6.00,
+            "lead_time_weeks": "5 to 6",
+            "glazes": ["Driftwood", "Speckle Oat", "Harbor Blue", "Ember Rust", "Sea Glass"],
+            "made_to_order": true
+        }
+    ]
+}
